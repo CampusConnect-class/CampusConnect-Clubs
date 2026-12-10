@@ -1,0 +1,19 @@
+# Day 1 — Foundation and team workflow
+
+**Goal:** Create a shared, runnable repository and establish contracts, database/auth foundations, Jira and CI.
+
+## Shared actions
+- All members: confirm the Member A/B/C assignments and ensure access to GitHub and Jira.
+- All members: update Jira issues as work starts; add branch and PR links; attach actual test evidence; use Blocked/In Progress rather than claiming unfinished work is Done.
+- Use the agreed shared contract and API docs. Do not change request/response shapes or shared model semantics unilaterally.
+- Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
+- Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
+- A creates and pushes the initial Next.js scaffold to main first. B and C fetch that commit before creating their branches.
+- Create six Jira epics and a Kanban board with Backlog, To Do, In Progress, In Review and Done.
+- Create `.github/workflows/ci.yml` for pushes to working branches and PRs to main: install, lint, typecheck, tests when configured, production build. Do not silently skip a missing test script.
+- Create docs/API-CONTRACTS.md with exact JSON field names and error convention after the team agrees them.
+
+## Member folders
+- Member-A: Event Discovery & Frontend
+- Member-B: Event Management & Backend
+- Member-C: Authentication & Registration
