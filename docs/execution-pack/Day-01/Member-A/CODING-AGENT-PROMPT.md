@@ -7,7 +7,7 @@ Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.
 
 ## Today's assigned scope
 - Bootstrap Next.js repository (Epic E1): The Next.js App Router + TypeScript scaffold, Tailwind setup, shared layout, and starter page are already on `main`, created by Member-B. Do not recreate it or commit directly to `main`; verify the baseline and sync Jira only in line with the Definition of Done.
-- Create GitHub repository and invite members (Epic E1): The public repository exists with `main` as its default branch, and Member-A has write access. Confirm Member-C's GitHub account before inviting; do not invite an unverified account.
+- Create GitHub repository and invite members (Epic E1): The public repository exists with `main` as its default branch. Member-A and Member-C already have write access.
 - Create Jira project, Kanban board and epics (Epic E1): Create Backlog/To Do/In Progress/In Review/Done columns and six epics: Foundation & DevOps; Authentication & Accounts; Event Discovery; Event Management; Event Registration; Testing, Deployment & Documentation. Acceptance: All members can access board; epics and columns exist.
 - Create README and contribution conventions (Epic E1): A project README already documents purpose, stack, setup, environment policy, branch/PR rules and roles. Review it for accuracy; avoid creating a duplicate. Acceptance: A new contributor can follow setup instructions without verbal help.
 

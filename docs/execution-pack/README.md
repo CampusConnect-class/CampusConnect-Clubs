@@ -17,8 +17,8 @@ Each `Day-XX` folder contains a shared day overview and three member folders. Ea
 6. Follow each day's tasks in order. Do not mark work Done before reviewed merge.
 
 The GitHub repository and initial Next.js scaffold are already on `main`,
-created by Member B. The archive is kept locally and ignored by Git; use this
-extracted folder as the canonical pack.
+created by Member B. The root-level archive and extraction are local and ignored;
+this tracked `docs/execution-pack/` folder is the canonical shared pack.
 
 This pack is a plan, not a claim that Jira/Vercel resources already exist. Never
 put real credentials in these files, Git, PRs or Jira comments.

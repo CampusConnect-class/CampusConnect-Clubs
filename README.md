@@ -59,6 +59,7 @@ GitHub Actions runs these checks on pushes and pull requests to `main`.
   `yeabsraesubalew1-sketch`
 - Member C (Authentication & Registration): `netsanet2751`
 
-See [CampusConnect_7_Day_Execution_Pack/SHARED-CONTRACT.md](CampusConnect_7_Day_Execution_Pack/SHARED-CONTRACT.md)
+See [docs/execution-pack/SHARED-CONTRACT.md](docs/execution-pack/SHARED-CONTRACT.md)
 for product scope, roles, data model, API requirements, and team workflow. The
-original ZIP is intentionally ignored; use the extracted pack folder.
+original ZIP and root-level extraction are ignored; use the tracked pack under
+`docs/execution-pack/`.
