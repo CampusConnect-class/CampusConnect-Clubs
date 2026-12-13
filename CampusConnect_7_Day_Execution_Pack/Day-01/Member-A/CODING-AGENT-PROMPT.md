@@ -1,15 +1,15 @@
 # Coding-agent prompt — Day 1: Foundation and team workflow
 
-You are working as **Member-C**, responsible for **Authentication & Registration** on CampusConnect.
+You are working as **Member-A**, responsible for **Event Discovery & Frontend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Define User model and roles (Epic E2): After A pushes bootstrap, branch from latest main; coordinate with B to reuse the shared connection helper. Define normalized unique email, name, passwordHash and student/organizer role. Acceptance: Email is unique/normalized; role defaults to student; passwordHash is never exposed.
-- Select and configure established authentication approach (Epic E2): Choose a compatible established solution with the team; configure minimum skeleton and document required environment variable names. Acceptance: Auth dependencies/config install; no custom identity protocol or unnecessary auth infrastructure.
-- Implement password hash/verify utilities (Epic E2): Use an established password hashing library; add focused tests if the test runner exists. Acceptance: No plaintext password storage/logging; valid and invalid password checks are covered.
-- Agree Registration data contract (Epic E5): Coordinate with B; define userId, eventId, status and registeredAt plus unique user/event pair. Implement only if shared DB conventions are ready. Acceptance: Registration schema contract is documented; no competing connection or conflicting model.
+- Bootstrap Next.js repository (Epic E1): The Next.js App Router + TypeScript scaffold, Tailwind setup, shared layout, and starter page are already on `main`, created by Member-B. Do not recreate it or commit directly to `main`; verify the baseline and sync Jira only in line with the Definition of Done.
+- Create GitHub repository and invite members (Epic E1): The public repository exists with `main` as its default branch, and Member-A has write access. Confirm Member-C's GitHub account before inviting; do not invite an unverified account.
+- Create Jira project, Kanban board and epics (Epic E1): Create Backlog/To Do/In Progress/In Review/Done columns and six epics: Foundation & DevOps; Authentication & Accounts; Event Discovery; Event Management; Event Registration; Testing, Deployment & Documentation. Acceptance: All members can access board; epics and columns exist.
+- Create README and contribution conventions (Epic E1): A project README already documents purpose, stack, setup, environment policy, branch/PR rules and roles. Review it for accuracy; avoid creating a duplicate. Acceptance: A new contributor can follow setup instructions without verbal help.
 
 ## Required inputs
 Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if they are not supplied. E1–E6 are epic references, not issue keys. Confirm repository/remote if ambiguous. Ask for missing environment setup rather than guessing credentials.
@@ -25,7 +25,7 @@ Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if
 8. Inspect `git diff --check`, `git diff` and `git status`. Stage only files relevant to today's tasks.
 9. Commit progressively with meaningful messages (`feat:`, `fix:`, `test:`, `docs:`); include the actual Jira key when provided.
 10. Push to the verified remote without force. If rejected, fetch and reconcile safely; never overwrite remote work.
-11. Open a PR targeting main only if `gh` is installed, authenticated and confirmed to point at the correct repository. PR must include Jira key, summary, tests actually run/results, screenshots for UI changes and known limitations. Request review from **Member A**.
+11. Open a PR targeting main only if `gh` is installed, authenticated and confirmed to point at the correct repository. PR must include Jira key, summary, tests actually run/results, screenshots for UI changes and known limitations. Request review from **Member B**.
 12. Do not approve or merge your own PR. If `gh` is unavailable or unauthenticated, provide exact PR title/body and state that it was not opened.
 13. Do not claim Jira was updated unless you have Jira access and actually performed the update. Otherwise provide the exact issue status/comment/PR link for the human to enter.
 14. Never invent Jira keys, commit hashes, PR numbers/URLs, test results, push success, or deployment URLs.
@@ -36,7 +36,7 @@ Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if
 - Use the agreed shared contract and API docs. Do not change request/response shapes or shared model semantics unilaterally.
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
-- A creates and pushes the initial Next.js scaffold to main first. B and C fetch that commit before creating their branches.
+- The initial scaffold and repository are already on `main`, created by Member-B. Other members fetch the latest `main` before branching; do not recreate the baseline.
 - Create six Jira epics and a Kanban board with Backlog, To Do, In Progress, In Review and Done.
 - Create `.github/workflows/ci.yml` for pushes to working branches and PRs to main: install, lint, typecheck, tests when configured, production build. Do not silently skip a missing test script.
 - Create docs/API-CONTRACTS.md with exact JSON field names and error convention after the team agrees them.

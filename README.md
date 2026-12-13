@@ -54,9 +54,11 @@ GitHub Actions runs these checks on pushes and pull requests to `main`.
 
 ## Team roles
 
-- Member A: Event Discovery & Frontend
-- Member B: Event Management & Backend
-- Member C: Authentication & Registration
+- Member A (Event Discovery & Frontend): `Bethlehemyi`
+- Member B (Event Management & Backend): repository owner
+  `yeabsraesubalew1-sketch`
+- Member C (Authentication & Registration): `netsanet2751`
 
-See [docs/execution-pack/SHARED-CONTRACT.md](docs/execution-pack/SHARED-CONTRACT.md)
-for product scope, roles, data model, API requirements, and team workflow.
+See [CampusConnect_7_Day_Execution_Pack/SHARED-CONTRACT.md](CampusConnect_7_Day_Execution_Pack/SHARED-CONTRACT.md)
+for product scope, roles, data model, API requirements, and team workflow. The
+original ZIP is intentionally ignored; use the extracted pack folder.

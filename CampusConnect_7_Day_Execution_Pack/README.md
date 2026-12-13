@@ -6,10 +6,19 @@ Each `Day-XX` folder contains a shared day overview and three member folders. Ea
 
 ## Start here
 1. Read `SHARED-CONTRACT.md` together.
-2. Assign real people to Member A/B/C.
+2. Current assignments:
+   - Member A — Event Discovery & Frontend: `Bethlehemyi`
+   - Member B — Event Management & Backend: repository owner
+     `yeabsraesubalew1-sketch`
+   - Member C — Authentication & Registration: `netsanet2751`
 3. Create the six Jira epics. E1–E6 are references, not real Jira keys.
 4. Create individual Jira issues from each task file; Jira generates actual issue keys.
 5. Give each agent the actual issue keys before it starts.
 6. Follow each day's tasks in order. Do not mark work Done before reviewed merge.
 
-This pack is a plan, not a claim that GitHub/Jira/Vercel resources already exist. Never put real credentials in these files, Git, PRs or Jira comments.
+The GitHub repository and initial Next.js scaffold are already on `main`,
+created by Member B. The archive is kept locally and ignored by Git; use this
+extracted folder as the canonical pack.
+
+This pack is a plan, not a claim that Jira/Vercel resources already exist. Never
+put real credentials in these files, Git, PRs or Jira comments.

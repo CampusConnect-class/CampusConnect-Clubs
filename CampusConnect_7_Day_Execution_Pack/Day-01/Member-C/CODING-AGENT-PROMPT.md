@@ -1,15 +1,15 @@
 # Coding-agent prompt — Day 1: Foundation and team workflow
 
-You are working as **Member-B**, responsible for **Event Management & Backend** on CampusConnect.
+You are working as **Member-C**, responsible for **Authentication & Registration** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Set up MongoDB Atlas development database (Epic E1): Create development database and credentials; communicate variable names and safe setup steps. Never commit or paste secrets into source. Acceptance: Database connection works locally; `.env.example` has names/placeholders only.
-- Implement shared Mongoose connection utility (Epic E1): After A pushes bootstrap, branch from latest main and implement a reusable Next.js-safe connection helper. Acceptance: One shared connection helper exists; no duplicate connection implementations.
-- Define Event model and constants (Epic E4): Define title, description, category, location, start/end dates, capacity, status, organizer reference and timestamps; document enums. Acceptance: Schema validates required fields and exports shared constants/types.
-- Document database setup (Epic E1): Add local database setup and seed-script notes to docs/README. Acceptance: Setup instructions contain no real credentials and can be followed.
+- Define User model and roles (Epic E2): The initial scaffold is already on `main`, created by Member-B. Branch from the latest `main`; coordinate with B to reuse the shared connection helper. Define normalized unique email, name, passwordHash and student/organizer role. Acceptance: Email is unique/normalized; role defaults to student; passwordHash is never exposed.
+- Select and configure established authentication approach (Epic E2): Choose a compatible established solution with the team; configure minimum skeleton and document required environment variable names. Acceptance: Auth dependencies/config install; no custom identity protocol or unnecessary auth infrastructure.
+- Implement password hash/verify utilities (Epic E2): Use an established password hashing library; add focused tests if the test runner exists. Acceptance: No plaintext password storage/logging; valid and invalid password checks are covered.
+- Agree Registration data contract (Epic E5): Coordinate with B; define userId, eventId, status and registeredAt plus unique user/event pair. Implement only if shared DB conventions are ready. Acceptance: Registration schema contract is documented; no competing connection or conflicting model.
 
 ## Required inputs
 Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if they are not supplied. E1–E6 are epic references, not issue keys. Confirm repository/remote if ambiguous. Ask for missing environment setup rather than guessing credentials.
@@ -25,7 +25,7 @@ Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if
 8. Inspect `git diff --check`, `git diff` and `git status`. Stage only files relevant to today's tasks.
 9. Commit progressively with meaningful messages (`feat:`, `fix:`, `test:`, `docs:`); include the actual Jira key when provided.
 10. Push to the verified remote without force. If rejected, fetch and reconcile safely; never overwrite remote work.
-11. Open a PR targeting main only if `gh` is installed, authenticated and confirmed to point at the correct repository. PR must include Jira key, summary, tests actually run/results, screenshots for UI changes and known limitations. Request review from **Member C**.
+11. Open a PR targeting main only if `gh` is installed, authenticated and confirmed to point at the correct repository. PR must include Jira key, summary, tests actually run/results, screenshots for UI changes and known limitations. Request review from **Member A**.
 12. Do not approve or merge your own PR. If `gh` is unavailable or unauthenticated, provide exact PR title/body and state that it was not opened.
 13. Do not claim Jira was updated unless you have Jira access and actually performed the update. Otherwise provide the exact issue status/comment/PR link for the human to enter.
 14. Never invent Jira keys, commit hashes, PR numbers/URLs, test results, push success, or deployment URLs.
@@ -36,7 +36,7 @@ Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if
 - Use the agreed shared contract and API docs. Do not change request/response shapes or shared model semantics unilaterally.
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
-- A creates and pushes the initial Next.js scaffold to main first. B and C fetch that commit before creating their branches.
+- The initial scaffold and repository are already on `main`, created by Member-B. All follow-up work branches from the latest `main`.
 - Create six Jira epics and a Kanban board with Backlog, To Do, In Progress, In Review and Done.
 - Create `.github/workflows/ci.yml` for pushes to working branches and PRs to main: install, lint, typecheck, tests when configured, production build. Do not silently skip a missing test script.
 - Create docs/API-CONTRACTS.md with exact JSON field names and error convention after the team agrees them.

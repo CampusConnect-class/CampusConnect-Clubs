@@ -7,7 +7,7 @@
 ### 1. Define User model and roles
 - **Epic:** E2 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** After A pushes bootstrap, branch from latest main; coordinate with B to reuse the shared connection helper. Define normalized unique email, name, passwordHash and student/organizer role.
+- **Implementation:** The initial scaffold is already on `main`, created by Member-B. Branch from the latest `main`; coordinate with B to reuse the shared connection helper. Define normalized unique email, name, passwordHash and student/organizer role.
 - **Acceptance criteria:** Email is unique/normalized; role defaults to student; passwordHash is never exposed.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
@@ -38,7 +38,7 @@
 - Use the agreed shared contract and API docs. Do not change request/response shapes or shared model semantics unilaterally.
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
-- A creates and pushes the initial Next.js scaffold to main first. B and C fetch that commit before creating their branches.
+- The initial scaffold and repository are already on `main`, created by Member-B. All follow-up work branches from the latest `main`.
 - Create six Jira epics and a Kanban board with Backlog, To Do, In Progress, In Review and Done.
 - Create `.github/workflows/ci.yml` for pushes to working branches and PRs to main: install, lint, typecheck, tests when configured, production build. Do not silently skip a missing test script.
 - Create docs/API-CONTRACTS.md with exact JSON field names and error convention after the team agrees them.

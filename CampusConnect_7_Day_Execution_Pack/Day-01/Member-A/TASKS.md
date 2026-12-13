@@ -1,35 +1,35 @@
 # Day 1 — Foundation and team workflow
-## Your role: Event Management & Backend
+## Your role: Event Discovery & Frontend
 
 **Day goal:** Create a shared, runnable repository and establish contracts, database/auth foundations, Jira and CI.
 
 ## Your tasks
-### 1. Set up MongoDB Atlas development database
+### 1. Bootstrap Next.js repository
 - **Epic:** E1 (replace with actual Jira epic key)
-- **Assignee:** Member-B
-- **Implementation:** Create development database and credentials; communicate variable names and safe setup steps. Never commit or paste secrets into source.
-- **Acceptance criteria:** Database connection works locally; `.env.example` has names/placeholders only.
+- **Assignee:** Member-A
+- **Implementation:** The Next.js App Router + TypeScript scaffold, Tailwind setup, shared layout, and starter page are already on `main`, created by Member-B. Do not recreate the scaffold or commit directly to `main`.
+- **Acceptance criteria:** Verify the existing baseline is available on `main`; any Jira completion/status update must follow the team's review and Definition of Done rules.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 2. Implement shared Mongoose connection utility
+### 2. Create GitHub repository and invite members
 - **Epic:** E1 (replace with actual Jira epic key)
-- **Assignee:** Member-B
-- **Implementation:** After A pushes bootstrap, branch from latest main and implement a reusable Next.js-safe connection helper.
-- **Acceptance criteria:** One shared connection helper exists; no duplicate connection implementations.
+- **Assignee:** Member-A
+- **Implementation:** The public repository exists with `main` as its default branch. Member-A and Member-C already have write access.
+- **Acceptance criteria:** Repository URL is shared and all three assigned GitHub accounts have write access.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 3. Define Event model and constants
-- **Epic:** E4 (replace with actual Jira epic key)
-- **Assignee:** Member-B
-- **Implementation:** Define title, description, category, location, start/end dates, capacity, status, organizer reference and timestamps; document enums.
-- **Acceptance criteria:** Schema validates required fields and exports shared constants/types.
+### 3. Create Jira project, Kanban board and epics
+- **Epic:** E1 (replace with actual Jira epic key)
+- **Assignee:** Member-A
+- **Implementation:** Create Backlog/To Do/In Progress/In Review/Done columns and six epics: Foundation & DevOps; Authentication & Accounts; Event Discovery; Event Management; Event Registration; Testing, Deployment & Documentation.
+- **Acceptance criteria:** All members can access board; epics and columns exist.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 4. Document database setup
+### 4. Create README and contribution conventions
 - **Epic:** E1 (replace with actual Jira epic key)
-- **Assignee:** Member-B
-- **Implementation:** Add local database setup and seed-script notes to docs/README.
-- **Acceptance criteria:** Setup instructions contain no real credentials and can be followed.
+- **Assignee:** Member-A
+- **Implementation:** Document purpose, stack, setup, environment policy, branch/PR rules and team roles.
+- **Acceptance criteria:** A new contributor can follow setup instructions without verbal help.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ## Shared actions and dependencies
@@ -38,7 +38,7 @@
 - Use the agreed shared contract and API docs. Do not change request/response shapes or shared model semantics unilaterally.
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
-- A creates and pushes the initial Next.js scaffold to main first. B and C fetch that commit before creating their branches.
+- The initial scaffold and repository are already on `main`, created by Member-B. Other members fetch the latest `main` before branching; do not recreate the baseline.
 - Create six Jira epics and a Kanban board with Backlog, To Do, In Progress, In Review and Done.
 - Create `.github/workflows/ci.yml` for pushes to working branches and PRs to main: install, lint, typecheck, tests when configured, production build. Do not silently skip a missing test script.
 - Create docs/API-CONTRACTS.md with exact JSON field names and error convention after the team agrees them.
@@ -48,7 +48,7 @@
 - Create a branch from latest main using `feature/<actual-jira-key>-short-description` (or `fix/`, `test/`, `docs/` as appropriate).
 - Commit progressively with meaningful messages; include real Jira key when known.
 - Run relevant tests, lint, typecheck and production build where available; inspect `git diff --check`, `git diff` and `git status`; stage only intended files.
-- Push branch and open PR targeting main; request review from Member C. If `gh` is unavailable/unauthenticated, provide PR title/body for manual creation.
+- Push branch and open PR targeting main; request review from Member B. If `gh` is unavailable/unauthenticated, provide PR title/body for manual creation.
 - Do not merge your own PR. Update Jira with PR URL and test evidence; only mark Done after merge.
 
 ## End-of-day handoff
