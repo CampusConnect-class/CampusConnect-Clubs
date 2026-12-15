@@ -3,45 +3,44 @@
 //   import { connectToDatabase } from "@/lib/database";
 //   await connectToDatabase();
 //
-// The connection is cached at module level to avoid creating duplicate
-// connections when hot-reloading during development in Next.js.
+// Cache the in-flight connection on the Mongoose singleton so concurrent
+// requests and Next.js hot reloads reuse one connection.
 import mongoose from "mongoose";
 
 type CachedMongoose = typeof mongoose & {
-  _cachedMongoose?: mongoose.Mongoose | null;
-  _cachedConnectionUri?: string | null;
+  _cachedConnectionPromise?: Promise<mongoose.Mongoose>;
+  _cachedConnectionUri?: string;
 };
 
 const cachedMongoose = mongoose as CachedMongoose;
 
-export async function connectToDatabase(connectionString?: string): Promise<mongoose.Mongoose> {
-  const uri = connectionString ?? process.env.MONGODB_URI;
-
+export async function connectToDatabase(): Promise<mongoose.Mongoose> {
+  const uri = process.env.MONGODB_URI;
   if (!uri) {
     throw new Error(
       "MONGODB_URI is not configured. Set it in your environment (e.g. .env.local) before connecting to MongoDB."
     );
   }
 
-  // If we already have an established or connecting state, reuse it to
-  // prevent duplicate connections across Next.js route handlers.
-  if (cachedMongoose._cachedMongoose && cachedMongoose._cachedConnectionUri === uri) {
-    return cachedMongoose._cachedMongoose;
+  if (
+    cachedMongoose._cachedConnectionPromise &&
+    cachedMongoose._cachedConnectionUri !== uri
+  ) {
+    throw new Error(
+      "MONGODB_URI changed after the database connection started. Restart the server to connect to the new database."
+    );
   }
 
-  cachedMongoose._cachedMongoose = null;
-  cachedMongoose._cachedConnectionUri = uri;
-
-  try {
-    const conn = await mongoose.connect(uri);
-    cachedMongoose._cachedMongoose = conn;
-    console.log("[mongo] connection established");
-    return conn;
-  } catch (error) {
-    cachedMongoose._cachedMongoose = null;
-    console.error("[mongo] connection failed", error);
-    throw error;
+  if (!cachedMongoose._cachedConnectionPromise) {
+    cachedMongoose._cachedConnectionUri = uri;
+    cachedMongoose._cachedConnectionPromise = mongoose.connect(uri).catch((error: unknown) => {
+      cachedMongoose._cachedConnectionPromise = undefined;
+      cachedMongoose._cachedConnectionUri = undefined;
+      throw error;
+    });
   }
+
+  return cachedMongoose._cachedConnectionPromise;
 }
 
 export default mongoose;
