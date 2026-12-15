@@ -26,6 +26,10 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000). The initial landing page
+does not require environment variables. When database or authentication
+configuration is added, copy `.env.example` to `.env.local` and fill in local
+values. Never commit `.env.local`, database URLs, auth secrets, or credentials.
+
 ## Database setup
 
 To work with the MongoDB backend, create a development database and
@@ -41,11 +45,6 @@ MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/campusconne
 
 `.env.local` must never be committed. Only `.env.example` and variable names
 belong in version control.
-
-## Validation
-does not require environment variables. When database or authentication
-configuration is added, copy `.env.example` to `.env.local` and fill in local
-values. Never commit `.env.local`, database URLs, auth secrets, or credentials.
 
 ## Validation
 
