@@ -1,9 +1,15 @@
-# CampusConnect
+# CampusConnect: Student Clubs & Organizations Hub
 
-CampusConnect is a campus events platform where students can discover events
-and organizers can manage them. This repository provides the Next.js
-application foundation; product features will be added from the shared
-execution pack.
+GitHub repository: [yeabsraesubalew1-sketch/CampusConnect-Clubs](https://github.com/yeabsraesubalew1-sketch/CampusConnect-Clubs)
+
+CampusConnect helps students discover campus clubs and organizations and request
+membership through one searchable directory. Club officers can maintain
+organization profiles, review membership requests, and view their member
+rosters. The MVP focuses on discovery and membership, not event creation or
+scheduling.
+
+This repository provides the Next.js application foundation; product features
+will be added from the shared execution pack.
 
 ## Stack
 
@@ -54,12 +60,13 @@ GitHub Actions runs these checks on pushes and pull requests to `main`.
 
 ## Team roles
 
-- Member A (Event Discovery & Frontend): `Bethlehemyi`
-- Member B (Event Management & Backend): repository owner
+- Member A (Organization Discovery & Frontend): `Bethlehemyi`
+- Member B (Organization Management & Backend): repository owner
   `yeabsraesubalew1-sketch`
-- Member C (Authentication & Registration): `netsanet2751`
+- Member C (Authentication & Memberships): `netsanet2751`
 
 See [docs/execution-pack/SHARED-CONTRACT.md](docs/execution-pack/SHARED-CONTRACT.md)
-for product scope, roles, data model, API requirements, and team workflow. The
-original ZIP and root-level extraction are ignored; use the tracked pack under
-`docs/execution-pack/`.
+for product scope, roles, data model, and team workflow, and
+[docs/API-CONTRACTS.md](docs/API-CONTRACTS.md) for the agreed request and
+response shapes. The original ZIP and root-level extraction are ignored; use
+the tracked pack under `docs/execution-pack/`.

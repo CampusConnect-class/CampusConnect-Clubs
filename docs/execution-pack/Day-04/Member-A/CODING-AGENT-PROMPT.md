@@ -1,14 +1,14 @@
 # Coding-agent prompt — Day 4: Integration and system verification
 
-You are working as **Member-A**, responsible for **Event Discovery & Frontend** on CampusConnect.
+You are working as **Member-A**, responsible for **Organization Discovery & Frontend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Verify public discovery journey (Epic E6): Test homepage, published listings, search/category filters, event details, empty and invalid states against integrated backend. Acceptance: All discovery scenarios pass or bugs are filed with reproduction steps.
+- Verify public discovery journey (Epic E6): Test homepage, published listings, search/category filters, club profile details, empty and invalid states against integrated backend. Acceptance: All discovery scenarios pass or bugs are filed with reproduction steps.
 - Fix discovery integration and responsive defects (Epic E3): Fix assigned UI/API integration bugs; ensure API errors are handled cleanly. Acceptance: No known critical discovery defect; fixes merged by PR.
-- Verify navigation and role-aware UI (Epic E6): Check navigation links and student/organizer views at mobile and desktop sizes. Acceptance: No dead links or inappropriate organizer controls shown to students.
+- Verify navigation and role-aware UI (Epic E6): Check navigation links and student/club officer views at mobile and desktop sizes. Acceptance: No dead links or inappropriate club officer controls shown to students.
 
 ## Required inputs
 Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if they are not supplied. E1–E6 are epic references, not issue keys. Confirm repository/remote if ambiguous. Ask for missing environment setup rather than guessing credentials.
@@ -36,7 +36,7 @@ Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
 - Feature freeze: only implement agreed MVP work, integration fixes and tests. Log defects as Jira Bugs with reproduction steps, expected/actual result, priority and owner.
-- Test the integrated journeys: browse/search/detail; sign up/login; register/cancel/My Events; organizer create/edit/publish/cancel/attendees; unauthorized requests rejected.
+- Test the integrated journeys: browse/search/detail; sign up/login; request/withdraw membership/My Clubs; club officer create/edit/publish/archive/membership requests/member roster; unauthorized requests rejected.
 
 ## Final report required
 Report:

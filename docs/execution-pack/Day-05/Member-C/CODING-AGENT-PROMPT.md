@@ -1,13 +1,13 @@
 # Coding-agent prompt — Day 5: Testing, quality gate and release candidate
 
-You are working as **Member-C**, responsible for **Authentication & Registration** on CampusConnect.
+You are working as **Member-C**, responsible for **Authentication & Memberships** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
 - Finalize authentication tests (Epic E6): Cover sign-up validation, password verification, session, logout and role checks. Acceptance: Critical auth tests pass in CI.
-- Finalize registration tests (Epic E6): Cover duplicate prevention, capacity, event state, cancellation ownership and My Events. Acceptance: Critical registration tests pass in CI.
+- Finalize membership request tests (Epic E6): Cover duplicate prevention, club visibility state, withdrawal ownership, membership state transitions and My Clubs. Acceptance: Critical membership request tests pass in CI.
 - Verify CI and secret handling (Epic E6): Confirm CI checks, `.gitignore`, `.env.example`, and GitHub/Vercel secret usage. Acceptance: No credentials committed; CI is green and failures can be diagnosed.
 
 ## Required inputs

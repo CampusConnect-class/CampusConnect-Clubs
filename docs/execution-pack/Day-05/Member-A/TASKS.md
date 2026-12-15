@@ -1,5 +1,5 @@
 # Day 5 — Testing, quality gate and release candidate
-## Your role: Event Discovery & Frontend
+## Your role: Organization Discovery & Frontend
 
 **Day goal:** Freeze features, strengthen automated test evidence, and produce a stable release candidate.
 
@@ -7,14 +7,14 @@
 ### 1. Finalize discovery unit/component tests
 - **Epic:** E6 (replace with actual Jira epic key)
 - **Assignee:** Member-A
-- **Implementation:** Cover event cards, search/filter behavior, empty and error states.
+- **Implementation:** Cover club cards, search/filter behavior, empty and error states.
 - **Acceptance criteria:** Tests pass consistently and run in CI.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ### 2. Finalize Playwright discovery journey
 - **Epic:** E6 (replace with actual Jira epic key)
 - **Assignee:** Member-A
-- **Implementation:** Automate opening site, browsing, filtering/searching and opening event details with deterministic data.
+- **Implementation:** Automate opening site, browsing, filtering/searching and opening club profile details with deterministic data.
 - **Acceptance criteria:** E2E journey passes locally and in CI where configured.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 

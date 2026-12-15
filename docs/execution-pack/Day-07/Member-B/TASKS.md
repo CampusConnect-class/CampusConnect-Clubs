@@ -1,20 +1,20 @@
 # Day 7 — Final verification, evidence and demonstration
-## Your role: Event Management & Backend
+## Your role: Organization Management & Backend
 
 **Day goal:** Verify production, complete evidence, and prepare a concise demonstration without adding scope.
 
 ## Your tasks
-### 1. Run final organizer smoke test
+### 1. Run final club officer smoke test
 - **Epic:** E6 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Verify organizer login, create/edit/publish/cancel, capacity and attendee listing.
-- **Acceptance criteria:** Organizer checks pass on production; evidence recorded.
+- **Implementation:** Verify club officer login, profile creation/editing/publishing/archival, and member listing.
+- **Acceptance criteria:** Club officer checks pass on production; evidence is recorded.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ### 2. Prepare management demo segment
 - **Epic:** E6 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Explain organizer features, Event model/API, validation and ownership authorization.
+- **Implementation:** Explain club officer features, Club model/API, validation and ownership authorization.
 - **Acceptance criteria:** Member can independently demonstrate and explain their work.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 

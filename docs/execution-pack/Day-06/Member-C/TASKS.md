@@ -1,5 +1,5 @@
 # Day 6 — Production deployment and documentation
-## Your role: Authentication & Registration
+## Your role: Authentication & Memberships
 
 **Day goal:** Deploy the release candidate to Vercel, configure production services safely, and finish docs.
 
@@ -14,7 +14,7 @@
 ### 2. Verify production authorization
 - **Epic:** E2 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Test student/organizer accounts, protected pages and direct API authorization.
+- **Implementation:** Test student/club officer accounts, protected pages and direct API authorization.
 - **Acceptance criteria:** Unauthorized direct requests are rejected.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 

@@ -1,5 +1,5 @@
 # Day 6 — Production deployment and documentation
-## Your role: Event Management & Backend
+## Your role: Organization Management & Backend
 
 **Day goal:** Deploy the release candidate to Vercel, configure production services safely, and finish docs.
 
@@ -11,11 +11,11 @@
 - **Acceptance criteria:** Production server connects; credentials are not committed or exposed client-side.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 2. Seed organizer and demo events
+### 2. Seed club officer and demo clubs
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Run controlled seed for demo organizer/events; handle demo credentials safely and do not publish real secrets.
-- **Acceptance criteria:** Organizer demo and sample events work; seed process is documented.
+- **Implementation:** Run controlled seed for demo club officer/clubs; handle demo credentials safely and do not publish real secrets.
+- **Acceptance criteria:** Club officer demo and sample clubs work; the seed process is documented.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ### 3. Document database and backend setup

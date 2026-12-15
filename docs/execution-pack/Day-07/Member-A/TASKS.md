@@ -1,5 +1,5 @@
 # Day 7 — Final verification, evidence and demonstration
-## Your role: Event Discovery & Frontend
+## Your role: Organization Discovery & Frontend
 
 **Day goal:** Verify production, complete evidence, and prepare a concise demonstration without adding scope.
 

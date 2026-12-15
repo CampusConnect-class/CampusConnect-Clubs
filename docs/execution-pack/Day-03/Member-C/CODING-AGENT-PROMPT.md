@@ -1,16 +1,16 @@
 # Coding-agent prompt — Day 3: Complete core user journeys
 
-You are working as **Member-C**, responsible for **Authentication & Registration** on CampusConnect.
+You are working as **Member-C**, responsible for **Authentication & Memberships** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Implement event registration endpoint (Epic E5): Implement POST `/api/events/[id]/register`; require signed-in student, published event, capacity and duplicate checks. Acceptance: Valid registration succeeds; duplicate/full/cancelled/unpublished attempts are rejected.
-- Implement registration cancellation (Epic E5): Implement DELETE endpoint with ownership checks and consistent cancelled status semantics. Acceptance: User can cancel own registration, not another user's.
-- Build My Events page (Epic E5): Show signed-in user's registrations and event details with empty/loading/error states. Acceptance: Only current user's registrations appear.
-- Add registration feedback and edge handling (Epic E5): Add success/error feedback and prevent repeated submissions; refresh UI after actions. Acceptance: User receives clear feedback and updated registration state.
-- Add registration tests (Epic E5): Cover duplicates, capacity, event status, cancellation ownership and access control. Acceptance: Critical registration rules are tested.
+- Implement club membership request endpoint (Epic E5): Implement POST `/api/clubs/[id]/membership`; require a signed-in student, a published club, and duplicate checks. Acceptance: A valid request succeeds; duplicate, archived, and unpublished club requests are rejected.
+- Implement membership request withdrawal (Epic E5): Implement the DELETE endpoint with ownership checks. Acceptance: A student can withdraw their own pending request or leave their approved membership, but cannot change another student's membership.
+- Build My Clubs page (Epic E5): Show signed-in user's membership requests and club profile details with empty/loading/error states. Acceptance: Only current user's membership requests appear.
+- Add membership request feedback and edge handling (Epic E5): Add success/error feedback and prevent repeated submissions; refresh UI after actions. Acceptance: User receives clear feedback and updated membership request state.
+- Add membership request tests (Epic E5): Cover duplicates, club visibility status, withdrawal ownership, state transitions and access control. Acceptance: Critical membership request rules are tested.
 
 ## Required inputs
 Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if they are not supplied. E1–E6 are epic references, not issue keys. Confirm repository/remote if ambiguous. Ask for missing environment setup rather than guessing credentials.

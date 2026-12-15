@@ -1,5 +1,5 @@
 # Day 1 — Foundation and team workflow
-## Your role: Event Management & Backend
+## Your role: Organization Management & Backend
 
 **Day goal:** Create a shared, runnable repository and establish contracts, database/auth foundations, Jira and CI.
 
@@ -18,10 +18,10 @@
 - **Acceptance criteria:** One shared connection helper exists; no duplicate connection implementations.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 3. Define Event model and constants
+### 3. Define Club model and constants
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Define title, description, category, location, start/end dates, capacity, status, organizer reference and timestamps; document enums.
+- **Implementation:** Define the Club fields and status enum in the shared contract: name, description, category, department/campus, contact details, optional membership information, status, ownerId and timestamps.
 - **Acceptance criteria:** Schema validates required fields and exports shared constants/types.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 

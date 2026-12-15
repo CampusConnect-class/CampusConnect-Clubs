@@ -18,14 +18,14 @@ export default function Home() {
           Campus life, connected
         </p>
         <h1 className="text-5xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-6xl">
-          Find your next campus moment.
+          Find your people. Find your place.
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-          A home for the events, people, and experiences that bring your campus
-          together.
+          Discover student clubs, explore what they do, and request to join a
+          community that feels like yours.
         </p>
         <p className="mt-10 inline-flex rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-800">
-          Getting things ready for your campus.
+          The clubs directory is getting ready for your campus.
         </p>
       </section>
 

@@ -1,38 +1,38 @@
 # Day 3 — Complete core user journeys
-## Your role: Event Management & Backend
+## Your role: Organization Management & Backend
 
-**Day goal:** Complete discovery, organizer management and registration journeys using real integrated data.
+**Day goal:** Complete discovery, club officer management and membership request journeys using real integrated data.
 
 ## Your tasks
-### 1. Implement event editing API and UI
+### 1. Implement club profile editing API and UI
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Implement PATCH endpoint and organizer edit form; enforce ownership server-side.
-- **Acceptance criteria:** Owner can edit; another user cannot edit the event.
+- **Implementation:** Implement PATCH endpoint and club officer edit form; enforce ownership server-side.
+- **Acceptance criteria:** Owner can edit; another user cannot edit the club.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 2. Implement publishing and cancellation
+### 2. Implement publishing and archival
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Implement draft/published/cancelled transitions and consistent public visibility rules.
-- **Acceptance criteria:** Only authorized owner can change status; cancelled events cannot be registered for.
+- **Implementation:** Implement draft/published/archived transitions and consistent public visibility rules.
+- **Acceptance criteria:** Only the authorized owner can change status; archived clubs cannot receive membership requests.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 3. Complete organizer dashboard
+### 3. Complete club officer dashboard
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Show organizer's own events, status, capacity and registration counts with create/edit links.
-- **Acceptance criteria:** Organizer sees only their own events and can navigate management actions.
+- **Implementation:** Show the club officer's own clubs, status and membership request counts with create/edit links.
+- **Acceptance criteria:** Club officers see only their own clubs and can navigate management actions.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 4. Implement attendee listing
+### 4. Implement member listing
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Implement protected attendee endpoint and basic attendee UI for event owner.
-- **Acceptance criteria:** Only event owner can view attendees.
+- **Implementation:** Implement protected member endpoint and basic member UI for club owner.
+- **Acceptance criteria:** Only club owner can view members.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 5. Add event management tests
+### 5. Add organization management tests
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
 - **Implementation:** Test create/edit/status/ownership/validation behavior.

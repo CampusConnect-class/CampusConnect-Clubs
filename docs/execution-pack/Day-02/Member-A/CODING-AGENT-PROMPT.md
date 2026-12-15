@@ -1,13 +1,13 @@
 # Coding-agent prompt — Day 2: First functional features
 
-You are working as **Member-A**, responsible for **Event Discovery & Frontend** on CampusConnect.
+You are working as **Member-A**, responsible for **Organization Discovery & Frontend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Build public homepage and discovery layout (Epic E3): Create landing/discovery page, navigation, event list section and responsive layout using typed mock data if API is not merged. Acceptance: Page renders at mobile/desktop sizes; no dead controls; loading/empty/error states exist.
-- Create reusable EventCard and event-list components (Epic E3): Build typed reusable cards showing title, date, location, category and availability when supplied. Acceptance: Components render from typed props and mock fixtures.
+- Build public homepage and discovery layout (Epic E3): Create landing/discovery page, navigation, club list section and responsive layout using typed mock data if API is not merged. Acceptance: Page renders at mobile/desktop sizes; no dead controls; loading/empty/error states exist.
+- Create reusable ClubCard and club-list components (Epic E3): Build typed reusable cards showing title, date, location, category and availability when supplied. Acceptance: Components render from typed props and mock fixtures.
 - Implement search and category-filter UI (Epic E3): Implement functional search/filter state behind a replaceable data adapter; do not invent API response formats. Acceptance: Search and filters visibly affect results; filtering logic is not duplicated.
 - Configure Playwright baseline (Epic E6): Add Playwright config and homepage smoke test if feasible; otherwise record a Day 3 follow-up. Acceptance: Playwright runs locally or exact blocker is recorded.
 

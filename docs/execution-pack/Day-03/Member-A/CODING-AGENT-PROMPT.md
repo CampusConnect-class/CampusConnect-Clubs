@@ -1,13 +1,13 @@
 # Coding-agent prompt — Day 3: Complete core user journeys
 
-You are working as **Member-A**, responsible for **Event Discovery & Frontend** on CampusConnect.
+You are working as **Member-A**, responsible for **Organization Discovery & Frontend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Implement event details page (Epic E3): Build `/events/[id]` showing event information and registration entry point. Acceptance: Valid ID displays correct event; invalid/missing ID has a useful not-found state.
-- Integrate discovery pages with event APIs (Epic E3): Replace mock adapter with B's agreed API; implement query/filter handling and API loading/error states. Acceptance: No production mock data; listing/detail use real API.
+- Implement club profile details page (Epic E3): Build `/clubs/[id]` showing club information and membership request entry point. Acceptance: Valid ID displays correct club; invalid/missing ID has a useful not-found state.
+- Integrate discovery pages with club APIs (Epic E3): Replace mock adapter with B's agreed API; implement query/filter handling and API loading/error states. Acceptance: No production mock data; listing/detail use real API.
 - Complete search, filtering and responsive layouts (Epic E3): Verify filters/search against real data and refine mobile/tablet behavior. Acceptance: Search/category results are correct; key pages are responsive.
 - Add discovery tests (Epic E3): Test cards, filtering, empty/error states and browse-to-detail journey. Acceptance: Relevant unit/E2E tests pass.
 

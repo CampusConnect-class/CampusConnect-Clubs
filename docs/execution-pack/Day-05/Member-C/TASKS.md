@@ -1,5 +1,5 @@
 # Day 5 — Testing, quality gate and release candidate
-## Your role: Authentication & Registration
+## Your role: Authentication & Memberships
 
 **Day goal:** Freeze features, strengthen automated test evidence, and produce a stable release candidate.
 
@@ -11,11 +11,11 @@
 - **Acceptance criteria:** Critical auth tests pass in CI.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 2. Finalize registration tests
+### 2. Finalize membership request tests
 - **Epic:** E6 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Cover duplicate prevention, capacity, event state, cancellation ownership and My Events.
-- **Acceptance criteria:** Critical registration tests pass in CI.
+- **Implementation:** Cover duplicate prevention, club visibility state, withdrawal ownership, membership state transitions and My Clubs.
+- **Acceptance criteria:** Critical membership request tests pass in CI.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ### 3. Verify CI and secret handling

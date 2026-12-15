@@ -12,6 +12,6 @@
 - Keep PRs focused; update from main safely and never force-push shared branches.
 
 ## Member folders
-- Member-A: Event Discovery & Frontend
-- Member-B: Event Management & Backend
-- Member-C: Authentication & Registration
+- Member-A: Organization Discovery & Frontend
+- Member-B: Organization Management & Backend
+- Member-C: Authentication & Memberships

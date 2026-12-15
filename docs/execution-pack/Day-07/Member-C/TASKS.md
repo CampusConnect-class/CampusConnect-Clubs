@@ -1,20 +1,20 @@
 # Day 7 — Final verification, evidence and demonstration
-## Your role: Authentication & Registration
+## Your role: Authentication & Memberships
 
 **Day goal:** Verify production, complete evidence, and prepare a concise demonstration without adding scope.
 
 ## Your tasks
-### 1. Run final auth and registration smoke test
+### 1. Run final auth and membership request smoke test
 - **Epic:** E6 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Verify sign-up/login/logout, registration, duplicate prevention, cancellation and My Events.
-- **Acceptance criteria:** Account/registration checks pass on production; evidence recorded.
+- **Implementation:** Verify sign-up/login/logout, membership request, duplicate prevention, withdrawal and My Clubs.
+- **Acceptance criteria:** Account/membership request checks pass on production; evidence recorded.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 2. Prepare registration and CI/CD demo segment
+### 2. Prepare membership request and CI/CD demo segment
 - **Epic:** E6 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Explain auth/registration and demonstrate GitHub Actions checks and failure diagnosis.
+- **Implementation:** Explain auth/membership request and demonstrate GitHub Actions checks and failure diagnosis.
 - **Acceptance criteria:** Member can explain own code and CI pipeline.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 

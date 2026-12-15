@@ -1,13 +1,13 @@
 # Coding-agent prompt — Day 6: Production deployment and documentation
 
-You are working as **Member-C**, responsible for **Authentication & Registration** on CampusConnect.
+You are working as **Member-C**, responsible for **Authentication & Memberships** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
 - Configure production authentication environment (Epic E6): Set auth secret/base URL/provider variables in Vercel; verify cookie/session behavior on production domain. Acceptance: Sign-up/login/logout work on deployed domain; secrets stay in settings.
-- Verify production authorization (Epic E2): Test student/organizer accounts, protected pages and direct API authorization. Acceptance: Unauthorized direct requests are rejected.
+- Verify production authorization (Epic E2): Test student/club officer accounts, protected pages and direct API authorization. Acceptance: Unauthorized direct requests are rejected.
 - Document environment and testing (Epic E6): Document variable names (not values), test commands, CI workflows and troubleshooting. Acceptance: Setup/testing documentation is complete and contains no secrets.
 
 ## Required inputs

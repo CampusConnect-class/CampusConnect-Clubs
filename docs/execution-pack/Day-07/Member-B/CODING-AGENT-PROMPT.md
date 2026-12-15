@@ -1,13 +1,13 @@
 # Coding-agent prompt — Day 7: Final verification, evidence and demonstration
 
-You are working as **Member-B**, responsible for **Event Management & Backend** on CampusConnect.
+You are working as **Member-B**, responsible for **Organization Management & Backend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Run final organizer smoke test (Epic E6): Verify organizer login, create/edit/publish/cancel, capacity and attendee listing. Acceptance: Organizer checks pass on production; evidence recorded.
-- Prepare management demo segment (Epic E6): Explain organizer features, Event model/API, validation and ownership authorization. Acceptance: Member can independently demonstrate and explain their work.
+- Run final club officer smoke test (Epic E6): Verify club officer login, profile creation/editing/publishing/archival, and member listing. Acceptance: Club officer checks pass on production; evidence is recorded.
+- Prepare management demo segment (Epic E6): Explain club officer features, Club model/API, validation and ownership authorization. Acceptance: Member can independently demonstrate and explain their work.
 - Audit backend documentation (Epic E6): Verify models/API/setup docs match shipped implementation. Acceptance: No obsolete endpoint/schema documentation remains.
 
 ## Required inputs

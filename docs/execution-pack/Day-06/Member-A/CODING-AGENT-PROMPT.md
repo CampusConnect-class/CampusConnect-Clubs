@@ -1,6 +1,6 @@
 # Coding-agent prompt — Day 6: Production deployment and documentation
 
-You are working as **Member-A**, responsible for **Event Discovery & Frontend** on CampusConnect.
+You are working as **Member-A**, responsible for **Organization Discovery & Frontend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.

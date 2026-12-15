@@ -1,6 +1,6 @@
 # Day 3 — Complete core user journeys
 
-**Goal:** Complete discovery, organizer management and registration journeys using real integrated data.
+**Goal:** Complete discovery, club officer management and membership request journeys using real integrated data.
 
 ## Shared actions
 - All members: confirm the Member A/B/C assignments and ensure access to GitHub and Jira.
@@ -12,6 +12,6 @@
 - Keep PRs focused; update from main safely and never force-push shared branches.
 
 ## Member folders
-- Member-A: Event Discovery & Frontend
-- Member-B: Event Management & Backend
-- Member-C: Authentication & Registration
+- Member-A: Organization Discovery & Frontend
+- Member-B: Organization Management & Backend
+- Member-C: Authentication & Memberships

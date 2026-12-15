@@ -14,9 +14,9 @@
 - Create docs/API-CONTRACTS.md with exact JSON field names and error convention after the team agrees them.
 
 ## Member folders
-- Member-A: Event Discovery & Frontend
-- Member-B: Event Management & Backend
-- Member-C: Authentication & Registration
+- Member-A: Organization Discovery & Frontend
+- Member-B: Organization Management & Backend
+- Member-C: Authentication & Memberships
 
 ## Current team assignment
 - Member A: `Bethlehemyi`

@@ -1,16 +1,16 @@
 # Coding-agent prompt — Day 3: Complete core user journeys
 
-You are working as **Member-B**, responsible for **Event Management & Backend** on CampusConnect.
+You are working as **Member-B**, responsible for **Organization Management & Backend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Implement event editing API and UI (Epic E4): Implement PATCH endpoint and organizer edit form; enforce ownership server-side. Acceptance: Owner can edit; another user cannot edit the event.
-- Implement publishing and cancellation (Epic E4): Implement draft/published/cancelled transitions and consistent public visibility rules. Acceptance: Only authorized owner can change status; cancelled events cannot be registered for.
-- Complete organizer dashboard (Epic E4): Show organizer's own events, status, capacity and registration counts with create/edit links. Acceptance: Organizer sees only their own events and can navigate management actions.
-- Implement attendee listing (Epic E4): Implement protected attendee endpoint and basic attendee UI for event owner. Acceptance: Only event owner can view attendees.
-- Add event management tests (Epic E4): Test create/edit/status/ownership/validation behavior. Acceptance: Positive and negative authorization cases are covered.
+- Implement club profile editing API and UI (Epic E4): Implement PATCH endpoint and club officer edit form; enforce ownership server-side. Acceptance: Owner can edit; another user cannot edit the club.
+- Implement publishing and archival (Epic E4): Implement draft/published/archived transitions and consistent public visibility rules. Acceptance: Only the authorized owner can change status; archived clubs cannot receive membership requests.
+- Complete club officer dashboard (Epic E4): Show the officer's own clubs, status, and membership request counts with create/edit links. Acceptance: Club officers see only their own clubs and can navigate management actions.
+- Implement member listing (Epic E4): Implement protected member endpoint and basic member UI for club owner. Acceptance: Only club owner can view members.
+- Add organization management tests (Epic E4): Test create/edit/status/ownership/validation behavior. Acceptance: Positive and negative authorization cases are covered.
 
 ## Required inputs
 Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if they are not supplied. E1–E6 are epic references, not issue keys. Confirm repository/remote if ambiguous. Ask for missing environment setup rather than guessing credentials.

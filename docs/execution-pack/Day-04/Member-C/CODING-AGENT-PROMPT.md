@@ -1,14 +1,14 @@
 # Coding-agent prompt — Day 4: Integration and system verification
 
-You are working as **Member-C**, responsible for **Authentication & Registration** on CampusConnect.
+You are working as **Member-C**, responsible for **Authentication & Memberships** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Verify authentication and registration journeys (Epic E6): Test sign-up/login/logout, protected routes, registration, duplicate prevention, capacity, cancellation and My Events. Acceptance: All scenarios pass or bugs are filed.
+- Verify authentication and membership request journeys (Epic E6): Test sign-up/login/logout, protected routes, membership requests, duplicate prevention, withdrawal, state transitions and My Clubs. Acceptance: All scenarios pass or bugs are filed.
 - Fix session and authorization defects (Epic E2): Resolve assigned auth/session/role issues and verify server-side enforcement. Acceptance: No known critical auth defect remains.
-- Verify registration consistency (Epic E5): Test repeated requests, capacity boundaries, cancellation and attendee counts; fix race/consistency issues within MVP scope. Acceptance: Registration invariants hold; limitations are documented.
+- Verify membership request consistency (Epic E5): Test repeated requests, membership state transitions, withdrawal and member counts; fix race/consistency issues within MVP scope. Acceptance: Membership invariants hold; limitations are documented.
 
 ## Required inputs
 Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if they are not supplied. E1–E6 are epic references, not issue keys. Confirm repository/remote if ambiguous. Ask for missing environment setup rather than guessing credentials.
@@ -36,7 +36,7 @@ Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
 - Feature freeze: only implement agreed MVP work, integration fixes and tests. Log defects as Jira Bugs with reproduction steps, expected/actual result, priority and owner.
-- Test the integrated journeys: browse/search/detail; sign up/login; register/cancel/My Events; organizer create/edit/publish/cancel/attendees; unauthorized requests rejected.
+- Test the integrated journeys: browse/search/detail; sign up/login; request/withdraw membership/My Clubs; club officer create/edit/publish/archive/membership requests/member roster; unauthorized requests rejected.
 
 ## Final report required
 Report:

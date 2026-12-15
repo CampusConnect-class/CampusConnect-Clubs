@@ -1,21 +1,21 @@
 # Day 4 — Integration and system verification
-## Your role: Event Management & Backend
+## Your role: Organization Management & Backend
 
 **Day goal:** Integrate all features, test end-to-end journeys, and fix cross-feature defects.
 
 ## Your tasks
-### 1. Verify event management and ownership
+### 1. Verify organization management and ownership
 - **Epic:** E6 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Test create/edit/publish/cancel/capacity/attendees and unauthorized access.
+- **Implementation:** Test profile creation/editing/publishing/archival, membership request review, member roster access and authorization.
 - **Acceptance criteria:** All scenarios pass or Jira bugs are filed.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 2. Fix event API and database defects
+### 2. Fix club API and database defects
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
 - **Implementation:** Resolve assigned schema/query/validation/data consistency defects.
-- **Acceptance criteria:** No known critical event API defect; fixes merged by PR.
+- **Acceptance criteria:** No known critical club API defect; fixes merged by PR.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ### 3. Verify seed data and fresh database setup
@@ -32,7 +32,7 @@
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
 - Feature freeze: only implement agreed MVP work, integration fixes and tests. Log defects as Jira Bugs with reproduction steps, expected/actual result, priority and owner.
-- Test the integrated journeys: browse/search/detail; sign up/login; register/cancel/My Events; organizer create/edit/publish/cancel/attendees; unauthorized requests rejected.
+- Test the integrated journeys: browse/search/detail; sign up/login; request/withdraw membership/My Clubs; club officer create/edit/publish/archive/membership requests/member roster; unauthorized requests rejected.
 
 ## GitHub actions expected
 - Inspect working tree, current branch, remotes, lockfile/package manager, scripts and latest remote main before editing.

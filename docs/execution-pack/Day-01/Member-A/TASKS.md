@@ -1,5 +1,5 @@
 # Day 1 — Foundation and team workflow
-## Your role: Event Discovery & Frontend
+## Your role: Organization Discovery & Frontend
 
 **Day goal:** Create a shared, runnable repository and establish contracts, database/auth foundations, Jira and CI.
 
@@ -21,7 +21,7 @@
 ### 3. Create Jira project, Kanban board and epics
 - **Epic:** E1 (replace with actual Jira epic key)
 - **Assignee:** Member-A
-- **Implementation:** Create Backlog/To Do/In Progress/In Review/Done columns and six epics: Foundation & DevOps; Authentication & Accounts; Event Discovery; Event Management; Event Registration; Testing, Deployment & Documentation.
+- **Implementation:** Create Backlog/To Do/In Progress/In Review/Done columns and six epics: Foundation & DevOps; Authentication & Accounts; Organization Discovery; Organization Management; Membership Management; Testing, Deployment & Documentation.
 - **Acceptance criteria:** All members can access board; epics and columns exist.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 

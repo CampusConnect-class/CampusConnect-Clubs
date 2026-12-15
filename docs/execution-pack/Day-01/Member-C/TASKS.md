@@ -1,5 +1,5 @@
 # Day 1 — Foundation and team workflow
-## Your role: Authentication & Registration
+## Your role: Authentication & Memberships
 
 **Day goal:** Create a shared, runnable repository and establish contracts, database/auth foundations, Jira and CI.
 
@@ -7,7 +7,7 @@
 ### 1. Define User model and roles
 - **Epic:** E2 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** The initial scaffold is already on `main`, created by Member-B. Branch from the latest `main`; coordinate with B to reuse the shared connection helper. Define normalized unique email, name, passwordHash and student/organizer role.
+- **Implementation:** The initial scaffold is already on `main`, created by Member-B. Branch from the latest `main`; coordinate with B to reuse the shared connection helper. Define normalized unique email, name, passwordHash and student/club_officer role.
 - **Acceptance criteria:** Email is unique/normalized; role defaults to student; passwordHash is never exposed.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
@@ -25,11 +25,11 @@
 - **Acceptance criteria:** No plaintext password storage/logging; valid and invalid password checks are covered.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 4. Agree Registration data contract
+### 4. Agree membership data contract
 - **Epic:** E5 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Coordinate with B; define userId, eventId, status and registeredAt plus unique user/event pair. Implement only if shared DB conventions are ready.
-- **Acceptance criteria:** Registration schema contract is documented; no competing connection or conflicting model.
+- **Implementation:** Coordinate with B; define userId, clubId, status and requestedAt plus unique user/club pair. Implement only if shared DB conventions are ready.
+- **Acceptance criteria:** Membership schema contract is documented; no competing connection or conflicting model.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ## Shared actions and dependencies

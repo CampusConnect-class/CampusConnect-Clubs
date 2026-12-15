@@ -1,6 +1,6 @@
 # Coding-agent prompt — Day 1: Foundation and team workflow
 
-You are working as **Member-B**, responsible for **Event Management & Backend** on CampusConnect.
+You are working as **Member-B**, responsible for **Organization Management & Backend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
@@ -8,7 +8,7 @@ Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.
 ## Today's assigned scope
 - Set up MongoDB Atlas development database (Epic E1): Create development database and credentials; communicate variable names and safe setup steps. Never commit or paste secrets into source. Acceptance: Database connection works locally; `.env.example` has names/placeholders only.
 - Implement shared Mongoose connection utility (Epic E1): The initial scaffold is already on `main`, created by Member-B. Branch from the latest `main` and implement a reusable Next.js-safe connection helper. Acceptance: One shared connection helper exists; no duplicate connection implementations.
-- Define Event model and constants (Epic E4): Define title, description, category, location, start/end dates, capacity, status, organizer reference and timestamps; document enums. Acceptance: Schema validates required fields and exports shared constants/types.
+- Define Club model and constants (Epic E4): Use the shared contract fields: name, description, category, department/campus, contact details, optional membership information, status, ownerId and timestamps. Acceptance: Schema validates required fields and exports shared constants/types.
 - Document database setup (Epic E1): Add local database setup and seed-script notes to docs/README. Acceptance: Setup instructions contain no real credentials and can be followed.
 
 ## Required inputs

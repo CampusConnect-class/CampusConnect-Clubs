@@ -1,6 +1,6 @@
 # Coding-agent prompt — Day 1: Foundation and team workflow
 
-You are working as **Member-A**, responsible for **Event Discovery & Frontend** on CampusConnect.
+You are working as **Member-A**, responsible for **Organization Discovery & Frontend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
@@ -8,7 +8,7 @@ Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.
 ## Today's assigned scope
 - Bootstrap Next.js repository (Epic E1): The Next.js App Router + TypeScript scaffold, Tailwind setup, shared layout, and starter page are already on `main`, created by Member-B. Do not recreate it or commit directly to `main`; verify the baseline and sync Jira only in line with the Definition of Done.
 - Create GitHub repository and invite members (Epic E1): The public repository exists with `main` as its default branch. Member-A and Member-C already have write access.
-- Create Jira project, Kanban board and epics (Epic E1): Create Backlog/To Do/In Progress/In Review/Done columns and six epics: Foundation & DevOps; Authentication & Accounts; Event Discovery; Event Management; Event Registration; Testing, Deployment & Documentation. Acceptance: All members can access board; epics and columns exist.
+- Create Jira project, Kanban board and epics (Epic E1): Create Backlog/To Do/In Progress/In Review/Done columns and six epics: Foundation & DevOps; Authentication & Accounts; Organization Discovery; Organization Management; Membership Management; Testing, Deployment & Documentation. Acceptance: All members can access board; epics and columns exist.
 - Create README and contribution conventions (Epic E1): A project README already documents purpose, stack, setup, environment policy, branch/PR rules and roles. Review it for accuracy; avoid creating a duplicate. Acceptance: A new contributor can follow setup instructions without verbal help.
 
 ## Required inputs
