@@ -74,5 +74,5 @@ the tracked pack under `docs/execution-pack/`.
 ## Agent skills
 
 The team can use the [CampusConnect agent skills](docs/skills/README.md) for
-daily implementation handoffs and end-of-day verification. Skill files are
-available to GitHub Copilot, Cline, and Claude Code.
+day kickoff, daily implementation handoffs, and end-of-day verification. Skill
+files are available to GitHub Copilot, Cline, and Claude Code.

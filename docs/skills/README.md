@@ -3,7 +3,10 @@
 These project skills are versioned for team use:
 
 - `campusconnect-end-of-day-review`: verify the day's assigned work for Members A, B, and C against task acceptance criteria, code, tests, Jira, and GitHub; apply only clear, bounded local fixes.
-- `campusconnect-day-task`: resolve a member/day, load the corresponding execution-pack instructions, and implement or prepare a prompt for the assigned work.
+- `campusconnect-day-kickoff`: before work begins, verify the day's tasks for all members and move eligible, unstarted Jira issues to To Do.
+- `campusconnect-day-task`: resolve a member/day, inspect existing work and blockers, use Jira transitions when available, implement the assigned tasks, and give the member an exact handoff checklist.
+
+The day-task skill moves issues to In Progress when work begins and to In Review when implementation is ready for review. It marks an issue Done only after acceptance criteria pass, the PR is reviewed, and the changes are merged, as required by the shared contract.
 
 ## IDE locations
 
