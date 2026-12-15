@@ -70,3 +70,9 @@ for product scope, roles, data model, and team workflow, and
 [docs/API-CONTRACTS.md](docs/API-CONTRACTS.md) for the agreed request and
 response shapes. The original ZIP and root-level extraction are ignored; use
 the tracked pack under `docs/execution-pack/`.
+
+## Agent skills
+
+The team can use the [CampusConnect agent skills](docs/skills/README.md) for
+daily implementation handoffs and end-of-day verification. Skill files are
+available to GitHub Copilot, Cline, and Claude Code.
