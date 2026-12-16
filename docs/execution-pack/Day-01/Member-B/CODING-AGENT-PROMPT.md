@@ -1,14 +1,14 @@
 # Coding-agent prompt — Day 1: Foundation and team workflow
 
-You are working as **Member-B**, responsible for **Event Management & Backend** on CampusConnect.
+You are working as **Member-B**, responsible for **Organization Management & Backend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
 - Set up MongoDB Atlas development database (Epic E1): Create development database and credentials; communicate variable names and safe setup steps. Never commit or paste secrets into source. Acceptance: Database connection works locally; `.env.example` has names/placeholders only.
-- Implement shared Mongoose connection utility (Epic E1): After A pushes bootstrap, branch from latest main and implement a reusable Next.js-safe connection helper. Acceptance: One shared connection helper exists; no duplicate connection implementations.
-- Define Event model and constants (Epic E4): Define title, description, category, location, start/end dates, capacity, status, organizer reference and timestamps; document enums. Acceptance: Schema validates required fields and exports shared constants/types.
+- Implement shared Mongoose connection utility (Epic E1): The initial scaffold is already on `main`, created by Member-B. Branch from the latest `main` and implement a reusable Next.js-safe connection helper. Acceptance: One shared connection helper exists; no duplicate connection implementations.
+- Define Club model and constants (Epic E4): Use the shared contract fields: name, description, category, department/campus, contact details, optional membership information, status, ownerId and timestamps. Acceptance: Schema validates required fields and exports shared constants/types.
 - Document database setup (Epic E1): Add local database setup and seed-script notes to docs/README. Acceptance: Setup instructions contain no real credentials and can be followed.
 
 ## Required inputs
@@ -36,7 +36,7 @@ Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if
 - Use the agreed shared contract and API docs. Do not change request/response shapes or shared model semantics unilaterally.
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
-- A creates and pushes the initial Next.js scaffold to main first. B and C fetch that commit before creating their branches.
+- The initial scaffold and repository are already on `main`, created by Member-B. All follow-up work branches from the latest `main`.
 - Create six Jira epics and a Kanban board with Backlog, To Do, In Progress, In Review and Done.
 - Create `.github/workflows/ci.yml` for pushes to working branches and PRs to main: install, lint, typecheck, tests when configured, production build. Do not silently skip a missing test script.
 - Create docs/API-CONTRACTS.md with exact JSON field names and error convention after the team agrees them.

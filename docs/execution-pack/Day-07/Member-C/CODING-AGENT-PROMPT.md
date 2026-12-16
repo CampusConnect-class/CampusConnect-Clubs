@@ -1,13 +1,13 @@
 # Coding-agent prompt — Day 7: Final verification, evidence and demonstration
 
-You are working as **Member-C**, responsible for **Authentication & Registration** on CampusConnect.
+You are working as **Member-C**, responsible for **Authentication & Memberships** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Run final auth and registration smoke test (Epic E6): Verify sign-up/login/logout, registration, duplicate prevention, cancellation and My Events. Acceptance: Account/registration checks pass on production; evidence recorded.
-- Prepare registration and CI/CD demo segment (Epic E6): Explain auth/registration and demonstrate GitHub Actions checks and failure diagnosis. Acceptance: Member can explain own code and CI pipeline.
+- Run final auth and membership request smoke test (Epic E6): Verify sign-up/login/logout, membership request, duplicate prevention, withdrawal and My Clubs. Acceptance: Account/membership request checks pass on production; evidence recorded.
+- Prepare membership request and CI/CD demo segment (Epic E6): Explain auth/membership request and demonstrate GitHub Actions checks and failure diagnosis. Acceptance: Member can explain own code and CI pipeline.
 - Audit Jira/GitHub contribution evidence (Epic E6): Verify Jira issues link to branches/PRs and each member has meaningful commits, authored PRs and reviews. Acceptance: Contribution evidence is accurate and visible.
 
 ## Required inputs

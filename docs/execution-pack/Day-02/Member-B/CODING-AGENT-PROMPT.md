@@ -1,15 +1,15 @@
 # Coding-agent prompt — Day 2: First functional features
 
-You are working as **Member-B**, responsible for **Event Management & Backend** on CampusConnect.
+You are working as **Member-B**, responsible for **Organization Management & Backend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Implement public event read APIs (Epic E4): Implement GET `/api/events` for published events with agreed search/category params and GET `/api/events/[id]`. Acceptance: Correct response shapes; unpublished/cancelled events are not exposed publicly.
-- Implement event creation API and validation (Epic E4): Implement POST `/api/events` with server-side organizer authorization and validation. Acceptance: Anonymous/student requests rejected; valid organizer creates event; invalid data returns useful errors.
-- Build organizer event creation form (Epic E4): Create organizer-only event form with validation, loading, success and error states. Acceptance: Organizer can create an event; unauthorized users cannot create through UI or API.
-- Add event seed data (Epic E4): Create deterministic development seed for sample events; make repeat runs safe. Acceptance: Seed is repeatable and sample published events appear in discovery.
+- Implement public club read APIs (Epic E4): Implement GET `/api/clubs` for published clubs with agreed search/category params and GET `/api/clubs/[id]`. Acceptance: Correct response shapes; unpublished/archived clubs are not exposed publicly.
+- Implement club profile creation API and validation (Epic E4): Implement POST `/api/clubs` with server-side club officer authorization and validation. Acceptance: Anonymous/student requests rejected; valid club officer creates club; invalid data returns useful errors.
+- Build club profile creation form (Epic E4): Create a club officer-only form with validation, loading, success and error states. Acceptance: A club officer can create a club; unauthorized users cannot create it through the UI or API.
+- Add club seed data (Epic E4): Create deterministic development seed for sample clubs; make repeat runs safe. Acceptance: Seed is repeatable and sample published clubs appear in discovery.
 
 ## Required inputs
 Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if they are not supplied. E1–E6 are epic references, not issue keys. Confirm repository/remote if ambiguous. Ask for missing environment setup rather than guessing credentials.

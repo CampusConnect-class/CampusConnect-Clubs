@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CampusConnect | Campus events, connected",
-  description: "Discover events and connect with your campus community.",
+  title: "CampusConnect | Student clubs, connected",
+  description:
+    "Discover campus clubs and organizations, explore their profiles, and find your community.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

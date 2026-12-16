@@ -1,35 +1,35 @@
 # Day 2 — First functional features
-## Your role: Event Management & Backend
+## Your role: Organization Management & Backend
 
 **Day goal:** Each member delivers a demonstrable first feature slice with a reviewed PR.
 
 ## Your tasks
-### 1. Implement public event read APIs
+### 1. Implement public club read APIs
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Implement GET `/api/events` for published events with agreed search/category params and GET `/api/events/[id]`.
-- **Acceptance criteria:** Correct response shapes; unpublished/cancelled events are not exposed publicly.
+- **Implementation:** Implement GET `/api/clubs` for published clubs with agreed search/category params and GET `/api/clubs/[id]`.
+- **Acceptance criteria:** Correct response shapes; unpublished/archived clubs are not exposed publicly.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 2. Implement event creation API and validation
+### 2. Implement club profile creation API and validation
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Implement POST `/api/events` with server-side organizer authorization and validation.
-- **Acceptance criteria:** Anonymous/student requests rejected; valid organizer creates event; invalid data returns useful errors.
+- **Implementation:** Implement POST `/api/clubs` with server-side club officer authorization and validation.
+- **Acceptance criteria:** Anonymous/student requests rejected; valid club officer creates club; invalid data returns useful errors.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 3. Build organizer event creation form
+### 3. Build club officer club profile creation form
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Create organizer-only event form with validation, loading, success and error states.
-- **Acceptance criteria:** Organizer can create an event; unauthorized users cannot create through UI or API.
+- **Implementation:** Create club officer-only club form with validation, loading, success and error states.
+- **Acceptance criteria:** A club officer can create a club; unauthorized users cannot create it through the UI or API.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 4. Add event seed data
+### 4. Add club seed data
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Create deterministic development seed for sample events; make repeat runs safe.
-- **Acceptance criteria:** Seed is repeatable and sample published events appear in discovery.
+- **Implementation:** Create deterministic development seed for sample clubs; make repeat runs safe.
+- **Acceptance criteria:** Seed is repeatable and sample published clubs appear in discovery.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ## Shared actions and dependencies

@@ -1,13 +1,13 @@
 # Coding-agent prompt — Day 4: Integration and system verification
 
-You are working as **Member-B**, responsible for **Event Management & Backend** on CampusConnect.
+You are working as **Member-B**, responsible for **Organization Management & Backend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Verify event management and ownership (Epic E6): Test create/edit/publish/cancel/capacity/attendees and unauthorized access. Acceptance: All scenarios pass or Jira bugs are filed.
-- Fix event API and database defects (Epic E4): Resolve assigned schema/query/validation/data consistency defects. Acceptance: No known critical event API defect; fixes merged by PR.
+- Verify organization management and ownership (Epic E6): Test profile creation/editing/publishing/archival, membership request review, member roster access and authorization. Acceptance: All scenarios pass or Jira bugs are filed.
+- Fix club API and database defects (Epic E4): Resolve assigned schema/query/validation/data consistency defects. Acceptance: No known critical club API defect; fixes merged by PR.
 - Verify seed data and fresh database setup (Epic E6): Run documented setup/seed on a clean development database. Acceptance: Fresh setup is reproducible and demo data is usable.
 
 ## Required inputs
@@ -36,7 +36,7 @@ Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
 - Feature freeze: only implement agreed MVP work, integration fixes and tests. Log defects as Jira Bugs with reproduction steps, expected/actual result, priority and owner.
-- Test the integrated journeys: browse/search/detail; sign up/login; register/cancel/My Events; organizer create/edit/publish/cancel/attendees; unauthorized requests rejected.
+- Test the integrated journeys: browse/search/detail; sign up/login; request/withdraw membership/My Clubs; club officer create/edit/publish/archive/membership requests/member roster; unauthorized requests rejected.
 
 ## Final report required
 Report:

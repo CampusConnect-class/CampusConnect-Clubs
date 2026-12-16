@@ -1,13 +1,13 @@
 # Day 4 — Integration and system verification
-## Your role: Authentication & Registration
+## Your role: Authentication & Memberships
 
 **Day goal:** Integrate all features, test end-to-end journeys, and fix cross-feature defects.
 
 ## Your tasks
-### 1. Verify authentication and registration journeys
+### 1. Verify authentication and membership request journeys
 - **Epic:** E6 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Test sign-up/login/logout, protected routes, registration, duplicate prevention, capacity, cancellation and My Events.
+- **Implementation:** Test sign-up/login/logout, protected routes, membership requests, duplicate prevention, withdrawal, state transitions and My Clubs.
 - **Acceptance criteria:** All scenarios pass or bugs are filed.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
@@ -18,11 +18,11 @@
 - **Acceptance criteria:** No known critical auth defect remains.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 3. Verify registration consistency
+### 3. Verify membership request consistency
 - **Epic:** E5 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Test repeated requests, capacity boundaries, cancellation and attendee counts; fix race/consistency issues within MVP scope.
-- **Acceptance criteria:** Registration invariants hold; limitations are documented.
+- **Implementation:** Test repeated requests, membership state transitions, withdrawal and member counts; fix race/consistency issues within MVP scope.
+- **Acceptance criteria:** Membership invariants hold; limitations are documented.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ## Shared actions and dependencies
@@ -32,7 +32,7 @@
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
 - Feature freeze: only implement agreed MVP work, integration fixes and tests. Log defects as Jira Bugs with reproduction steps, expected/actual result, priority and owner.
-- Test the integrated journeys: browse/search/detail; sign up/login; register/cancel/My Events; organizer create/edit/publish/cancel/attendees; unauthorized requests rejected.
+- Test the integrated journeys: browse/search/detail; sign up/login; request/withdraw membership/My Clubs; club officer create/edit/publish/archive/membership requests/member roster; unauthorized requests rejected.
 
 ## GitHub actions expected
 - Inspect working tree, current branch, remotes, lockfile/package manager, scripts and latest remote main before editing.

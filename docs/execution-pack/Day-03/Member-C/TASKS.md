@@ -1,42 +1,42 @@
 # Day 3 — Complete core user journeys
-## Your role: Authentication & Registration
+## Your role: Authentication & Memberships
 
-**Day goal:** Complete discovery, organizer management and registration journeys using real integrated data.
+**Day goal:** Complete discovery, club officer management and membership request journeys using real integrated data.
 
 ## Your tasks
-### 1. Implement event registration endpoint
+### 1. Implement club membership request endpoint
 - **Epic:** E5 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Implement POST `/api/events/[id]/register`; require signed-in student, published event, capacity and duplicate checks.
-- **Acceptance criteria:** Valid registration succeeds; duplicate/full/cancelled/unpublished attempts are rejected.
+- **Implementation:** Implement POST `/api/clubs/[id]/membership`; require a signed-in student, a published club, and duplicate checks.
+- **Acceptance criteria:** Valid membership request succeeds; duplicate/full/archived/unpublished attempts are rejected.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 2. Implement registration cancellation
+### 2. Implement membership request withdrawal
 - **Epic:** E5 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Implement DELETE endpoint with ownership checks and consistent cancelled status semantics.
-- **Acceptance criteria:** User can cancel own registration, not another user's.
+- **Implementation:** Implement DELETE endpoint with ownership checks and consistent archived status semantics.
+- **Acceptance criteria:** User can withdraw own membership request, not another user's.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 3. Build My Events page
+### 3. Build My Clubs page
 - **Epic:** E5 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Show signed-in user's registrations and event details with empty/loading/error states.
-- **Acceptance criteria:** Only current user's registrations appear.
+- **Implementation:** Show signed-in user's membership requests and club profile details with empty/loading/error states.
+- **Acceptance criteria:** Only current user's membership requests appear.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 4. Add registration feedback and edge handling
+### 4. Add membership request feedback and edge handling
 - **Epic:** E5 (replace with actual Jira epic key)
 - **Assignee:** Member-C
 - **Implementation:** Add success/error feedback and prevent repeated submissions; refresh UI after actions.
-- **Acceptance criteria:** User receives clear feedback and updated registration state.
+- **Acceptance criteria:** User receives clear feedback and updated membership request state.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 5. Add registration tests
+### 5. Add membership request tests
 - **Epic:** E5 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Cover duplicates, capacity, event status, cancellation ownership and access control.
-- **Acceptance criteria:** Critical registration rules are tested.
+- **Implementation:** Cover duplicates, club visibility status, withdrawal ownership and access control.
+- **Acceptance criteria:** Critical membership request rules are tested.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ## Shared actions and dependencies

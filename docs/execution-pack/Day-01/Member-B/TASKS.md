@@ -1,5 +1,5 @@
 # Day 1 — Foundation and team workflow
-## Your role: Event Management & Backend
+## Your role: Organization Management & Backend
 
 **Day goal:** Create a shared, runnable repository and establish contracts, database/auth foundations, Jira and CI.
 
@@ -14,14 +14,14 @@
 ### 2. Implement shared Mongoose connection utility
 - **Epic:** E1 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** After A pushes bootstrap, branch from latest main and implement a reusable Next.js-safe connection helper.
+- **Implementation:** The initial scaffold is already on `main`, created by Member-B. Branch from the latest `main` and implement a reusable Next.js-safe connection helper.
 - **Acceptance criteria:** One shared connection helper exists; no duplicate connection implementations.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 3. Define Event model and constants
+### 3. Define Club model and constants
 - **Epic:** E4 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Define title, description, category, location, start/end dates, capacity, status, organizer reference and timestamps; document enums.
+- **Implementation:** Define the Club fields and status enum in the shared contract: name, description, category, department/campus, contact details, optional membership information, status, ownerId and timestamps.
 - **Acceptance criteria:** Schema validates required fields and exports shared constants/types.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
@@ -38,7 +38,7 @@
 - Use the agreed shared contract and API docs. Do not change request/response shapes or shared model semantics unilaterally.
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
-- A creates and pushes the initial Next.js scaffold to main first. B and C fetch that commit before creating their branches.
+- The initial scaffold and repository are already on `main`, created by Member-B. All follow-up work branches from the latest `main`.
 - Create six Jira epics and a Kanban board with Backlog, To Do, In Progress, In Review and Done.
 - Create `.github/workflows/ci.yml` for pushes to working branches and PRs to main: install, lint, typecheck, tests when configured, production build. Do not silently skip a missing test script.
 - Create docs/API-CONTRACTS.md with exact JSON field names and error convention after the team agrees them.

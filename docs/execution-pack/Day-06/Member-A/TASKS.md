@@ -1,5 +1,5 @@
 # Day 6 — Production deployment and documentation
-## Your role: Event Discovery & Frontend
+## Your role: Organization Discovery & Frontend
 
 **Day goal:** Deploy the release candidate to Vercel, configure production services safely, and finish docs.
 

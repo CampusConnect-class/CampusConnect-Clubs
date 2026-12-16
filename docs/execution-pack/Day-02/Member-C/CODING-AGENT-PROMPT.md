@@ -1,6 +1,6 @@
 # Coding-agent prompt — Day 2: First functional features
 
-You are working as **Member-C**, responsible for **Authentication & Registration** on CampusConnect.
+You are working as **Member-C**, responsible for **Authentication & Memberships** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
@@ -9,7 +9,7 @@ Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.
 - Complete account registration, login and logout (Epic E2): Implement agreed auth flow and server-side validation; normalize email. Acceptance: Student can sign up, log in, retain valid session across refresh, and log out.
 - Build login and sign-up pages (Epic E2): Create accessible forms with validation and loading/error feedback. Acceptance: Forms work on mobile/desktop and show useful validation.
 - Implement reusable server-side auth/role guards (Epic E2): Create helpers for requiring a user and checking role; coordinate use with B's routes. Acceptance: Anonymous and wrong-role requests are rejected server-side.
-- Add authentication tests (Epic E2): Test password verification, registration validation and core auth behavior. Acceptance: Tests cover success and failure cases; no secrets in output.
+- Add authentication tests (Epic E2): Test password verification, membership request validation and core auth behavior. Acceptance: Tests cover success and failure cases; no secrets in output.
 
 ## Required inputs
 Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if they are not supplied. E1–E6 are epic references, not issue keys. Confirm repository/remote if ambiguous. Ask for missing environment setup rather than guessing credentials.

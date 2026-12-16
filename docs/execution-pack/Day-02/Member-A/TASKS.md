@@ -1,5 +1,5 @@
 # Day 2 — First functional features
-## Your role: Event Discovery & Frontend
+## Your role: Organization Discovery & Frontend
 
 **Day goal:** Each member delivers a demonstrable first feature slice with a reviewed PR.
 
@@ -7,11 +7,11 @@
 ### 1. Build public homepage and discovery layout
 - **Epic:** E3 (replace with actual Jira epic key)
 - **Assignee:** Member-A
-- **Implementation:** Create landing/discovery page, navigation, event list section and responsive layout using typed mock data if API is not merged.
+- **Implementation:** Create landing/discovery page, navigation, club list section and responsive layout using typed mock data if API is not merged.
 - **Acceptance criteria:** Page renders at mobile/desktop sizes; no dead controls; loading/empty/error states exist.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 2. Create reusable EventCard and event-list components
+### 2. Create reusable ClubCard and club-list components
 - **Epic:** E3 (replace with actual Jira epic key)
 - **Assignee:** Member-A
 - **Implementation:** Build typed reusable cards showing title, date, location, category and availability when supplied.

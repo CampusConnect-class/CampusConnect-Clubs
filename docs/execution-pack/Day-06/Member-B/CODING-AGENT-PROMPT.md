@@ -1,13 +1,13 @@
 # Coding-agent prompt — Day 6: Production deployment and documentation
 
-You are working as **Member-B**, responsible for **Event Management & Backend** on CampusConnect.
+You are working as **Member-B**, responsible for **Organization Management & Backend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
 - Configure production MongoDB access (Epic E6): Create production DB/user with least required privileges; provide connection string securely to deployment settings owner. Acceptance: Production server connects; credentials are not committed or exposed client-side.
-- Seed organizer and demo events (Epic E4): Run controlled seed for demo organizer/events; handle demo credentials safely and do not publish real secrets. Acceptance: Organizer demo and sample events work; seed process is documented.
+- Seed club officer and demo clubs (Epic E4): Run a controlled seed for the demo officer and clubs; handle demo credentials safely and do not publish real secrets. Acceptance: Club officer demo and sample clubs work; the seed process is documented.
 - Document database and backend setup (Epic E6): Document models, seed command, DB setup and API overview. Acceptance: Developer can reproduce backend setup.
 
 ## Required inputs

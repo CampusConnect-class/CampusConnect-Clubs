@@ -1,15 +1,15 @@
 # Coding-agent prompt — Day 1: Foundation and team workflow
 
-You are working as **Member-C**, responsible for **Authentication & Registration** on CampusConnect.
+You are working as **Member-C**, responsible for **Authentication & Memberships** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Define User model and roles (Epic E2): After A pushes bootstrap, branch from latest main; coordinate with B to reuse the shared connection helper. Define normalized unique email, name, passwordHash and student/organizer role. Acceptance: Email is unique/normalized; role defaults to student; passwordHash is never exposed.
+- Define User model and roles (Epic E2): The initial scaffold is already on `main`, created by Member-B. Branch from the latest `main`; coordinate with B to reuse the shared connection helper. Define normalized unique email, name, passwordHash and student/club_officer role. Acceptance: Email is unique/normalized; role defaults to student; passwordHash is never exposed.
 - Select and configure established authentication approach (Epic E2): Choose a compatible established solution with the team; configure minimum skeleton and document required environment variable names. Acceptance: Auth dependencies/config install; no custom identity protocol or unnecessary auth infrastructure.
 - Implement password hash/verify utilities (Epic E2): Use an established password hashing library; add focused tests if the test runner exists. Acceptance: No plaintext password storage/logging; valid and invalid password checks are covered.
-- Agree Registration data contract (Epic E5): Coordinate with B; define userId, eventId, status and registeredAt plus unique user/event pair. Implement only if shared DB conventions are ready. Acceptance: Registration schema contract is documented; no competing connection or conflicting model.
+- Agree membership data contract (Epic E5): Coordinate with B; define userId, clubId, status and requestedAt plus the unique user/club pair. Implement only if shared DB conventions are ready. Acceptance: Membership schema contract is documented; no competing connection or conflicting model.
 
 ## Required inputs
 Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if they are not supplied. E1–E6 are epic references, not issue keys. Confirm repository/remote if ambiguous. Ask for missing environment setup rather than guessing credentials.
@@ -36,7 +36,7 @@ Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if
 - Use the agreed shared contract and API docs. Do not change request/response shapes or shared model semantics unilaterally.
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
-- A creates and pushes the initial Next.js scaffold to main first. B and C fetch that commit before creating their branches.
+- The initial scaffold and repository are already on `main`, created by Member-B. All follow-up work branches from the latest `main`.
 - Create six Jira epics and a Kanban board with Backlog, To Do, In Progress, In Review and Done.
 - Create `.github/workflows/ci.yml` for pushes to working branches and PRs to main: install, lint, typecheck, tests when configured, production build. Do not silently skip a missing test script.
 - Create docs/API-CONTRACTS.md with exact JSON field names and error convention after the team agrees them.

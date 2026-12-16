@@ -1,13 +1,13 @@
 # Coding-agent prompt — Day 5: Testing, quality gate and release candidate
 
-You are working as **Member-A**, responsible for **Event Discovery & Frontend** on CampusConnect.
+You are working as **Member-A**, responsible for **Organization Discovery & Frontend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Finalize discovery unit/component tests (Epic E6): Cover event cards, search/filter behavior, empty and error states. Acceptance: Tests pass consistently and run in CI.
-- Finalize Playwright discovery journey (Epic E6): Automate opening site, browsing, filtering/searching and opening event details with deterministic data. Acceptance: E2E journey passes locally and in CI where configured.
+- Finalize discovery unit/component tests (Epic E6): Cover club cards, search/filter behavior, empty and error states. Acceptance: Tests pass consistently and run in CI.
+- Finalize Playwright discovery journey (Epic E6): Automate opening site, browsing, filtering/searching and opening club profile details with deterministic data. Acceptance: E2E journey passes locally and in CI where configured.
 - Perform UI/accessibility/responsive pass (Epic E6): Check keyboard use, labels, mobile layout, readability and browser console errors. Acceptance: No release-blocking UI defects; accepted limitations documented.
 
 ## Required inputs

@@ -13,6 +13,6 @@
 - Identify a release-candidate commit at end of day; list any accepted limitations.
 
 ## Member folders
-- Member-A: Event Discovery & Frontend
-- Member-B: Event Management & Backend
-- Member-C: Authentication & Registration
+- Member-A: Organization Discovery & Frontend
+- Member-B: Organization Management & Backend
+- Member-C: Authentication & Memberships

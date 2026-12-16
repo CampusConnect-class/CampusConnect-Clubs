@@ -1,5 +1,5 @@
 # Day 2 — First functional features
-## Your role: Authentication & Registration
+## Your role: Authentication & Memberships
 
 **Day goal:** Each member delivers a demonstrable first feature slice with a reviewed PR.
 
@@ -28,7 +28,7 @@
 ### 4. Add authentication tests
 - **Epic:** E2 (replace with actual Jira epic key)
 - **Assignee:** Member-C
-- **Implementation:** Test password verification, registration validation and core auth behavior.
+- **Implementation:** Test password verification, membership request validation and core auth behavior.
 - **Acceptance criteria:** Tests cover success and failure cases; no secrets in output.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 

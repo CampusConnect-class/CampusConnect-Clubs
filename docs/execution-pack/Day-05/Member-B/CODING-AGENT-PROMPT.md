@@ -1,12 +1,12 @@
 # Coding-agent prompt — Day 5: Testing, quality gate and release candidate
 
-You are working as **Member-B**, responsible for **Event Management & Backend** on CampusConnect.
+You are working as **Member-B**, responsible for **Organization Management & Backend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Finalize event API tests (Epic E6): Cover listing/detail, creation validation, editing, status, capacity and ownership. Acceptance: Critical event API rules have automated coverage.
+- Finalize club API tests (Epic E6): Cover listing/detail, creation validation, editing, status, ownership and exposure of club membership information. Acceptance: Critical club API rules have automated coverage.
 - Verify production build and database indexes (Epic E6): Run build and verify required indexes/seed behavior on clean DB. Acceptance: Build passes and database setup is reproducible.
 - Review backend security and error handling (Epic E6): Check validation, authorization, safe errors and sensitive data exposure. Acceptance: No known critical backend security issue remains.
 

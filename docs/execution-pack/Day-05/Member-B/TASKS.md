@@ -1,14 +1,14 @@
 # Day 5 — Testing, quality gate and release candidate
-## Your role: Event Management & Backend
+## Your role: Organization Management & Backend
 
 **Day goal:** Freeze features, strengthen automated test evidence, and produce a stable release candidate.
 
 ## Your tasks
-### 1. Finalize event API tests
+### 1. Finalize club API tests
 - **Epic:** E6 (replace with actual Jira epic key)
 - **Assignee:** Member-B
-- **Implementation:** Cover listing/detail, creation validation, editing, status, capacity and ownership.
-- **Acceptance criteria:** Critical event API rules have automated coverage.
+- **Implementation:** Cover listing/detail, creation validation, editing, status, ownership and exposure of club membership information.
+- **Acceptance criteria:** Critical club API rules have automated coverage.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ### 2. Verify production build and database indexes

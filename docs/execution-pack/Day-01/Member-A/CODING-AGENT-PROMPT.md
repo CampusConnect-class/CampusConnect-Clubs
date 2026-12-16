@@ -1,15 +1,15 @@
 # Coding-agent prompt — Day 1: Foundation and team workflow
 
-You are working as **Member-A**, responsible for **Event Discovery & Frontend** on CampusConnect.
+You are working as **Member-A**, responsible for **Organization Discovery & Frontend** on CampusConnect.
 
 ## Read first
 Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.md`/design notes. The shared contract is authoritative unless the team explicitly changes it.
 
 ## Today's assigned scope
-- Bootstrap Next.js repository (Epic E1): Create Next.js App Router + TypeScript app, minimal home page, scripts, Tailwind and shared layout. You are the bootstrap integrator; push this first so B/C can branch from it. Acceptance: Fresh clone installs; lint and production build pass; initial main branch is pushed.
-- Create GitHub repository and invite members (Epic E1): Create shared repository, invite B/C, confirm everyone can clone and push branches; set main as default. Acceptance: All three members have repository access; repository URL is shared.
-- Create Jira project, Kanban board and epics (Epic E1): Create Backlog/To Do/In Progress/In Review/Done columns and six epics: Foundation & DevOps; Authentication & Accounts; Event Discovery; Event Management; Event Registration; Testing, Deployment & Documentation. Acceptance: All members can access board; epics and columns exist.
-- Create README and contribution conventions (Epic E1): Document purpose, stack, setup, environment policy, branch/PR rules and team roles. Acceptance: A new contributor can follow setup instructions without verbal help.
+- Bootstrap Next.js repository (Epic E1): The Next.js App Router + TypeScript scaffold, Tailwind setup, shared layout, and starter page are already on `main`, created by Member-B. Do not recreate it or commit directly to `main`; verify the baseline and sync Jira only in line with the Definition of Done.
+- Create GitHub repository and invite members (Epic E1): The public repository exists with `main` as its default branch. Member-A and Member-C already have write access.
+- Create Jira project, Kanban board and epics (Epic E1): Create Backlog/To Do/In Progress/In Review/Done columns and six epics: Foundation & DevOps; Authentication & Accounts; Organization Discovery; Organization Management; Membership Management; Testing, Deployment & Documentation. Acceptance: All members can access board; epics and columns exist.
+- Create README and contribution conventions (Epic E1): A project README already documents purpose, stack, setup, environment policy, branch/PR rules and roles. Review it for accuracy; avoid creating a duplicate. Acceptance: A new contributor can follow setup instructions without verbal help.
 
 ## Required inputs
 Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if they are not supplied. E1–E6 are epic references, not issue keys. Confirm repository/remote if ambiguous. Ask for missing environment setup rather than guessing credentials.
@@ -36,7 +36,7 @@ Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if
 - Use the agreed shared contract and API docs. Do not change request/response shapes or shared model semantics unilaterally.
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
-- A creates and pushes the initial Next.js scaffold to main first. B and C fetch that commit before creating their branches.
+- The initial scaffold and repository are already on `main`, created by Member-B. Other members fetch the latest `main` before branching; do not recreate the baseline.
 - Create six Jira epics and a Kanban board with Backlog, To Do, In Progress, In Review and Done.
 - Create `.github/workflows/ci.yml` for pushes to working branches and PRs to main: install, lint, typecheck, tests when configured, production build. Do not silently skip a missing test script.
 - Create docs/API-CONTRACTS.md with exact JSON field names and error convention after the team agrees them.

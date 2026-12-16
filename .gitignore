@@ -41,6 +41,13 @@ yarn-error.log*
 # local modernization runtime artifacts
 /.github/modernize/.runtime/
 
+# local execution pack archive and root extraction
+/CampusConnect_7_Day_Execution_Pack/
+/CampusConnect_7_Day_Execution_Pack.zip
+
+# local Jira export can contain personal data
+/Jira.csv
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

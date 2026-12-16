@@ -12,6 +12,6 @@
 - Each member must demonstrate their own feature and explain implementation, tests, a problem encountered and how it was resolved.
 
 ## Member folders
-- Member-A: Event Discovery & Frontend
-- Member-B: Event Management & Backend
-- Member-C: Authentication & Registration
+- Member-A: Organization Discovery & Frontend
+- Member-B: Organization Management & Backend
+- Member-C: Authentication & Memberships

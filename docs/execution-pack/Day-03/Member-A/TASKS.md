@@ -1,17 +1,17 @@
 # Day 3 — Complete core user journeys
-## Your role: Event Discovery & Frontend
+## Your role: Organization Discovery & Frontend
 
-**Day goal:** Complete discovery, organizer management and registration journeys using real integrated data.
+**Day goal:** Complete discovery, club officer management and membership request journeys using real integrated data.
 
 ## Your tasks
-### 1. Implement event details page
+### 1. Implement club profile details page
 - **Epic:** E3 (replace with actual Jira epic key)
 - **Assignee:** Member-A
-- **Implementation:** Build `/events/[id]` showing event information and registration entry point.
-- **Acceptance criteria:** Valid ID displays correct event; invalid/missing ID has a useful not-found state.
+- **Implementation:** Build `/clubs/[id]` showing club information and membership request entry point.
+- **Acceptance criteria:** Valid ID displays correct club; invalid/missing ID has a useful not-found state.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
-### 2. Integrate discovery pages with event APIs
+### 2. Integrate discovery pages with club APIs
 - **Epic:** E3 (replace with actual Jira epic key)
 - **Assignee:** Member-A
 - **Implementation:** Replace mock adapter with B's agreed API; implement query/filter handling and API loading/error states.
