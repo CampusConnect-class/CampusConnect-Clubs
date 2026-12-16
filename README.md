@@ -36,6 +36,22 @@ does not require environment variables. When database or authentication
 configuration is added, copy `.env.example` to `.env.local` and fill in local
 values. Never commit `.env.local`, database URLs, auth secrets, or credentials.
 
+## Database setup
+
+To work with the MongoDB backend, create a development database and
+configure the environment variable before starting the app.
+
+```bash
+# Copy the example file and fill in your development-only value.
+cp .env.example .env.local
+
+# Set the MongoDB connection string in .env.local.
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/campusconnect
+```
+
+`.env.local` must never be committed. Only `.env.example` and variable names
+belong in version control.
+
 ## Validation
 
 ```bash
