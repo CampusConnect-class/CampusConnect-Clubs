@@ -1,0 +1,145 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { ClubDiscovery } from "./ClubDiscovery";
+import {
+  createMockClubsAdapter,
+  type ClubsDiscoveryAdapter,
+} from "@/lib/clubs-adapter";
+import type { Club } from "@/types/club";
+
+const TEST_CLUBS: Club[] = [
+  {
+    id: "club-robotics",
+    name: "Robotics Club",
+    description: "Autonomous rovers and embedded builds.",
+    category: "Technology",
+    department: "Engineering",
+    campus: "Main",
+    status: "published",
+    createdAt: "2026-12-01T10:00:00.000Z",
+    updatedAt: "2026-12-01T10:00:00.000Z",
+  },
+  {
+    id: "club-debate",
+    name: "Campus Debate Society",
+    description: "Public speaking and policy discussions.",
+    category: "Academic",
+    department: "Humanities",
+    campus: "North",
+    status: "published",
+    createdAt: "2026-12-02T10:00:00.000Z",
+    updatedAt: "2026-12-02T10:00:00.000Z",
+  },
+];
+
+describe("ClubDiscovery", () => {
+  it("shows a loading state while fetching published clubs", () => {
+    const pendingAdapter: ClubsDiscoveryAdapter = {
+      listPublishedClubs: () => new Promise(() => {}),
+      getFilterOptions: () => new Promise(() => {}),
+    };
+
+    render(<ClubDiscovery adapter={pendingAdapter} />);
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Loading published clubs...",
+    );
+  });
+
+  it("renders published clubs and filters by search, category, department, and campus", async () => {
+    const adapter = createMockClubsAdapter(TEST_CLUBS);
+
+    render(<ClubDiscovery adapter={adapter} />);
+
+    expect(
+      await screen.findByRole("heading", { name: "Robotics Club" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Campus Debate Society" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("2 published clubs")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Search"), {
+      target: { value: "policy" },
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("heading", { name: "Robotics Club" }),
+      ).not.toBeInTheDocument();
+    });
+    expect(
+      screen.getByRole("heading", { name: "Campus Debate Society" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("1 published club")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+
+    expect(
+      await screen.findByRole("heading", { name: "Robotics Club" }),
+    ).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Category"), {
+      target: { value: "Technology" },
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("heading", { name: "Campus Debate Society" }),
+      ).not.toBeInTheDocument();
+    });
+    expect(
+      screen.getByRole("heading", { name: "Robotics Club" }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders an empty state when filters match nothing and lets users reset", async () => {
+    const adapter = createMockClubsAdapter(TEST_CLUBS);
+
+    render(<ClubDiscovery adapter={adapter} />);
+
+    await screen.findByRole("heading", { name: "Robotics Club" });
+
+    fireEvent.change(screen.getByLabelText("Search"), {
+      target: { value: "nonexistent-club" },
+    });
+
+    expect(
+      await screen.findByRole("heading", { name: "No matching clubs found" }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
+
+    expect(
+      await screen.findByRole("heading", { name: "Robotics Club" }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders an error state when loading fails and recovers on retry", async () => {
+    const listPublishedClubs = jest
+      .fn()
+      .mockRejectedValueOnce(new Error("Network error"))
+      .mockResolvedValueOnce(TEST_CLUBS);
+
+    const adapter: ClubsDiscoveryAdapter = {
+      listPublishedClubs,
+      getFilterOptions: async () => ({
+        categories: ["Academic", "Technology"],
+        departments: ["Engineering", "Humanities"],
+        campuses: ["Main", "North"],
+      }),
+    };
+
+    render(<ClubDiscovery adapter={adapter} />);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Unable to load campus clubs right now. Please try again.",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+    expect(
+      await screen.findByRole("heading", { name: "Robotics Club" }),
+    ).toBeInTheDocument();
+    expect(listPublishedClubs).toHaveBeenCalledTimes(2);
+  });
+});
