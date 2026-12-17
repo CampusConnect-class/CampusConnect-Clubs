@@ -15,7 +15,8 @@ will be added from the shared execution pack.
 
 - Next.js App Router and TypeScript
 - Tailwind CSS
-- MongoDB Atlas with Mongoose (database setup is a follow-up)
+- MongoDB Atlas with Mongoose
+- Auth.js Credentials for authentication
 - Jest and React Testing Library
 - GitHub Actions for CI
 - Vercel for deployment
@@ -31,26 +32,44 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The initial landing page
-does not require environment variables. When database or authentication
-configuration is added, copy `.env.example` to `.env.local` and fill in local
-values. Never commit `.env.local`, database URLs, auth secrets, or credentials.
+Open [http://localhost:3100](http://localhost:3100). Configure `.env.local`
+before using database or authentication features. If `.env.local` already
+exists, add the required variable names without replacing its existing values.
+Never commit `.env.local`, database URLs, auth secrets, or credentials.
 
 ## Database setup
 
-To work with the MongoDB backend, create a development database and
-configure the environment variable before starting the app.
+Create a development MongoDB database and set `MONGODB_URI` in `.env.local`.
+The committed `.env.example` uses a local MongoDB URI and contains no
+credentials. Verify that the configured URI connects without writing data:
 
 ```bash
-# Copy the example file and fill in your development-only value.
-cp .env.example .env.local
-
-# Set the MongoDB connection string in .env.local.
-MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/campusconnect
+npm run db:check
 ```
 
-`.env.local` must never be committed. Only `.env.example` and variable names
-belong in version control.
+The check loads `.env.local`, performs a MongoDB ping, and reports only success
+or a sanitized error name; it never prints the connection string.
+
+No database seed script is included yet. Provision club-officer accounts only
+through a controlled development/admin process; never place real passwords or
+database credentials in seed files or source control. `.env.local` must never
+be committed. Only variable names and placeholders belong in `.env.example`.
+
+## Authentication setup
+
+Auth.js Credentials uses the shared Mongoose connection and User model. Set
+`AUTH_SECRET` in `.env.local`, generating a development value with:
+
+```bash
+npx auth secret
+```
+
+The secret is required for signed/encrypted session tokens and must not be
+committed. User passwords are stored as bcrypt hashes; the User model excludes
+hashes from normal queries and JSON/object serialization.
+`AUTH_TRUST_HOST=true` is included for local development. Set it in a
+self-hosted deployment only when the application is behind a trusted reverse
+proxy; Auth.js detects Vercel automatically.
 
 ## Validation
 

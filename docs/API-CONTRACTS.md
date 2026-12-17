@@ -152,4 +152,4 @@ Success `200`: `{ "members": [{ "id": "user-id", "name": "Student Name", "joined
 
 ## Errors and authorization
 
-Errors use the `ApiError` shape. Use `400` for malformed input, `401` when authentication is required, `403` for an authenticated user without the required role or ownership, `404` for missing or inaccessible resources, `409` for duplicate requests or invalid state transitions, and `500` only for unexpected server errors. Never expose password hashes, session secrets, or another student's private membership data.
+Errors use the `ApiError` shape. Use `400` for malformed input, `401` when authentication is required, `403` for an authenticated user without the required role or ownership, `404` for missing or inaccessible resources, `409` for duplicate requests or invalid state transitions, and `500` only for unexpected server errors. Never serialize password hashes (including in account/session responses), session secrets, or another student's private membership data.

@@ -19,7 +19,7 @@ Next.js App Router + TypeScript; Tailwind CSS; MongoDB Atlas + Mongoose; an esta
 ## Data model contract
 - User: name, normalized unique email, passwordHash, role (`student` | `club_officer`), timestamps.
 - Club: name, description, category, department/campus, contact details, optional membership information, status (`draft` | `published` | `archived`), ownerId, timestamps. Membership information is guidance for students, not a custom eligibility or capacity engine.
-- Membership: userId, clubId, status (`pending` | `approved` | `rejected` | `withdrawn` | `left`), requestedAt, respondedAt, timestamps; unique compound index on userId + clubId.
+- Membership: userId, clubId, status (`pending` | `approved` | `rejected` | `withdrawn` | `left`), requestedAt, respondedAt, timestamps; unique compound index `{ userId: 1, clubId: 1 }`.
 - A student can have at most one membership record for a club. Allowed transitions are pending to approved, rejected, or withdrawn; approved to left; and rejected, withdrawn, or left back to pending when the student submits a new request. Reuse the existing record and refresh request timestamps when resubmitting.
 
 ## API contract
