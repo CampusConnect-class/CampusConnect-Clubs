@@ -12,9 +12,10 @@ Each `Day-XX` folder contains a shared day overview and three member folders. Ea
      `yeabsraesubalew1-sketch`
    - Member C — Authentication & Memberships: `netsanet2751`
 3. Use Jira project key `CAMPUS`; the six epics are `CAMPUS-4` through `CAMPUS-9` (E1–E6 in the task files are aliases).
-4. The task issues already exist as `CAMPUS-10` through `CAMPUS-76`. Confirm each issue's assignee, epic, priority, and status before starting.
-5. Link branches and pull requests to their Jira issues as work proceeds.
-6. Follow each day's tasks in order. Do not mark work Done before reviewed merge.
+4. The initial task issues exist as `CAMPUS-10` through `CAMPUS-76`, with follow-up tasks including `CAMPUS-77`, `CAMPUS-78`, and `CAMPUS-80` (club seed data). Confirm each issue's assignee, epic, priority, and status before starting.
+5. PR review rotation follows `SHARED-CONTRACT.md`: **A reviews B; B reviews C; C reviews A**. Do not self-merge PRs.
+6. Link branches and pull requests to their Jira issues as work proceeds.
+7. Follow each day's tasks in order. Do not mark work Done before reviewed merge.
 
 The [GitHub repository](https://github.com/yeabsraesubalew1-sketch/CampusConnect-Clubs)
 and initial Next.js scaffold are already on `main`, created by Member B. The

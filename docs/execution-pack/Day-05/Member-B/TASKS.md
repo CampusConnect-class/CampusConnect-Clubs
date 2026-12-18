@@ -5,21 +5,21 @@
 
 ## Your tasks
 ### 1. Finalize club API tests
-- **Epic:** E6 (replace with actual Jira epic key)
+- **Epic:** E6 (`CAMPUS-9`)
 - **Assignee:** Member-B
 - **Implementation:** Cover listing/detail, creation validation, editing, status, ownership and exposure of club membership information.
 - **Acceptance criteria:** Critical club API rules have automated coverage.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ### 2. Verify production build and database indexes
-- **Epic:** E6 (replace with actual Jira epic key)
+- **Epic:** E6 (`CAMPUS-9`)
 - **Assignee:** Member-B
 - **Implementation:** Run build and verify required indexes/seed behavior on clean DB.
 - **Acceptance criteria:** Build passes and database setup is reproducible.
 - **Jira actions:** Create/locate the issue; set assignee, epic, labels and due day; move to In Progress when starting; add dependencies/blockers; add branch and PR links; move to In Review when PR opens; move to Done only after review, merge and acceptance criteria pass.
 
 ### 3. Review backend security and error handling
-- **Epic:** E6 (replace with actual Jira epic key)
+- **Epic:** E6 (`CAMPUS-9`)
 - **Assignee:** Member-B
 - **Implementation:** Check validation, authorization, safe errors and sensitive data exposure.
 - **Acceptance criteria:** No known critical backend security issue remains.
@@ -27,7 +27,7 @@
 
 ## Shared actions and dependencies
 - All members: confirm the Member A/B/C assignments and ensure access to GitHub and Jira.
-- All members: update Jira issues as work starts; add branch and PR links; attach actual test evidence; use Blocked/In Progress rather than claiming unfinished work is Done.
+- All members: update Jira issues as work starts; add branch and PR links; attach actual test evidence; keep unfinished work in In Progress and flag blockers in comments/labels rather than claiming it is Done.
 - Use the agreed shared contract and API docs. Do not change request/response shapes or shared model semantics unilaterally.
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
@@ -40,7 +40,7 @@
 - Create a branch from latest main using `feature/<actual-jira-key>-short-description` (or `fix/`, `test/`, `docs/` as appropriate).
 - Commit progressively with meaningful messages; include real Jira key when known.
 - Run relevant tests, lint, typecheck and production build where available; inspect `git diff --check`, `git diff` and `git status`; stage only intended files.
-- Push branch and open PR targeting main; request review from Member C. If `gh` is unavailable/unauthenticated, provide PR title/body for manual creation.
+- Push branch and open PR targeting main; request review from Member A. If `gh` is unavailable/unauthenticated, provide PR title/body for manual creation.
 - Do not merge your own PR. Update Jira with PR URL and test evidence; only mark Done after merge.
 
 ## End-of-day handoff

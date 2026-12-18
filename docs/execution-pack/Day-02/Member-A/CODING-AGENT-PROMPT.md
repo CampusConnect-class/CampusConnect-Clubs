@@ -7,7 +7,7 @@ Read `SHARED-CONTRACT.md`, the current README, and existing `docs/API-CONTRACTS.
 
 ## Today's assigned scope
 - Build public homepage and discovery layout (Epic E3): Create landing/discovery page, navigation, club list section and responsive layout using typed mock data if API is not merged. Acceptance: Page renders at mobile/desktop sizes; no dead controls; loading/empty/error states exist.
-- Create reusable ClubCard and club-list components (Epic E3): Build typed reusable cards showing title, date, location, category and availability when supplied. Acceptance: Components render from typed props and mock fixtures.
+- Create reusable ClubCard and club-list components (Epic E3): Build typed reusable cards showing name, description, category, and optional department, campus, and membership info when supplied. Acceptance: Components render from typed props and mock fixtures.
 - Implement search and category-filter UI (Epic E3): Implement functional search/filter state behind a replaceable data adapter; do not invent API response formats. Acceptance: Search and filters visibly affect results; filtering logic is not duplicated.
 - Configure Playwright baseline (Epic E6): Add Playwright config and homepage smoke test if feasible; otherwise record a Day 3 follow-up. Acceptance: Playwright runs locally or exact blocker is recorded.
 
@@ -25,14 +25,14 @@ Ask the human for actual Jira issue key(s) before naming branches/commits/PRs if
 8. Inspect `git diff --check`, `git diff` and `git status`. Stage only files relevant to today's tasks.
 9. Commit progressively with meaningful messages (`feat:`, `fix:`, `test:`, `docs:`); include the actual Jira key when provided.
 10. Push to the verified remote without force. If rejected, fetch and reconcile safely; never overwrite remote work.
-11. Open a PR targeting main only if `gh` is installed, authenticated and confirmed to point at the correct repository. PR must include Jira key, summary, tests actually run/results, screenshots for UI changes and known limitations. Request review from **Member B**.
+11. Open a PR targeting main only if `gh` is installed, authenticated and confirmed to point at the correct repository. PR must include Jira key, summary, tests actually run/results, screenshots for UI changes and known limitations. Request review from **Member C**.
 12. Do not approve or merge your own PR. If `gh` is unavailable or unauthenticated, provide exact PR title/body and state that it was not opened.
 13. Do not claim Jira was updated unless you have Jira access and actually performed the update. Otherwise provide the exact issue status/comment/PR link for the human to enter.
 14. Never invent Jira keys, commit hashes, PR numbers/URLs, test results, push success, or deployment URLs.
 
 ## Team coordination for today
 - All members: confirm the Member A/B/C assignments and ensure access to GitHub and Jira.
-- All members: update Jira issues as work starts; add branch and PR links; attach actual test evidence; use Blocked/In Progress rather than claiming unfinished work is Done.
+- All members: update Jira issues as work starts; add branch and PR links; attach actual test evidence; keep unfinished work in In Progress and flag blockers in comments/labels rather than claiming it is Done.
 - Use the agreed shared contract and API docs. Do not change request/response shapes or shared model semantics unilaterally.
 - Review rotation: A reviews B; B reviews C; C reviews A. Reviewer checks correctness, authorization, error handling, tests and scope.
 - Every PR targets main, passes CI and receives review before merge. Do not merge your own PR.
