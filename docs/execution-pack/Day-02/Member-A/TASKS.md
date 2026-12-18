@@ -53,3 +53,14 @@
 - Add a Jira comment summarizing completed work, tests actually run, PR URL, and blockers.
 - Tell the team what is merged, what remains open, and what the next day depends on.
 - Work in an unmerged PR is not Done.
+
+### Task 4: Playwright Baseline
+
+- Installed `@playwright/test` version 1.66.1.
+- Created `playwright.config.ts`.
+- Created `tests/e2e/homepage.spec.ts`.
+- Added the `test:e2e` npm script.
+- Verified test discovery using `npx playwright test --list`.
+- Result: 1 homepage test successfully detected.
+- Blocker: Chromium browser download failed because of network connection errors (ECONNRESET and timeout).
+- Follow-up: Retry Chromium installation and execute the homepage smoke test on Day 3.
