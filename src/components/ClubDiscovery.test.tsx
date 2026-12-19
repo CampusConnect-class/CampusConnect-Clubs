@@ -45,6 +45,52 @@ describe("ClubDiscovery", () => {
     );
   });
 
+  it("filters by department and combines department with category", async () => {
+    const adapter = createMockClubsAdapter(TEST_CLUBS);
+
+    render(<ClubDiscovery adapter={adapter} />);
+
+    // Wait until the clubs are displayed.
+    expect(
+      await screen.findByRole("heading", { name: "Robotics Club" }),
+    ).toBeInTheDocument();
+
+    // Select Engineering department.
+    fireEvent.change(screen.getByLabelText("Department"), {
+      target: { value: "Engineering" },
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("heading", { name: "Campus Debate Society" }),
+      ).not.toBeInTheDocument();
+    });
+
+    expect(
+      screen.getByRole("heading", { name: "Robotics Club" }),
+    ).toBeInTheDocument();
+
+    // Combine Engineering department with Technology category.
+    fireEvent.change(screen.getByLabelText("Category"), {
+      target: { value: "Technology" },
+    });
+
+    expect(
+      await screen.findByRole("heading", { name: "Robotics Club" }),
+    ).toBeInTheDocument();
+
+    expect(screen.getByText("1 published club")).toBeInTheDocument();
+
+    // Change category to Academic while Engineering remains selected.
+    fireEvent.change(screen.getByLabelText("Category"), {
+      target: { value: "Academic" },
+    });
+
+    expect(
+      await screen.findByRole("heading", { name: "No matching clubs found" }),
+    ).toBeInTheDocument();
+  });
+
   it("renders published clubs and filters by search, category, department, and campus", async () => {
     const adapter = createMockClubsAdapter(TEST_CLUBS);
 
