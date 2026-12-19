@@ -90,8 +90,25 @@ describe("ClubDiscovery", () => {
       await screen.findByRole("heading", { name: "No matching clubs found" }),
     ).toBeInTheDocument();
   });
+    it("renders an empty state when no published clubs are available", async () => {
+    const adapter = createMockClubsAdapter([]);
 
-  it("renders published clubs and filters by search, category, department, and campus", async () => {
+    render(<ClubDiscovery adapter={adapter} />);
+
+    expect(
+      await screen.findByRole("heading", {
+        name: "No matching clubs found",
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByText(
+        "No published student clubs are available in the directory yet.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+   it("renders an empty state when no published clubs are available", async () => {
     const adapter = createMockClubsAdapter(TEST_CLUBS);
 
     render(<ClubDiscovery adapter={adapter} />);

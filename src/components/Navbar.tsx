@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Navbar() {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
+    <header className="flex flex-col items-start gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
       <Link
         href="/"
         className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
@@ -18,7 +18,7 @@ export function Navbar() {
         </span>
       </Link>
 
-      <nav aria-label="Primary" className="flex items-center gap-3 sm:gap-5">
+      <nav aria-label="Primary" className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-5">
         <Link
           href="/#clubs"
           className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"

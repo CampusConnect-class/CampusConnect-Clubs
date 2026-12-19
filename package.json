@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "jest --watchAll=false",
     "db:check": "node scripts/check-database.mjs",
+    "db:seed:clubs": "node scripts/seed-clubs.mjs",
+    "db:provision:club-officer": "node scripts/provision-club-officer.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

@@ -50,10 +50,18 @@ npm run db:check
 The check loads `.env.local`, performs a MongoDB ping, and reports only success
 or a sanitized error name; it never prints the connection string.
 
-No database seed script is included yet. Provision club-officer accounts only
-through a controlled development/admin process; never place real passwords or
-database credentials in seed files or source control. `.env.local` must never
-be committed. Only variable names and placeholders belong in `.env.example`.
+Provision club-officer accounts only through the controlled development script:
+
+```bash
+npm run db:provision:club-officer
+npm run db:seed:clubs
+```
+
+Set `SEED_CLUB_OFFICER_NAME`, `SEED_CLUB_OFFICER_EMAIL`, and
+`SEED_CLUB_OFFICER_PASSWORD` in `.env.local` before provisioning. The password
+is hashed and is never printed or committed. Never place real passwords or
+database credentials in source control. `.env.local` must not be committed;
+only variable names and placeholders belong in `.env.example`.
 
 ## Authentication setup
 

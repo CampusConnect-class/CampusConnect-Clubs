@@ -6,7 +6,7 @@ export interface ClubCardProps {
 
 export function ClubCard({ club }: ClubCardProps) {
   return (
-    <article className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-shadow hover:shadow-md">
+    <article className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition-shadow hover:shadow-md sm:p-6">
       <div>
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800">
@@ -19,7 +19,7 @@ export function ClubCard({ club }: ClubCardProps) {
           ) : null}
         </div>
 
-        <h3 className="text-xl font-semibold tracking-tight text-slate-950">
+        <h3 className="text-lg font-semibold tracking-tight text-slate-950 sm:text-xl">
           {club.name}
         </h3>
 
