@@ -4,14 +4,14 @@ import { Navbar } from "@/components/Navbar";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-6 py-8 sm:px-10">
+    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
       <Navbar />
 
-      <section className="max-w-3xl py-14 sm:py-20">
+      <section className="w-full max-w-3xl py-10 sm:py-14 lg:py-20">
         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-indigo-700">
           Campus life, connected
         </p>
-        <h1 className="text-4xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-6xl">
+        <h1 className="text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
           Find your people. Find your place.
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
