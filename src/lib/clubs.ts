@@ -1,0 +1,180 @@
+import { NextResponse } from "next/server";
+import type { Club } from "@/types/club";
+import type { ClubStatus } from "@/lib/club-constants";
+
+export interface ClubDocumentLike {
+  _id?: { toString(): string } | string;
+  id?: string;
+  name: string;
+  description: string;
+  category: string;
+  department?: string | null;
+  campus?: string | null;
+  contactDetails?: string | null;
+  membershipInfo?: string | null;
+  status: ClubStatus;
+  ownerId?: unknown;
+  createdAt: Date | string;
+  updatedAt: Date | string;
+}
+
+export interface CreateClubInput {
+  name: string;
+  description: string;
+  category: string;
+  department?: string;
+  campus?: string;
+  contactDetails?: string;
+  membershipInfo?: string;
+}
+
+export type ValidationResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; message: string };
+
+const REQUIRED_FIELDS = [
+  { key: "name", label: "Club name" },
+  { key: "description", label: "Description" },
+  { key: "category", label: "Category" },
+] as const;
+
+const OPTIONAL_FIELDS = [
+  { key: "department", label: "Department" },
+  { key: "campus", label: "Campus" },
+  { key: "contactDetails", label: "Contact details" },
+  { key: "membershipInfo", label: "Membership information" },
+] as const;
+
+export function apiError(status: number, code: string, message: string) {
+  return NextResponse.json({ error: { code, message } }, { status });
+}
+
+export function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function toIsoString(value: Date | string): string {
+  return value instanceof Date ? value.toISOString() : new Date(value).toISOString();
+}
+
+/**
+ * Serializes a database Club record into the public API contract shape.
+ * Explicitly omits private fields such as ownerId.
+ */
+export function serializePublicClub(doc: ClubDocumentLike): Club {
+  const id = doc.id ?? doc._id?.toString() ?? "";
+  const club: Club = {
+    id,
+    name: doc.name,
+    description: doc.description,
+    category: doc.category,
+    status: doc.status,
+    createdAt: toIsoString(doc.createdAt),
+    updatedAt: toIsoString(doc.updatedAt),
+  };
+
+  if (doc.department) {
+    club.department = doc.department;
+  }
+  if (doc.campus) {
+    club.campus = doc.campus;
+  }
+  if (doc.contactDetails) {
+    club.contactDetails = doc.contactDetails;
+  }
+  if (doc.membershipInfo) {
+    club.membershipInfo = doc.membershipInfo;
+  }
+
+  return club;
+}
+
+/**
+ * Builds a MongoDB filter for GET /api/clubs.
+ * Always restricts results to published clubs.
+ */
+export function buildPublicClubsFilter(
+  searchParams: URLSearchParams,
+): Record<string, unknown> {
+  const filter: Record<string, unknown> = {
+    status: "published",
+  };
+
+  const q = searchParams.get("q")?.trim();
+  if (q) {
+    const pattern = new RegExp(escapeRegex(q), "i");
+    filter.$or = [{ name: pattern }, { description: pattern }];
+  }
+
+  const category = searchParams.get("category")?.trim();
+  if (category) {
+    filter.category = category;
+  }
+
+  const department = searchParams.get("department")?.trim();
+  if (department) {
+    filter.department = department;
+  }
+
+  const campus = searchParams.get("campus")?.trim();
+  if (campus) {
+    filter.campus = campus;
+  }
+
+  return filter;
+}
+
+/**
+ * Validates request body data for POST /api/clubs.
+ * Strips/ignores client-supplied ownership, status, and timestamp fields.
+ */
+export function validateCreateClubInput(
+  raw: unknown,
+): ValidationResult<CreateClubInput> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return {
+      ok: false,
+      message: "Request body must be a JSON object.",
+    };
+  }
+
+  const record = raw as Record<string, unknown>;
+  const errors: string[] = [];
+  const data: Partial<CreateClubInput> = {};
+
+  for (const field of REQUIRED_FIELDS) {
+    const value = record[field.key];
+    if (typeof value !== "string" || value.trim().length === 0) {
+      errors.push(`${field.label} is required.`);
+    } else {
+      data[field.key] = value.trim();
+    }
+  }
+
+  for (const field of OPTIONAL_FIELDS) {
+    const value = record[field.key];
+    if (value === undefined || value === null) {
+      continue;
+    }
+    if (typeof value !== "string") {
+      errors.push(`${field.label} must be a string.`);
+      continue;
+    }
+    const trimmed = value.trim();
+    if (trimmed.length > 0) {
+      data[field.key] = trimmed;
+    }
+  }
+
+  if (errors.length > 0) {
+    return {
+      ok: false,
+      message: errors.join(" "),
+    };
+  }
+
+  return {
+    ok: true,
+    data: data as CreateClubInput,
+  };
+}
