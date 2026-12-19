@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { auth } from "@/auth";
 import { CreateClubForm } from "@/components/CreateClubForm";
 import { Navbar } from "@/components/Navbar";
 
 export async function NewClubGate() {
+  await connection();
   const session = await auth();
 
   if (!session?.user?.id) {

@@ -4,6 +4,9 @@ const mockAuth = jest.fn();
 jest.mock("../../../auth", () => ({
   auth: () => mockAuth(),
 }));
+jest.mock("next/server", () => ({
+  connection: jest.fn().mockResolvedValue(undefined),
+}));
 
 import { NewClubGate } from "./page";
 
