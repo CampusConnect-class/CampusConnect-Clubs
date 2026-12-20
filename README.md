@@ -1,6 +1,6 @@
 # CampusConnect: Student Clubs & Organizations Hub
 
-GitHub repository: [yeabsraesubalew1-sketch/CampusConnect-Clubs](https://github.com/yeabsraesubalew1-sketch/CampusConnect-Clubs)
+GitHub repository: [CampusConnect-class/CampusConnect-Clubs](https://github.com/CampusConnect-class/CampusConnect-Clubs)
 
 CampusConnect helps students discover campus clubs and organizations and request
 membership through one searchable directory. Club officers can maintain
@@ -8,8 +8,9 @@ organization profiles, review membership requests, and view their member
 rosters. The MVP focuses on discovery and membership, not event creation or
 scheduling.
 
-This repository provides the Next.js application foundation; product features
-will be added from the shared execution pack.
+The application includes public club discovery, student authentication and
+membership requests, and club-officer tools for profile management,
+publishing/archiving, membership review, and member rosters.
 
 ## Stack
 
@@ -36,6 +37,18 @@ Open [http://localhost:3100](http://localhost:3100). Configure `.env.local`
 before using database or authentication features. If `.env.local` already
 exists, add the required variable names without replacing its existing values.
 Never commit `.env.local`, database URLs, auth secrets, or credentials.
+
+## Application pages
+
+- `/`: public club directory and search.
+- `/clubs/[id]`: public details for a published club.
+- `/register`, `/login`, and `/my-clubs`: student account and membership flows.
+- `/dashboard`: a club officer's owned clubs, status and pending request counts.
+- `/clubs/new` and `/clubs/[id]/edit`: club profile management.
+- `/clubs/[id]/members`: review pending requests and view the approved roster.
+
+Officer pages and APIs enforce the signed-in officer's ownership on the server.
+The member roster exposes only approved members' names and join dates.
 
 ## Database setup
 
@@ -75,6 +88,9 @@ npx auth secret
 The secret is required for signed/encrypted session tokens and must not be
 committed. User passwords are stored as bcrypt hashes; the User model excludes
 hashes from normal queries and JSON/object serialization.
+Self-service password recovery is not available yet. Contact the account
+administrator to arrange a reset through an approved process; never share
+passwords in chat or source control.
 `AUTH_TRUST_HOST=true` is included for local development. Set it in a
 self-hosted deployment only when the application is behind a trusted reverse
 proxy; Auth.js detects Vercel automatically.
@@ -117,5 +133,5 @@ the tracked pack under `docs/execution-pack/`.
 ## Agent skills
 
 The team can use the [CampusConnect agent skills](docs/skills/README.md) for
-day kickoff, daily implementation handoffs, and end-of-day verification. Skill
-files are available to GitHub Copilot, Cline, and Claude Code.
+day kickoff, daily implementation handoffs, and end-of-day verification in
+GitHub Copilot.
