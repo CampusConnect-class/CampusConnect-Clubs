@@ -3,6 +3,9 @@ import NextAuth from "next-auth";
 import { authorizeCredentials } from "@/lib/auth/authorize-credentials";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  pages: {
+    signIn: "/login",
+  },
   session: {
     strategy: "jwt",
   },
