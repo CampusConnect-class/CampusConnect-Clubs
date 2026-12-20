@@ -62,6 +62,11 @@ describe("clubs discovery adapter", () => {
     const results = filterPublishedClubs(SAMPLE_CLUBS, { q: "ROBOTICS" });
     expect(results.map((club) => club.id)).toEqual(["1", "3"]);
   });
+  it("matches partial search queries", () => {
+  const results = filterPublishedClubs(SAMPLE_CLUBS, { q: "robot" });
+
+  expect(results.map((club) => club.id)).toEqual(["1", "3"]);
+});
 
   it("applies exact category, department, and campus filters together", () => {
     const results = filterPublishedClubs(SAMPLE_CLUBS, {

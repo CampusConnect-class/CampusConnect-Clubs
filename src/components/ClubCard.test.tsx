@@ -54,5 +54,74 @@ describe("ClubCard", () => {
     expect(screen.queryByText(/Campus$/)).not.toBeInTheDocument();
     expect(screen.queryByText("Membership")).not.toBeInTheDocument();
     expect(screen.queryByText("Contact")).not.toBeInTheDocument();
+});
+  it("renders campus independently when provided", () => {
+    const club: Club = {
+      id: "club-3",
+      name: "Science Club",
+      description: "Explore science.",
+      category: "Academic",
+      campus: "North",
+      status: "published",
+      createdAt: "2026-12-01T10:00:00.000Z",
+      updatedAt: "2026-12-01T10:00:00.000Z",
+    };
+
+    render(<ClubCard club={club} />);
+
+    expect(screen.getByText("North Campus")).toBeInTheDocument();
+  });
+
+  it("renders department independently when provided", () => {
+    const club: Club = {
+      id: "club-4",
+      name: "Coding Club",
+      description: "Learn programming.",
+      category: "Technology",
+      department: "Computer Science",
+      status: "published",
+      createdAt: "2026-12-01T10:00:00.000Z",
+      updatedAt: "2026-12-01T10:00:00.000Z",
+    };
+
+    render(<ClubCard club={club} />);
+
+    expect(screen.getByText("Computer Science")).toBeInTheDocument();
+  });
+
+  it("renders membership information independently when provided", () => {
+    const club: Club = {
+      id: "club-5",
+      name: "Reading Club",
+      description: "Enjoy reading.",
+      category: "Academic",
+      membershipInfo: "Registration is open.",
+      status: "published",
+      createdAt: "2026-12-01T10:00:00.000Z",
+      updatedAt: "2026-12-01T10:00:00.000Z",
+    };
+
+    render(<ClubCard club={club} />);
+
+    expect(screen.getByText("Membership")).toBeInTheDocument();
+    expect(screen.getByText("Registration is open.")).toBeInTheDocument();
+  });
+
+  it("renders contact details independently when provided", () => {
+    const club: Club = {
+      id: "club-6",
+      name: "Music Club",
+      description: "Enjoy music.",
+      category: "Arts",
+      contactDetails: "music@campus.edu",
+      status: "published",
+      createdAt: "2026-12-01T10:00:00.000Z",
+      updatedAt: "2026-12-01T10:00:00.000Z",
+    };
+
+    render(<ClubCard club={club} />);
+
+    expect(screen.getByText("Contact")).toBeInTheDocument();
+    expect(screen.getByText("music@campus.edu")).toBeInTheDocument();
   });
 });
