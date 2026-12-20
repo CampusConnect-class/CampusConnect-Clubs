@@ -9,10 +9,12 @@ deployment, review, merge, and demo checks are performed.
 - Repository: [CampusConnect-class/CampusConnect-Clubs](https://github.com/CampusConnect-class/CampusConnect-Clubs)
 - Working branch: `feature/CAMPUS-48-club-officer-management`
 - Base commit: `34e266e` (`origin/main` matched this commit when checked).
-- At the time this snapshot was prepared, this work had not been committed or
-  pushed and no PR was open for the branch. Refresh this line after publishing.
-- The latest observed merged-main CI run for PR #39 succeeded; it is not CI
-  evidence for this unpushed branch.
+- Commit: `2849953` (`feat(CAMPUS-48): add club officer management dashboard`).
+- PR: [#40](https://github.com/CampusConnect-class/CampusConnect-Clubs/pull/40),
+  open against `main`; Member A was requested for review. Both GitHub Actions
+  `Validate application` checks passed for commit `2849953`. This evidence
+  document was updated afterward; consult the PR for the latest-head checks.
+  The PR is not merged.
 
 ## Local validation
 
@@ -23,10 +25,13 @@ deployment, review, merge, and demo checks are performed.
 | `npm run lint` | Passed with 0 errors and 2 existing warnings in `jest.config.ts` and `src/app/api/auth/register/route.test.ts` |
 | `npm run build` | Passed; Next.js generated the dashboard, member-management page, and status API routes |
 | Isolated Playwright E2E run | Passed: homepage, dashboard sign-in gate, and member-management sign-in gate (3 tests) |
+| PR preview browser attempt | Blocked before the app loaded: Vercel deployment protection redirected all 3 tests to Vercel login. No CampusConnect page was exercised by this attempt. |
 | `git diff --check` | Passed in final local review |
 
 The E2E run used an ephemeral local test secret and a separate local port. It
 did not sign in with a real account, access MongoDB, or exercise production.
+The preview attempt used the Vercel URL from PR #40's deployment comment; the
+preview is not a production deployment.
 
 ## Jira tracking snapshot
 
@@ -42,7 +47,7 @@ did not sign in with a real account, access MongoDB, or exercise production.
 
 | Requirement | Evidence/status |
 | --- | --- |
-| Production URL and public smoke test | Not verified: no deployment URL was supplied or confirmed. |
+| Production URL and public smoke test | Not verified: no production URL was supplied or confirmed. The PR preview is behind Vercel deployment protection. |
 | Production MongoDB/Auth.js configuration | Not verified: no Vercel or production database access was provided. No production secrets were inspected or changed. |
 | Authenticated officer and student flows | Not verified against a connected database or production accounts. |
 | Screenshots and live demonstration | Not captured; the walkthrough is prepared in [DEMO-WALKTHROUGH.md](./DEMO-WALKTHROUGH.md). |
