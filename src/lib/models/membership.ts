@@ -42,4 +42,3 @@ const MembershipModel =
   models.Membership || model<IMembership>("Membership", membershipSchema);
 
 export default MembershipModel;
-

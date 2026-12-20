@@ -1,5 +1,29 @@
+
 import { render, screen } from "@testing-library/react";
 import Home from "./page";
+
+jest.mock("../lib/clubs-adapter", () => ({
+  clubsDiscoveryAdapter: {
+    listPublishedClubs: jest.fn().mockResolvedValue([
+      {
+        id: "robotics-1",
+        name: "Robotics Club",
+        description: "A club for robotics enthusiasts.",
+        category: "Technology",
+        department: "Computer Science",
+        campus: "Main Campus",
+        status: "published",
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+    ]),
+    getFilterOptions: jest.fn().mockResolvedValue({
+      categories: ["Technology"],
+      departments: ["Computer Science"],
+      campuses: ["Main Campus"],
+    }),
+  },
+}));
 
 describe("CampusConnect home page", () => {
   it("introduces CampusConnect, navigation, and published club discovery", async () => {
@@ -10,7 +34,9 @@ describe("CampusConnect home page", () => {
         name: "Find your people. Find your place.",
       }),
     ).toBeInTheDocument();
+
     expect(screen.getByText("CampusConnect")).toBeInTheDocument();
+
     expect(
       screen.getByText(/discover student clubs/i),
     ).toBeInTheDocument();
@@ -19,6 +45,7 @@ describe("CampusConnect home page", () => {
       "href",
       "/login",
     );
+
     expect(
       screen.getByRole("heading", { name: "Explore student clubs" }),
     ).toBeInTheDocument();
