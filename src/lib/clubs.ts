@@ -28,6 +28,8 @@ export interface CreateClubInput {
   membershipInfo?: string;
 }
 
+export type UpdateClubInput = Partial<CreateClubInput>;
+
 export type ValidationResult<T> =
   | { ok: true; data: T }
   | { ok: false; message: string };
@@ -177,4 +179,59 @@ export function validateCreateClubInput(
     ok: true,
     data: data as CreateClubInput,
   };
+}
+
+/**
+ * Validates PATCH /api/clubs/[id] input.
+ * Protected fields are ignored and at least one editable field is required.
+ */
+export function validateUpdateClubInput(
+  raw: unknown,
+): ValidationResult<UpdateClubInput> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return {
+      ok: false,
+      message: "Request body must be a JSON object.",
+    };
+  }
+
+  const record = raw as Record<string, unknown>;
+  const data: UpdateClubInput = {};
+
+  for (const field of REQUIRED_FIELDS) {
+    if (!(field.key in record)) {
+      continue;
+    }
+    const value = record[field.key];
+    if (typeof value !== "string" || value.trim().length === 0) {
+      return {
+        ok: false,
+        message: `${field.label} must be a non-empty string.`,
+      };
+    }
+    data[field.key] = value.trim();
+  }
+
+  for (const field of OPTIONAL_FIELDS) {
+    if (!(field.key in record)) {
+      continue;
+    }
+    const value = record[field.key];
+    if (typeof value !== "string") {
+      return {
+        ok: false,
+        message: `${field.label} must be a string.`,
+      };
+    }
+    data[field.key] = value.trim();
+  }
+
+  if (Object.keys(data).length === 0) {
+    return {
+      ok: false,
+      message: "Provide at least one editable club profile field.",
+    };
+  }
+
+  return { ok: true, data };
 }
