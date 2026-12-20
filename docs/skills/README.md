@@ -11,8 +11,6 @@ The day-task skill moves issues to In Progress when work begins and to In Review
 ## IDE locations
 
 - GitHub Copilot: `.github/skills/`
-- Cline and Claude Code: `.claude/skills/`
 
-The matching `SKILL.md` files in these locations must stay identical. When updating a skill, edit both copies. Cline also supports `.cline/skills/`, but its documented `.claude/skills/` location lets the same copy work in Cline and Claude Code.
-
-Use the skill name as a slash command where the IDE supports it, or describe the task in chat so the agent can select it. Cline and Claude Code users can enable project skills after opening the repository.
+Use the skill name as a slash command where the IDE supports it, or describe
+the task in chat so the agent can select it.
