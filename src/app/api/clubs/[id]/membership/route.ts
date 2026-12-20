@@ -5,6 +5,7 @@ import { apiError } from "@/lib/clubs";
 import { connectToDatabase } from "@/lib/database";
 import {
   canRequestMembership,
+  getWithdrawOrLeaveTarget,
   serializeMembership,
 } from "@/lib/membership-contract";
 import Club from "@/lib/models/club";
@@ -99,5 +100,58 @@ export async function POST(
       "INTERNAL_ERROR",
       "Unable to submit membership request.",
     );
+  }
+}
+
+/** Withdraws a pending request or leaves an approved membership for the current student. */
+export async function DELETE(
+  _request: Request,
+  context: { params: Promise<{ id: string }> },
+) {
+  const authResult = await requireRole(["student"]);
+  if (!authResult.authorized) {
+    return authResult.status === 401
+      ? apiError(401, "UNAUTHORIZED", "Authentication required.")
+      : apiError(403, "FORBIDDEN", "Only students can update their membership.");
+  }
+
+  const { id } = await context.params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return apiError(404, "NOT_FOUND", "Membership not found.");
+  }
+
+  try {
+    await connectToDatabase();
+
+    const existing = await MembershipModel.findOne({
+      userId: authResult.user.id,
+      clubId: id,
+    });
+
+    if (!existing) {
+      return apiError(404, "NOT_FOUND", "Membership not found.");
+    }
+
+    const nextStatus = getWithdrawOrLeaveTarget(existing.status);
+    if (!nextStatus) {
+      return apiError(
+        409,
+        "CONFLICT",
+        "Only pending requests or approved memberships can be withdrawn or left.",
+      );
+    }
+
+    const club = (await Club.findById(id).lean()) as { name?: string } | null;
+
+    existing.status = nextStatus;
+    existing.respondedAt = new Date();
+    await existing.save();
+
+    return NextResponse.json(
+      { membership: serializeMembership(existing, club?.name ?? "") },
+      { status: 200 },
+    );
+  } catch {
+    return apiError(500, "INTERNAL_ERROR", "Unable to update membership.");
   }
 }
