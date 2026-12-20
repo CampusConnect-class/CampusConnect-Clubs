@@ -11,20 +11,20 @@ deployment, review, merge, and demo checks are performed.
 - Base commit: `34e266e` (`origin/main` matched this commit when checked).
 - Commit: `2849953` (`feat(CAMPUS-48): add club officer management dashboard`).
 - Evidence update commit: `214d831` (`docs(CAMPUS-76): record submission evidence and blockers`).
+- Latest implementation commit: `18d3320` (`fix: remove unavailable password recovery link`).
 - PR: [#40](https://github.com/CampusConnect-class/CampusConnect-Clubs/pull/40),
   open against `main`; Member A was requested for review. Both GitHub Actions
-  `Validate application` checks passed for commit `214d831`. Later local
-  changes remove the unavailable password-reset link and record the production
-  smoke failure; push these changes and re-check CI. The PR is not merged.
+  `Validate application` checks passed for commit `18d3320`. The PR is not
+  merged.
 
 ## Local validation
 
 | Check | Result |
 | --- | --- |
-| `npm test -- --ci --runInBand` | Passed: 35 suites, 177 tests |
-| `npm run typecheck` | Passed |
-| `npm run lint` | Passed with 0 errors and 2 existing warnings in `jest.config.ts` and `src/app/api/auth/register/route.test.ts` |
-| `npm run build` | Passed; Next.js generated the dashboard, member-management page, and status API routes |
+| `npm test -- --ci --runInBand` | Passed before the final link cleanup: 35 suites, 177 tests |
+| `npm run typecheck` | Passed after the link cleanup |
+| `npm run lint` | Passed after the link cleanup with 0 errors and 2 existing warnings in `jest.config.ts` and `src/app/api/auth/register/route.test.ts` |
+| `npm run build` | Passed after the link cleanup; Next.js generated the dashboard, member-management page, and status API routes |
 | `npm test -- --ci --runInBand src/app/login/page.test.tsx` | Passed: 10 tests; verifies the unavailable password-reset link is no longer shown |
 | Isolated Playwright E2E run | Passed: homepage, dashboard sign-in gate, and member-management sign-in gate (3 tests) |
 | PR preview browser attempt | Blocked before the app loaded: Vercel deployment protection redirected all 3 tests to Vercel login. No CampusConnect page was exercised by this attempt. |
@@ -55,7 +55,7 @@ preview is not a production deployment.
 | Production MongoDB/Auth.js configuration | Owner reports `MONGODB_URI`, `AUTH_SECRET`, and `AUTH_TRUST_HOST=true` are configured. Values were not inspected. Vercel auto-detects its host in Auth.js; the project README says `AUTH_TRUST_HOST=true` is for local development or a trusted self-hosted proxy and is not needed on Vercel. The database error still needs Vercel function logs and environment-scope/network verification. |
 | Authenticated officer and student flows | Not verified against a connected database or production accounts. |
 | Screenshots and live demonstration | Not captured; the walkthrough is prepared in [DEMO-WALKTHROUGH.md](./DEMO-WALKTHROUGH.md). |
-| Review, merge, and branch CI | PR #40 is open with Member A requested; both checks passed on commit `214d831`. Review and merge are pending, and the later local updates need to be pushed and rechecked. |
+| Review, merge, and branch CI | PR #40 is open with Member A requested; both checks passed on commit `18d3320`. Review and merge remain pending. |
 | Final contribution links and submission package | Pending the PR, review/merge, production evidence, and human demo. |
 
 ## Remaining handoff
@@ -69,7 +69,7 @@ preview is not a production deployment.
    checks. Record actual results and capture approved screenshots.
 3. Rerun integration testing after the production database issue is resolved.
    Fix reproducible defects and rerun affected checks.
-4. PR #40 is open and both required checks passed on commit `214d831`; Member A
+4. PR #40 is open and both required checks passed on commit `18d3320`; Member A
    review and merge by an authorized non-author are still required.
 5. Each member should deliver their own walkthrough segment using the outline;
    record the live demo outcome only after it happens.
