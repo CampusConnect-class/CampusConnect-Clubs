@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import type { Club } from "@/types/club";
 
 export interface ClubCardProps {
@@ -12,6 +14,7 @@ export function ClubCard({ club }: ClubCardProps) {
           <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800">
             {club.category}
           </span>
+
           {club.campus ? (
             <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
               {club.campus} Campus
@@ -42,6 +45,7 @@ export function ClubCard({ club }: ClubCardProps) {
               <dd className="mt-0.5 leading-5">{club.membershipInfo}</dd>
             </div>
           ) : null}
+
           {club.contactDetails ? (
             <div>
               <dt className="font-semibold text-slate-800">Contact</dt>
@@ -50,6 +54,16 @@ export function ClubCard({ club }: ClubCardProps) {
           ) : null}
         </dl>
       ) : null}
+
+      <Link
+        href={`/clubs/${club.id}`}
+        className="mt-5 inline-flex items-center text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
+      >
+        View Club Profile
+        <span aria-hidden="true" className="ml-2">
+          →
+        </span>
+      </Link>
     </article>
   );
 }
