@@ -108,7 +108,7 @@ describe("ClubDiscovery", () => {
     ).toBeInTheDocument();
   });
 
-   it("renders an empty state when no published clubs are available", async () => {
+    it("searches clubs and clears filters", async () => {
     const adapter = createMockClubsAdapter(TEST_CLUBS);
 
     render(<ClubDiscovery adapter={adapter} />);
