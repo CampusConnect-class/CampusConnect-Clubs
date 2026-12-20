@@ -1,4 +1,5 @@
 import {
+  createApiClubsAdapter,
   createMockClubsAdapter,
   extractClubFilterOptions,
   filterPublishedClubs,
@@ -98,3 +99,86 @@ describe("clubs discovery adapter", () => {
     expect(options.categories).toEqual(["Academic", "Technology"]);
   });
 });
+  describe("API adapter", () => {
+    it("loads published clubs from the API", async () => {
+      const fetcher = jest.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          clubs: SAMPLE_CLUBS,
+        }),
+      });
+
+      const adapter = createApiClubsAdapter(fetcher as unknown as typeof fetch);
+
+      const clubs = await adapter.listPublishedClubs();
+
+      expect(fetcher).toHaveBeenCalledWith("/api/clubs");
+      expect(clubs.map((club) => club.id)).toEqual(["1", "3"]);
+    });
+
+    it("sends search and filter parameters to the API", async () => {
+      const fetcher = jest.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          clubs: SAMPLE_CLUBS,
+        }),
+      });
+
+      const adapter = createApiClubsAdapter(fetcher as unknown as typeof fetch);
+
+      await adapter.listPublishedClubs({
+        q: "robot",
+        category: "Technology",
+        department: "Engineering",
+        campus: "Main",
+      });
+
+      expect(fetcher).toHaveBeenCalledWith(
+        "/api/clubs?q=robot&category=Technology&department=Engineering&campus=Main",
+      );
+    });
+
+    it("throws an error when the API request fails", async () => {
+      const fetcher = jest.fn().mockResolvedValue({
+        ok: false,
+        json: async () => ({}),
+      });
+
+      const adapter = createApiClubsAdapter(fetcher as unknown as typeof fetch);
+
+      await expect(adapter.listPublishedClubs()).rejects.toThrow(
+        "Unable to load clubs.",
+      );
+    });
+
+    it("throws an error when the API response is invalid", async () => {
+      const fetcher = jest.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ invalid: [] }),
+      });
+
+      const adapter = createApiClubsAdapter(fetcher as unknown as typeof fetch);
+
+      await expect(adapter.listPublishedClubs()).rejects.toThrow(
+        "Invalid clubs API response.",
+      );
+    });
+
+    it("extracts filter options using the API", async () => {
+      const fetcher = jest.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          clubs: SAMPLE_CLUBS,
+        }),
+      });
+
+      const adapter = createApiClubsAdapter(fetcher as unknown as typeof fetch);
+
+      const options = await adapter.getFilterOptions();
+
+      expect(options.categories).toEqual(["Academic", "Technology"]);
+      expect(options.departments).toEqual(["Engineering", "Humanities"]);
+      expect(options.campuses).toEqual(["Main", "North"]);
+    });
+  });
+
