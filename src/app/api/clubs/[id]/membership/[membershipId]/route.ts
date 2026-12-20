@@ -11,6 +11,7 @@ import {
 import Club from "@/lib/models/club";
 import MembershipModel from "@/lib/models/membership";
 
+/** Approves or rejects a pending membership request for a club owned by the current officer. */
 export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string; membershipId: string }> },

@@ -88,6 +88,23 @@ describe("PATCH /api/clubs/[id]/membership/[membershipId]", () => {
     expect(response.status).toBe(403);
   });
 
+  it("returns 400 when review status is invalid", async () => {
+    mockRequireRole.mockResolvedValue({
+      authorized: true,
+      status: 200,
+      user: { id: "officer-1", role: "club_officer" },
+    });
+
+    const response = await PATCH(createRequest({ status: "withdrawn" }), {
+      params: Promise.resolve({
+        id: VALID_CLUB_ID,
+        membershipId: VALID_MEMBERSHIP_ID,
+      }),
+    });
+
+    expect(response.status).toBe(400);
+  });
+
   it("returns 409 when reviewing a non-pending request", async () => {
     mockRequireRole.mockResolvedValue({
       authorized: true,
