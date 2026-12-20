@@ -8,6 +8,8 @@ export const MEMBERSHIP_STATUSES = [
 
 export type MembershipStatus = (typeof MEMBERSHIP_STATUSES)[number];
 
+export type MembershipReviewStatus = "approved" | "rejected";
+
 export interface Membership {
   id: string;
   clubId: string;
@@ -17,3 +19,8 @@ export interface Membership {
   respondedAt: string | null;
 }
 
+export interface ClubMember {
+  id: string;
+  name: string;
+  joinedAt: string;
+}
