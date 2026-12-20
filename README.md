@@ -88,6 +88,9 @@ npx auth secret
 The secret is required for signed/encrypted session tokens and must not be
 committed. User passwords are stored as bcrypt hashes; the User model excludes
 hashes from normal queries and JSON/object serialization.
+Self-service password recovery is not available yet. Contact the account
+administrator to arrange a reset through an approved process; never share
+passwords in chat or source control.
 `AUTH_TRUST_HOST=true` is included for local development. Set it in a
 self-hosted deployment only when the application is behind a trusted reverse
 proxy; Auth.js detects Vercel automatically.

@@ -57,12 +57,12 @@ describe("Login Page", () => {
     ).toBeInTheDocument();
   });
 
-  test("displays account navigation links", () => {
+  test("does not show an unavailable password reset link", () => {
     render(<LoginPage />);
 
     expect(
-      screen.getByRole("link", { name: "Forgot password?" })
-    ).toHaveAttribute("href", "/forgot-password");
+      screen.queryByRole("link", { name: "Forgot password?" })
+    ).not.toBeInTheDocument();
 
     expect(
       screen.getByRole("link", { name: "Create Account" })

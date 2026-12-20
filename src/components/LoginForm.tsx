@@ -114,12 +114,6 @@ export function LoginForm() {
           />
         </div>
 
-        <div className="text-right">
-          <Link href="/forgot-password" className="text-sm text-indigo-600">
-            Forgot password?
-          </Link>
-        </div>
-
         <button
           type="submit"
           disabled={isSubmitting}
