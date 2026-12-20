@@ -32,10 +32,14 @@ const mockClubLean = jest.fn();
 const mockClubFindOne = jest.fn<{ lean: typeof mockClubLean }, unknown[]>(
   () => ({ lean: mockClubLean }),
 );
+const mockClubFindById = jest.fn<{ lean: typeof mockClubLean }, unknown[]>(
+  () => ({ lean: mockClubLean }),
+);
 jest.mock("../../../../../lib/models/club", () => ({
   __esModule: true,
   default: {
     findOne: (...args: unknown[]) => mockClubFindOne(...args),
+    findById: (...args: unknown[]) => mockClubFindById(...args),
   },
 }));
 
@@ -49,7 +53,7 @@ jest.mock("../../../../../lib/models/membership", () => ({
   },
 }));
 
-import { POST } from "./route";
+import { DELETE, POST } from "./route";
 
 const VALID_CLUB_ID = "507f1f77bcf86cd799439011";
 const EMPTY_REQUEST = {} as unknown as Request;
@@ -228,5 +232,130 @@ describe("POST /api/clubs/[id]/membership", () => {
     });
 
     expect(response.status).toBe(409);
+  });
+});
+
+describe("DELETE /api/clubs/[id]/membership", () => {
+  beforeEach(() => {
+    mockRequireRole.mockReset();
+    mockConnectToDatabase.mockReset();
+    mockClubLean.mockReset();
+    mockMembershipFindOne.mockReset();
+  });
+
+  it("returns 401 when unauthenticated and 403 for club officers", async () => {
+    mockRequireRole.mockResolvedValueOnce({
+      authorized: false,
+      status: 401,
+      user: null,
+    });
+    expect(
+      (
+        await DELETE(EMPTY_REQUEST, {
+          params: Promise.resolve({ id: VALID_CLUB_ID }),
+        })
+      ).status,
+    ).toBe(401);
+
+    mockRequireRole.mockResolvedValueOnce({
+      authorized: false,
+      status: 403,
+      user: null,
+    });
+    expect(
+      (
+        await DELETE(EMPTY_REQUEST, {
+          params: Promise.resolve({ id: VALID_CLUB_ID }),
+        })
+      ).status,
+    ).toBe(403);
+  });
+
+  it("returns 404 when membership does not exist", async () => {
+    mockRequireRole.mockResolvedValue({
+      authorized: true,
+      status: 200,
+      user: { id: "student-1", role: "student" },
+    });
+    mockMembershipFindOne.mockResolvedValue(null);
+
+    const response = await DELETE(EMPTY_REQUEST, {
+      params: Promise.resolve({ id: VALID_CLUB_ID }),
+    });
+
+    expect(response.status).toBe(404);
+  });
+
+  it("withdraws a pending request and returns 200", async () => {
+    mockRequireRole.mockResolvedValue({
+      authorized: true,
+      status: 200,
+      user: { id: "student-1", role: "student" },
+    });
+    const save = jest.fn().mockResolvedValue(undefined);
+    const existing = {
+      _id: "m-1",
+      clubId: VALID_CLUB_ID,
+      status: "pending",
+      requestedAt: new Date("2026-01-01T10:00:00.000Z"),
+      respondedAt: null,
+      save,
+    };
+    mockMembershipFindOne.mockResolvedValue(existing);
+    mockClubLean.mockResolvedValue({ name: "Robotics Club" });
+
+    const response = await DELETE(EMPTY_REQUEST, {
+      params: Promise.resolve({ id: VALID_CLUB_ID }),
+    });
+    const data = await response.json();
+
+    expect(save).toHaveBeenCalled();
+    expect(response.status).toBe(200);
+    expect(data.membership.status).toBe("withdrawn");
+    expect(data.membership.respondedAt).not.toBeNull();
+  });
+
+  it("leaves an approved membership and returns 200", async () => {
+    mockRequireRole.mockResolvedValue({
+      authorized: true,
+      status: 200,
+      user: { id: "student-1", role: "student" },
+    });
+    const save = jest.fn().mockResolvedValue(undefined);
+    const existing = {
+      _id: "m-1",
+      clubId: VALID_CLUB_ID,
+      status: "approved",
+      requestedAt: new Date("2026-01-01T10:00:00.000Z"),
+      respondedAt: new Date("2026-01-02T10:00:00.000Z"),
+      save,
+    };
+    mockMembershipFindOne.mockResolvedValue(existing);
+    mockClubLean.mockResolvedValue({ name: "Robotics Club" });
+
+    const response = await DELETE(EMPTY_REQUEST, {
+      params: Promise.resolve({ id: VALID_CLUB_ID }),
+    });
+    const data = await response.json();
+
+    expect(save).toHaveBeenCalled();
+    expect(response.status).toBe(200);
+    expect(data.membership.status).toBe("left");
+  });
+
+  it("returns 409 when membership is rejected, withdrawn, or left", async () => {
+    mockRequireRole.mockResolvedValue({
+      authorized: true,
+      status: 200,
+      user: { id: "student-1", role: "student" },
+    });
+
+    for (const status of ["rejected", "withdrawn", "left"] as const) {
+      mockMembershipFindOne.mockResolvedValueOnce({ status });
+      const response = await DELETE(EMPTY_REQUEST, {
+        params: Promise.resolve({ id: VALID_CLUB_ID }),
+      });
+      expect(response.status).toBe(409);
+    }
   });
 });
