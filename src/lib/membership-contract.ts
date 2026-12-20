@@ -12,7 +12,10 @@ const RESUBMITTABLE_STATUSES: ReadonlySet<MembershipStatus> = new Set([
 
 export interface MembershipDocumentLike {
   _id: { toString(): string } | string;
-  clubId: { toString(): string } | { _id: { toString(): string }; name?: string } | string;
+  clubId:
+    | { toString(): string }
+    | { _id: { toString(): string }; name?: string }
+    | string;
   status: MembershipStatus;
   requestedAt: Date | string;
   respondedAt?: Date | string | null;

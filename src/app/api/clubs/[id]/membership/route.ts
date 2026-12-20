@@ -11,6 +11,16 @@ import {
 import Club from "@/lib/models/club";
 import MembershipModel from "@/lib/models/membership";
 
+function isDuplicateKeyError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code?: unknown }).code === 11000
+  );
+}
+
+/** Submits or resubmits a student membership request for a published club. */
 export async function POST(
   _request: Request,
   context: { params: Promise<{ id: string }> },
@@ -30,7 +40,7 @@ export async function POST(
   try {
     await connectToDatabase();
 
-    const club = await Club.findOne({ _id: id, status: "published" }).lean() as {
+    const club = (await Club.findOne({ _id: id, status: "published" }).lean()) as {
       _id: { toString(): string };
       name: string;
     } | null;
@@ -76,11 +86,24 @@ export async function POST(
       { membership: serializeMembership(created, club.name) },
       { status: 201 },
     );
-  } catch {
-    return apiError(500, "INTERNAL_ERROR", "Unable to submit membership request.");
+  } catch (error) {
+    if (isDuplicateKeyError(error)) {
+      return apiError(
+        409,
+        "CONFLICT",
+        "You already have a membership record for this club.",
+      );
+    }
+
+    return apiError(
+      500,
+      "INTERNAL_ERROR",
+      "Unable to submit membership request.",
+    );
   }
 }
 
+/** Withdraws a pending request or leaves an approved membership for the current student. */
 export async function DELETE(
   _request: Request,
   context: { params: Promise<{ id: string }> },
