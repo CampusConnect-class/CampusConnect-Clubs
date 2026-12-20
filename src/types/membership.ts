@@ -24,4 +24,3 @@ export interface ClubMember {
   name: string;
   joinedAt: string;
 }
-

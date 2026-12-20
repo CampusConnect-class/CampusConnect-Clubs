@@ -12,6 +12,7 @@ import {
   escapeRegex,
   serializePublicClub,
   validateCreateClubInput,
+  validateUpdateClubInput,
 } from "./clubs";
 
 describe("clubs helpers", () => {
@@ -157,6 +158,57 @@ describe("clubs helpers", () => {
         expect(result.message).toContain("Category is required.");
         expect(result.message).toContain("Campus must be a string.");
       }
+    });
+  });
+
+  describe("validateUpdateClubInput", () => {
+    it("accepts editable fields and ignores protected fields", () => {
+      expect(validateUpdateClubInput({
+        name: "  Updated Club  ",
+        department: "  Engineering ",
+        status: "published",
+        ownerId: "spoofed-owner",
+      })).toEqual({
+        ok: true,
+        data: {
+          name: "Updated Club",
+          department: "Engineering",
+        },
+      });
+    });
+
+    it("allows clearing optional fields", () => {
+      expect(validateUpdateClubInput({
+        membershipInfo: "",
+        campus: "",
+      })).toEqual({
+        ok: true,
+        data: {
+          membershipInfo: "",
+          campus: "",
+        },
+      });
+    });
+
+    it("rejects no editable fields", () => {
+      expect(validateUpdateClubInput({
+        status: "published",
+        ownerId: "spoofed-owner",
+      })).toEqual({
+        ok: false,
+        message: "Provide at least one editable club profile field.",
+      });
+    });
+
+    it("rejects empty required fields and wrong optional types", () => {
+      expect(validateUpdateClubInput({ name: "  " })).toEqual({
+        ok: false,
+        message: "Club name must be a non-empty string.",
+      });
+      expect(validateUpdateClubInput({ campus: 123 })).toEqual({
+        ok: false,
+        message: "Campus must be a string.",
+      });
     });
   });
 });
