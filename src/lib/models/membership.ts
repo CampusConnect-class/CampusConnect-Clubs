@@ -19,6 +19,11 @@ export const membershipSchema = new Schema(
       default: "pending",
       required: true,
     },
+    reason: {
+      type: String,
+      trim: true,
+      maxlength: 500,
+    },
     requestedAt: {
       type: Date,
       default: Date.now,

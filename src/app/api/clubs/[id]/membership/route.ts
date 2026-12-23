@@ -7,6 +7,7 @@ import {
   canRequestMembership,
   getWithdrawOrLeaveTarget,
   serializeMembership,
+  validateMembershipRequest,
 } from "@/lib/membership-contract";
 import Club from "@/lib/models/club";
 import MembershipModel from "@/lib/models/membership";
@@ -22,7 +23,7 @@ function isDuplicateKeyError(error: unknown): boolean {
 
 /** Submits or resubmits a student membership request for a published club. */
 export async function POST(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
   const authResult = await requireRole(["student"]);
@@ -31,6 +32,20 @@ export async function POST(
       ? apiError(401, "UNAUTHORIZED", "Authentication required.")
       : apiError(403, "FORBIDDEN", "Only students can request membership.");
   }
+
+  let rawBody: unknown = {};
+  if (request.body && typeof request.json === "function") {
+    try {
+      rawBody = await request.json();
+    } catch {
+      return apiError(400, "INVALID_JSON", "Request body must be valid JSON.");
+    }
+  }
+  const validation = validateMembershipRequest(rawBody);
+  if (!validation.ok) {
+    return apiError(400, "VALIDATION_ERROR", validation.message);
+  }
+  const { reason } = validation.data;
 
   const { id } = await context.params;
   if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -64,6 +79,7 @@ export async function POST(
       }
 
       existing.status = "pending";
+      existing.reason = reason;
       existing.requestedAt = new Date();
       existing.respondedAt = null;
       await existing.save();
@@ -78,6 +94,7 @@ export async function POST(
       userId: authResult.user.id,
       clubId: id,
       status: "pending",
+      reason,
       requestedAt: new Date(),
       respondedAt: null,
     });
