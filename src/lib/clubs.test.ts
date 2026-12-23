@@ -85,7 +85,7 @@ describe("clubs helpers", () => {
       });
     });
 
-    it("adds case-insensitive q search and exact filter parameters", () => {
+    it("combines case-insensitive search with exact filters and the legacy Main alias", () => {
       const params = new URLSearchParams({
         q: "  robot+ ",
         category: "Technology",
@@ -97,10 +97,13 @@ describe("clubs helpers", () => {
       expect(filter.status).toBe("published");
       expect(filter.category).toBe("Technology");
       expect(filter.department).toBe("Engineering");
-      expect(filter.campus).toBe("Main");
-      expect(filter.$or).toEqual([
-        { name: /robot\+/i },
-        { description: /robot\+/i },
+      expect(filter.$and).toEqual([
+        {
+          $or: [{ name: /robot\+/i }, { description: /robot\+/i }],
+        },
+        {
+          $or: [{ campus: "Main" }, { campus: "North" }],
+        },
       ]);
     });
   });
@@ -200,7 +203,7 @@ describe("clubs helpers", () => {
       });
     });
 
-    it("rejects empty required fields and wrong optional types", () => {
+    it("rejects empty required fields, wrong optional types, and invalid campuses", () => {
       expect(validateUpdateClubInput({ name: "  " })).toEqual({
         ok: false,
         message: "Club name must be a non-empty string.",
@@ -208,6 +211,14 @@ describe("clubs helpers", () => {
       expect(validateUpdateClubInput({ campus: 123 })).toEqual({
         ok: false,
         message: "Campus must be a string.",
+      });
+      expect(validateUpdateClubInput({ campus: "North" })).toEqual({
+        ok: false,
+        message: "Campus must be Main or Health Sciences.",
+      });
+      expect(validateUpdateClubInput({ campus: "Health Sciences" })).toEqual({
+        ok: true,
+        data: { campus: "Health Sciences" },
       });
     });
   });

@@ -181,14 +181,22 @@ describe("ClubDiscovery", () => {
     const listPublishedClubs = jest
       .fn()
       .mockRejectedValueOnce(new Error("Network error"))
-      .mockResolvedValueOnce(TEST_CLUBS);
+      .mockResolvedValueOnce({
+        clubs: TEST_CLUBS,
+        pagination: {
+          page: 1,
+          pageSize: 12,
+          total: TEST_CLUBS.length,
+          totalPages: 1,
+        },
+      });
 
     const adapter: ClubsDiscoveryAdapter = {
       listPublishedClubs,
       getFilterOptions: async () => ({
         categories: ["Academic", "Technology"],
         departments: ["Engineering", "Humanities"],
-        campuses: ["Main", "North"],
+        campuses: ["Main"],
       }),
     };
 
@@ -204,5 +212,63 @@ describe("ClubDiscovery", () => {
       await screen.findByRole("heading", { name: "Robotics Club" }),
     ).toBeInTheDocument();
     expect(listPublishedClubs).toHaveBeenCalledTimes(2);
+  });
+
+  it("paginates through the full directory and resets to page one after filtering", async () => {
+    const clubs = Array.from({ length: 13 }, (_, index) => ({
+      ...TEST_CLUBS[index % TEST_CLUBS.length],
+      id: `club-${index + 1}`,
+      name: `Club ${index + 1}`,
+    }));
+    const adapter = createMockClubsAdapter(clubs);
+
+    render(<ClubDiscovery adapter={adapter} />);
+
+    expect(await screen.findByRole("heading", { name: "Club 1" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("navigation", { name: "Club pages" }),
+    ).toHaveTextContent("Page 1 of 2");
+    expect(
+      screen.queryByRole("heading", { name: "Club 13" }),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+
+    expect(
+      await screen.findByRole("heading", { name: "Club 13" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("navigation", { name: "Club pages" }),
+    ).toHaveTextContent("Page 2 of 2");
+
+    fireEvent.change(screen.getByLabelText("Category"), {
+      target: { value: "Academic" },
+    });
+
+    expect(
+      await screen.findByRole("heading", { name: "Club 2" }),
+    ).toBeInTheDocument();
+    expect(await screen.findByText("6 published clubs")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "Club 13" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("shows a homepage preview link without directory filters", async () => {
+    render(
+      <ClubDiscovery
+        adapter={createMockClubsAdapter(TEST_CLUBS)}
+        isPreview
+        pageSize={1}
+      />,
+    );
+
+    expect(
+      await screen.findByRole("heading", { name: "Robotics Club" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Explore all clubs" }),
+    ).toHaveAttribute("href", "/clubs");
+    expect(screen.queryByLabelText("Category")).not.toBeInTheDocument();
   });
 });

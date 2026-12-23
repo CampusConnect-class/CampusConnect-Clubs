@@ -40,6 +40,7 @@ type Membership = {
   status: MembershipStatus;
   requestedAt: string;
   respondedAt: string | null;
+  reason?: string;
 };
 ```
 
@@ -55,8 +56,10 @@ Publicly lists published clubs. Optional query parameters:
 - `category`: exact category filter.
 - `department`: exact department filter.
 - `campus`: exact campus filter.
+- `page`: 1-based page number; defaults to `1`.
+- `pageSize`: number of clubs per page; defaults to `12` and cannot exceed `100`.
 
-Success `200`:
+Success `200` (clubs are ordered by most recently created, with a stable tie-breaker):
 
 ```json
 {
@@ -73,9 +76,23 @@ Success `200`:
       "createdAt": "2026-01-01T10:00:00.000Z",
       "updatedAt": "2026-01-01T10:00:00.000Z"
     }
-  ]
+  ],
+  "pagination": {
+    "page": 1,
+    "pageSize": 12,
+    "total": 1,
+    "totalPages": 1
+  }
 }
 ```
+
+Invalid pagination values return `400`. The club directory uses the same endpoint with a larger page count; the home page requests a six-club preview.
+
+### `GET /api/clubs/options`
+
+Returns category, department, and campus filters based on published clubs. Canonical categories are included even when no current club uses them. Campus choices are `Main` and `Health Sciences`; legacy clubs labeled `North` are grouped under `Main`.
+
+Success `200`: `{ "options": { "categories": ["Academic"], "departments": ["Engineering"], "campuses": ["Main", "Health Sciences"] } }`.
 
 ### `GET /api/clubs/[id]`
 
@@ -113,7 +130,13 @@ Owning club officer only. Request: `{ "status": "published" | "archived" }`. A d
 
 ### `POST /api/clubs/[id]/membership`
 
-Authenticated student only. Request body is empty. The club must be published. Success `201`: `{ "membership": Membership }`. A second request while a membership is pending or approved returns `409`. A student may submit again after the previous membership is rejected, withdrawn, or left; the existing record is reused and its request timestamp is refreshed.
+Authenticated student only. The club must be published. The optional `reason` is trimmed and limited to 500 characters:
+
+```json
+{ "reason": "I would like to contribute to the club." }
+```
+
+An empty body or omitted reason is valid. Success `201`: `{ "membership": Membership }`. A second request while a membership is pending or approved returns `409`. A student may submit again after the previous membership is rejected, withdrawn, or left; the existing record is reused, its request timestamp is refreshed, and the reason is replaced.
 
 ### `PATCH /api/clubs/[id]/membership/[membershipId]`
 

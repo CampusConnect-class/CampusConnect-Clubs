@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import type { Club } from "@/types/club";
-import type { ClubStatus } from "@/lib/club-constants";
+import {
+  CLUB_CAMPUSES,
+  type ClubStatus,
+} from "@/lib/club-constants";
 
 export interface ClubDocumentLike {
   _id?: { toString(): string } | string;
@@ -46,6 +49,7 @@ const OPTIONAL_FIELDS = [
   { key: "contactDetails", label: "Contact details" },
   { key: "membershipInfo", label: "Membership information" },
 ] as const;
+const ALLOWED_CAMPUSES = new Set<string>(CLUB_CAMPUSES);
 
 export function apiError(status: number, code: string, message: string) {
   return NextResponse.json({ error: { code, message } }, { status });
@@ -101,11 +105,12 @@ export function buildPublicClubsFilter(
   const filter: Record<string, unknown> = {
     status: "published",
   };
+  const clauses: Record<string, unknown>[] = [];
 
   const q = searchParams.get("q")?.trim();
   if (q) {
     const pattern = new RegExp(escapeRegex(q), "i");
-    filter.$or = [{ name: pattern }, { description: pattern }];
+    clauses.push({ $or: [{ name: pattern }, { description: pattern }] });
   }
 
   const category = searchParams.get("category")?.trim();
@@ -120,7 +125,19 @@ export function buildPublicClubsFilter(
 
   const campus = searchParams.get("campus")?.trim();
   if (campus) {
-    filter.campus = campus;
+    if (campus === "Main") {
+      clauses.push({
+        $or: [{ campus: "Main" }, { campus: "North" }],
+      });
+    } else {
+      filter.campus = campus;
+    }
+  }
+
+  if (clauses.length === 1) {
+    Object.assign(filter, clauses[0]);
+  } else if (clauses.length > 1) {
+    filter.$and = clauses;
   }
 
   return filter;
@@ -164,6 +181,10 @@ export function validateCreateClubInput(
     }
     const trimmed = value.trim();
     if (trimmed.length > 0) {
+      if (field.key === "campus" && !ALLOWED_CAMPUSES.has(trimmed)) {
+        errors.push("Campus must be Main or Health Sciences.");
+        continue;
+      }
       data[field.key] = trimmed;
     }
   }
@@ -223,7 +244,14 @@ export function validateUpdateClubInput(
         message: `${field.label} must be a string.`,
       };
     }
-    data[field.key] = value.trim();
+    const trimmed = value.trim();
+    if (field.key === "campus" && trimmed.length > 0 && !ALLOWED_CAMPUSES.has(trimmed)) {
+      return {
+        ok: false,
+        message: "Campus must be Main or Health Sciences.",
+      };
+    }
+    data[field.key] = trimmed;
   }
 
   if (Object.keys(data).length === 0) {

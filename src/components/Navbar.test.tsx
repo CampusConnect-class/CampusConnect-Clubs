@@ -66,6 +66,10 @@ describe("Navbar", () => {
     expect(
       screen.queryByRole("link", { name: "Create Club" }),
     ).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "My Clubs" })).toHaveAttribute(
+      "href",
+      "/my-clubs",
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Sign Out" }));
 
@@ -99,6 +103,9 @@ describe("Navbar", () => {
       "href",
       "/clubs/new",
     );
+    expect(
+      screen.getByRole("link", { name: "Club Dashboard" }),
+    ).toHaveAttribute("href", "/dashboard");
     expect(
       screen.getByRole("button", { name: "Sign Out" }),
     ).toBeInTheDocument();

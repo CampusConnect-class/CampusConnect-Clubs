@@ -11,16 +11,69 @@ import {
 } from "@/lib/clubs";
 import Club from "@/lib/models/club";
 
+const DEFAULT_PAGE_SIZE = 12;
+const MAX_PAGE_SIZE = 100;
+
+function getPositiveInteger(
+  params: URLSearchParams,
+  key: string,
+  fallback: number,
+  max = Number.MAX_SAFE_INTEGER,
+): number | null {
+  const value = params.get(key);
+  if (value === null) return fallback;
+  if (!/^\d+$/.test(value)) return null;
+
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) && parsed > 0 && parsed <= max
+    ? parsed
+    : null;
+}
+
 export async function GET(request: NextRequest) {
+  const page = getPositiveInteger(request.nextUrl.searchParams, "page", 1);
+  const pageSize = getPositiveInteger(
+    request.nextUrl.searchParams,
+    "pageSize",
+    DEFAULT_PAGE_SIZE,
+    MAX_PAGE_SIZE,
+  );
+  const skip = page === null || pageSize === null ? null : (page - 1) * pageSize;
+  if (
+    page === null ||
+    pageSize === null ||
+    skip === null ||
+    !Number.isSafeInteger(skip)
+  ) {
+    return apiError(
+      400,
+      "INVALID_PAGINATION",
+      "Page and pageSize must be positive integers, and pageSize cannot exceed 100.",
+    );
+  }
+
   try {
     await connectToDatabase();
     const filter = buildPublicClubsFilter(request.nextUrl.searchParams);
-    const docs = (await Club.find(filter)
-      .sort({ createdAt: -1 })
-      .lean()) as unknown as ClubDocumentLike[];
+    const [docs, total] = await Promise.all([
+      Club.find(filter)
+        .sort({ createdAt: -1, _id: -1 })
+        .skip(skip)
+        .limit(pageSize)
+        .lean(),
+      Club.countDocuments(filter),
+    ]) as [ClubDocumentLike[], number];
 
     return NextResponse.json(
-      { clubs: docs.map(serializePublicClub) },
+      {
+        clubs: docs.map(serializePublicClub),
+        pagination: {
+          page,
+          pageSize,
+          total,
+          totalPages: Math.ceil(total / pageSize),
+        },
+      },
       { status: 200 },
     );
   } catch {

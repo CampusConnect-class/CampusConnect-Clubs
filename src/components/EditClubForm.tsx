@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { CLUB_CAMPUSES, CLUB_CATEGORIES } from "@/lib/club-constants";
 import type { Club } from "@/types/club";
 
 interface EditClubFormProps {
@@ -14,13 +15,33 @@ export function EditClubForm({ club }: EditClubFormProps) {
     description: club.description,
     category: club.category,
     department: club.department ?? "",
-    campus: club.campus ?? "",
+    campus: club.campus === "North" ? "Main" : club.campus ?? "",
     contactDetails: club.contactDetails ?? "",
     membershipInfo: club.membershipInfo ?? "",
   });
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const categoryOptions = Array.from(
+    new Set([
+      ...CLUB_CATEGORIES,
+      ...(CLUB_CATEGORIES.includes(
+        form.category as (typeof CLUB_CATEGORIES)[number],
+      )
+        ? []
+        : [form.category]),
+    ]),
+  );
+  const campusOptions = Array.from(
+    new Set([
+      ...CLUB_CAMPUSES,
+      ...(CLUB_CAMPUSES.includes(form.campus as (typeof CLUB_CAMPUSES)[number])
+        ? []
+        : form.campus
+          ? [form.campus]
+          : []),
+    ]),
+  );
 
   function updateField(field: keyof typeof form, value: string) {
     setForm((previous) => ({ ...previous, [field]: value }));
@@ -104,13 +125,19 @@ export function EditClubForm({ club }: EditClubFormProps) {
         </label>
         <label className="text-sm font-medium text-slate-900">
           Category
-          <input
+          <select
             name="category"
             value={form.category}
             onChange={(event) => updateField("category", event.target.value)}
             required
-            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5"
-          />
+            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5"
+          >
+            {categoryOptions.map((category) => (
+              <option key={category} value={category}>
+                {category}
+              </option>
+            ))}
+          </select>
         </label>
       </div>
 
@@ -129,7 +156,21 @@ export function EditClubForm({ club }: EditClubFormProps) {
       {(["department", "campus", "contactDetails", "membershipInfo"] as const).map((field) => (
         <label key={field} className="block text-sm font-medium text-slate-900">
           {field === "contactDetails" ? "Contact details" : field === "membershipInfo" ? "Membership information" : field[0].toUpperCase() + field.slice(1)}
-          {field === "membershipInfo" ? (
+          {field === "campus" ? (
+            <select
+              name={field}
+              value={form[field]}
+              onChange={(event) => updateField(field, event.target.value)}
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5"
+            >
+              <option value="">Select a campus</option>
+              {campusOptions.map((campus) => (
+                <option key={campus} value={campus}>
+                  {campus}
+                </option>
+              ))}
+            </select>
+          ) : field === "membershipInfo" ? (
             <textarea
               name={field}
               rows={3}

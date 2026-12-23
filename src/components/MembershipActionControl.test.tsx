@@ -53,11 +53,16 @@ describe("MembershipActionControl", () => {
       />,
     );
 
+    fireEvent.change(screen.getByLabelText(/Why would you like to join/), {
+      target: { value: "I enjoy building robots." },
+    });
     fireEvent.click(screen.getByRole("button", { name: "Request to Join" }));
 
     await waitFor(() => {
       expect(global.fetch).toHaveBeenCalledWith("/api/clubs/club-1/membership", {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason: "I enjoy building robots." }),
       });
     });
 

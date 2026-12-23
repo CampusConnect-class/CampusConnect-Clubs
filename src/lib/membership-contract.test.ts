@@ -2,11 +2,34 @@ import {
   canRequestMembership,
   canReviewMembership,
   getWithdrawOrLeaveTarget,
+  serializeMembership,
+  validateMembershipRequest,
   validateReviewStatus,
 } from "./membership-contract";
 import { MEMBERSHIP_STATUSES, type Membership } from "@/types/membership";
 
 describe("membership contract rules", () => {
+  describe("validateMembershipRequest", () => {
+    it("accepts an optional trimmed reason within the 500 character limit", () => {
+      expect(validateMembershipRequest({})).toEqual({ ok: true, data: {} });
+      expect(validateMembershipRequest({ reason: "  I like robotics.  " })).toEqual({
+        ok: true,
+        data: { reason: "I like robotics." },
+      });
+      expect(
+        validateMembershipRequest({ reason: "x".repeat(500) }).ok,
+      ).toBe(true);
+    });
+
+    it("rejects malformed or oversized reasons", () => {
+      expect(validateMembershipRequest(null).ok).toBe(false);
+      expect(validateMembershipRequest({ reason: 42 }).ok).toBe(false);
+      expect(
+        validateMembershipRequest({ reason: "x".repeat(501) }).ok,
+      ).toBe(false);
+    });
+  });
+
   describe("canRequestMembership", () => {
     it("allows an initial request when no membership record exists", () => {
       expect(canRequestMembership(null)).toBe(true);
@@ -91,6 +114,22 @@ describe("membership contract rules", () => {
         "withdrawn",
         "left",
       ]);
+    });
+
+    it("serializes the optional application reason", () => {
+      const membership = serializeMembership(
+        {
+          _id: "membership-1",
+          clubId: "club-1",
+          status: "pending",
+          reason: "Interested in robotics.",
+          requestedAt: new Date("2026-01-01T10:00:00.000Z"),
+          respondedAt: null,
+        },
+        "Robotics Club",
+      );
+
+      expect(membership.reason).toBe("Interested in robotics.");
     });
   });
 });

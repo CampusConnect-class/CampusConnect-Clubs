@@ -3,13 +3,17 @@ import mongoose from "mongoose";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
+import { auth } from "@/auth";
 import { connectToDatabase } from "@/lib/database";
 import {
   serializePublicClub,
   type ClubDocumentLike,
 } from "@/lib/clubs";
 import Club from "@/lib/models/club";
+import MembershipModel from "@/lib/models/membership";
+import { MembershipActionControl } from "@/components/MembershipActionControl";
 import { Navbar } from "@/components/Navbar";
+import type { MembershipStatus } from "@/types/membership";
 
 export const instant = false;
 
@@ -43,6 +47,27 @@ export default async function ClubProfilePage({
 
   // Convert the database record into the public club format.
   const club = serializePublicClub(doc);
+  const session = await auth();
+  const isStudent =
+    Boolean(session?.user?.id) && session?.user?.role === "student";
+  const isOfficer =
+    Boolean(session?.user?.id) && session?.user?.role === "club_officer";
+  const docOwnerId =
+    typeof doc.ownerId === "string"
+      ? doc.ownerId
+      : doc.ownerId && typeof doc.ownerId === "object" && "toString" in doc.ownerId
+        ? String(doc.ownerId)
+        : "";
+  const isOwner = isOfficer && docOwnerId === session?.user?.id;
+
+  let initialMembershipStatus: MembershipStatus | null = null;
+  if (isStudent && session?.user?.id) {
+    const membership = (await MembershipModel.findOne({
+      userId: session.user.id,
+      clubId: id,
+    }).lean()) as { status?: MembershipStatus } | null;
+    initialMembershipStatus = membership?.status ?? null;
+  }
 
   return (
     <main className="min-h-screen bg-slate-50">
@@ -51,7 +76,7 @@ export default async function ClubProfilePage({
 
         <div className="mt-8">
           <Link
-            href="/"
+            href="/clubs"
             className="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800"
           >
             ← Back to club directory
@@ -115,6 +140,45 @@ export default async function ClubProfilePage({
                 </p>
               </section>
             ) : null}
+
+            <section className="border-t border-slate-100 pt-6">
+              <h2 className="text-xl font-semibold text-slate-950">
+                Join This Club
+              </h2>
+
+              <div className="mt-4">
+                {isOfficer ? (
+                  <div className="space-y-3 text-sm text-slate-600">
+                    <p>
+                      Membership requests are available for student accounts.
+                    </p>
+                    {isOwner ? (
+                      <div className="flex flex-wrap gap-3">
+                        <Link
+                          href={`/clubs/${club.id}/edit`}
+                          className="rounded-lg border border-slate-300 bg-white px-4 py-2 font-semibold text-slate-800 hover:bg-slate-50"
+                        >
+                          Edit Profile
+                        </Link>
+                        <Link
+                          href={`/clubs/${club.id}/members`}
+                          className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700"
+                        >
+                          Manage Members
+                        </Link>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : (
+                  <MembershipActionControl
+                    clubId={club.id}
+                    clubName={club.name}
+                    initialStatus={initialMembershipStatus}
+                    isAuthenticated={isStudent}
+                  />
+                )}
+              </div>
+            </section>
           </div>
         </section>
       </div>

@@ -18,6 +18,7 @@ type PendingRequestDocument = {
   _id: { toString(): string } | string;
   userId: { name?: string } | null;
   requestedAt: Date | string;
+  reason?: string;
 };
 
 export default async function ClubMembersPage({
@@ -94,6 +95,7 @@ export default async function ClubMembersPage({
     .map((request) => ({
       id: request._id.toString(),
       studentName: request.userId?.name?.trim() || "Student",
+      reason: request.reason,
       requestedAt:
         request.requestedAt instanceof Date
           ? request.requestedAt.toISOString()

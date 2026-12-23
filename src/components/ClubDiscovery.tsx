@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ClubCard } from "@/components/ClubCard";
 import {
   clubsDiscoveryAdapter,
@@ -14,7 +15,11 @@ import type {
 
 export interface ClubDiscoveryProps {
   adapter?: ClubsDiscoveryAdapter;
+  pageSize?: number;
+  isPreview?: boolean;
 }
+
+const DEFAULT_PAGE_SIZE = 12;
 
 const EMPTY_FILTERS: Required<ClubDiscoveryFilters> = {
   q: "",
@@ -31,13 +36,19 @@ const EMPTY_OPTIONS: ClubFilterOptions = {
 
 export function ClubDiscovery({
   adapter = clubsDiscoveryAdapter,
+  pageSize = DEFAULT_PAGE_SIZE,
+  isPreview = false,
 }: ClubDiscoveryProps) {
   const [filters, setFilters] =
     useState<Required<ClubDiscoveryFilters>>(EMPTY_FILTERS);
   const [options, setOptions] = useState<ClubFilterOptions>(EMPTY_OPTIONS);
   const [clubs, setClubs] = useState<Club[]>([]);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [optionsError, setOptionsError] = useState<string | null>(null);
   const [retryToken, setRetryToken] = useState<number>(0);
 
   const hasActiveFilters = Boolean(
@@ -45,24 +56,32 @@ export function ClubDiscovery({
   );
 
   useEffect(() => {
+    if (isPreview) return;
     let cancelled = false;
 
     async function loadOptions() {
+      setOptionsError(null);
       try {
         const nextOptions = await adapter.getFilterOptions();
         if (!cancelled) {
           setOptions(nextOptions);
         }
-      } catch {
-        // Filter options remain gracefully empty if the catalog call fails.
+      } catch (loadError) {
+        if (!cancelled) {
+          setOptionsError(
+            loadError instanceof Error
+              ? loadError.message
+              : "Unable to load club filter options.",
+          );
+        }
       }
     }
 
-    loadOptions();
+    void loadOptions();
     return () => {
       cancelled = true;
     };
-  }, [adapter, retryToken]);
+  }, [adapter, isPreview, retryToken]);
 
   useEffect(() => {
     let cancelled = false;
@@ -72,9 +91,11 @@ export function ClubDiscovery({
       setError(null);
 
       try {
-        const nextClubs = await adapter.listPublishedClubs(filters);
+        const result = await adapter.listPublishedClubs(filters, page, pageSize);
         if (!cancelled) {
-          setClubs(nextClubs);
+          setClubs(result.clubs);
+          setTotal(result.pagination.total);
+          setTotalPages(result.pagination.totalPages);
         }
       } catch {
         if (!cancelled) {
@@ -92,10 +113,19 @@ export function ClubDiscovery({
     return () => {
       cancelled = true;
     };
-  }, [adapter, filters, retryToken]);
+  }, [adapter, filters, page, pageSize, retryToken]);
 
   function resetFilters() {
+    setPage(1);
     setFilters(EMPTY_FILTERS);
+  }
+
+  function updateFilter(
+    field: keyof Required<ClubDiscoveryFilters>,
+    value: string,
+  ) {
+    setPage(1);
+    setFilters((previous) => ({ ...previous, [field]: value }));
   }
 
   return (
@@ -117,19 +147,31 @@ export function ClubDiscovery({
           </p>
         </div>
 
-        {!isLoading && !error ? (
+        {isPreview ? (
+          <Link
+            href="/clubs"
+            className="text-sm font-semibold text-indigo-700 hover:text-indigo-900 hover:underline"
+          >
+            Explore all clubs
+          </Link>
+        ) : !isLoading && !error ? (
           <p
             aria-live="polite"
             className="text-sm font-medium text-slate-600"
           >
-            {clubs.length === 1
-              ? "1 published club"
-              : `${clubs.length} published clubs`}
+            {total === 1 ? "1 published club" : `${total} published clubs`}
           </p>
         ) : null}
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-4">
+      {!isPreview && optionsError ? (
+        <p role="alert" className="mt-4 text-sm text-rose-700">
+          {optionsError}
+        </p>
+      ) : null}
+
+      {!isPreview ? (
+        <div className="mt-6 grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label
             htmlFor="club-search"
@@ -142,9 +184,7 @@ export function ClubDiscovery({
             name="q"
             type="search"
             value={filters.q}
-            onChange={(event) =>
-              setFilters((prev) => ({ ...prev, q: event.target.value }))
-            }
+            onChange={(event) => updateFilter("q", event.target.value)}
             placeholder="Search name or description"
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none"
           />
@@ -161,9 +201,7 @@ export function ClubDiscovery({
             id="club-category"
             name="category"
             value={filters.category}
-            onChange={(event) =>
-              setFilters((prev) => ({ ...prev, category: event.target.value }))
-            }
+            onChange={(event) => updateFilter("category", event.target.value)}
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
           >
             <option value="">All categories</option>
@@ -186,12 +224,7 @@ export function ClubDiscovery({
             id="club-department"
             name="department"
             value={filters.department}
-            onChange={(event) =>
-              setFilters((prev) => ({
-                ...prev,
-                department: event.target.value,
-              }))
-            }
+            onChange={(event) => updateFilter("department", event.target.value)}
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
           >
             <option value="">All departments</option>
@@ -214,9 +247,7 @@ export function ClubDiscovery({
             id="club-campus"
             name="campus"
             value={filters.campus}
-            onChange={(event) =>
-              setFilters((prev) => ({ ...prev, campus: event.target.value }))
-            }
+            onChange={(event) => updateFilter("campus", event.target.value)}
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
           >
             <option value="">All campuses</option>
@@ -227,9 +258,10 @@ export function ClubDiscovery({
             ))}
           </select>
         </div>
-      </div>
+        </div>
+      ) : null}
 
-      {hasActiveFilters ? (
+      {!isPreview && hasActiveFilters ? (
         <div className="mt-3 flex justify-end">
           <button
             type="button"
@@ -291,11 +323,41 @@ export function ClubDiscovery({
           ) : null}
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {clubs.map((club) => (
-            <ClubCard key={club.id} club={club} />
-          ))}
-        </div>
+        <>
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {clubs.map((club) => (
+              <ClubCard key={club.id} club={club} />
+            ))}
+          </div>
+          {!isPreview && totalPages > 1 ? (
+            <nav
+              aria-label="Club pages"
+              className="mt-8 flex items-center justify-center gap-4"
+            >
+              <button
+                type="button"
+                onClick={() => setPage((current) => Math.max(1, current - 1))}
+                disabled={page <= 1 || isLoading}
+                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Previous
+              </button>
+              <span aria-live="polite" className="text-sm text-slate-600">
+                Page {page} of {totalPages}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setPage((current) => Math.min(totalPages, current + 1))
+                }
+                disabled={page >= totalPages || isLoading}
+                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Next
+              </button>
+            </nav>
+          ) : null}
+        </>
       )}
     </section>
   );

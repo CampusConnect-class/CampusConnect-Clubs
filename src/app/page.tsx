@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ClubDiscovery } from "@/components/ClubDiscovery";
+import { HomeActions } from "@/components/HomeActions";
 import { Navbar } from "@/components/Navbar";
 
 export default function Home() {
@@ -25,16 +26,11 @@ export default function Home() {
           >
             Browse clubs
           </Link>
-          <Link
-            href="/login"
-            className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-          >
-            Student &amp; officer sign in
-          </Link>
+          <HomeActions />
         </div>
       </section>
 
-      <ClubDiscovery />
+      <ClubDiscovery isPreview pageSize={6} />
 
       <footer className="mt-auto border-t border-slate-200 py-5 text-sm text-slate-500">
         Built for campus communities.

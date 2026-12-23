@@ -44,7 +44,7 @@ export function Navbar() {
         className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-5"
       >
         <Link
-          href="/#clubs"
+          href="/clubs"
           className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
         >
           Discover Clubs
@@ -58,7 +58,7 @@ export function Navbar() {
                   href="/dashboard"
                   className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
-                  Dashboard
+                  Club Dashboard
                 </Link>
                 <Link
                   href="/clubs/new"
@@ -67,6 +67,14 @@ export function Navbar() {
                   Create Club
                 </Link>
               </>
+            ) : null}
+            {session?.user?.role === "student" ? (
+              <Link
+                href="/my-clubs"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              >
+                My Clubs
+              </Link>
             ) : null}
             {userLabel ? (
               <span className="px-2 text-sm font-medium text-slate-600">
