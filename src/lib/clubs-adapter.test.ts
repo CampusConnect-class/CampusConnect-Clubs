@@ -80,22 +80,38 @@ describe("clubs discovery adapter", () => {
     expect(results.map((club) => club.id)).toEqual(["3"]);
   });
 
+  it("includes legacy North clubs when filtering for Main campus", () => {
+    const results = filterPublishedClubs(SAMPLE_CLUBS, { campus: "Main" });
+
+    expect(results.map((club) => club.id)).toEqual(["1", "3"]);
+  });
+
   it("extracts sorted filter options from published clubs only", () => {
     expect(extractClubFilterOptions(SAMPLE_CLUBS)).toEqual({
       categories: ["Academic", "Technology"],
       departments: ["Engineering", "Humanities"],
-      campuses: ["Main", "North"],
+      campuses: ["Main"],
     });
   });
 
   it("provides an async mock adapter matching the discovery contract", async () => {
     const adapter = createMockClubsAdapter(SAMPLE_CLUBS);
 
-    const clubs = await adapter.listPublishedClubs({ category: "Technology" });
+    const listing = await adapter.listPublishedClubs(
+      { category: "Technology" },
+      1,
+      1,
+    );
     const options = await adapter.getFilterOptions();
 
-    expect(clubs).toHaveLength(1);
-    expect(clubs[0].name).toBe("Robotics Club");
+    expect(listing.clubs).toHaveLength(1);
+    expect(listing.clubs[0].name).toBe("Robotics Club");
+    expect(listing.pagination).toEqual({
+      page: 1,
+      pageSize: 1,
+      total: 1,
+      totalPages: 1,
+    });
     expect(options.categories).toEqual(["Academic", "Technology"]);
   });
 });
@@ -105,15 +121,17 @@ describe("clubs discovery adapter", () => {
         ok: true,
         json: async () => ({
           clubs: SAMPLE_CLUBS,
+          pagination: { page: 1, pageSize: 12, total: 2, totalPages: 1 },
         }),
       });
 
       const adapter = createApiClubsAdapter(fetcher as unknown as typeof fetch);
 
-      const clubs = await adapter.listPublishedClubs();
+      const listing = await adapter.listPublishedClubs();
 
-      expect(fetcher).toHaveBeenCalledWith("/api/clubs");
-      expect(clubs.map((club) => club.id)).toEqual(["1", "3"]);
+      expect(fetcher).toHaveBeenCalledWith("/api/clubs?page=1&pageSize=12");
+      expect(listing.clubs.map((club) => club.id)).toEqual(["1", "3"]);
+      expect(listing.pagination.total).toBe(2);
     });
 
     it("sends search and filter parameters to the API", async () => {
@@ -121,20 +139,25 @@ describe("clubs discovery adapter", () => {
         ok: true,
         json: async () => ({
           clubs: SAMPLE_CLUBS,
+          pagination: { page: 2, pageSize: 5, total: 10, totalPages: 2 },
         }),
       });
 
       const adapter = createApiClubsAdapter(fetcher as unknown as typeof fetch);
 
-      await adapter.listPublishedClubs({
-        q: "robot",
-        category: "Technology",
-        department: "Engineering",
-        campus: "Main",
-      });
+      await adapter.listPublishedClubs(
+        {
+          q: "robot",
+          category: "Technology",
+          department: "Engineering",
+          campus: "Main",
+        },
+        2,
+        5,
+      );
 
       expect(fetcher).toHaveBeenCalledWith(
-        "/api/clubs?q=robot&category=Technology&department=Engineering&campus=Main",
+        "/api/clubs?q=robot&category=Technology&department=Engineering&campus=Main&page=2&pageSize=5",
       );
     });
 
@@ -168,7 +191,11 @@ describe("clubs discovery adapter", () => {
       const fetcher = jest.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
-          clubs: SAMPLE_CLUBS,
+          options: {
+            categories: ["Academic", "Technology"],
+            departments: ["Engineering", "Humanities"],
+            campuses: ["Main"],
+          },
         }),
       });
 
@@ -176,9 +203,10 @@ describe("clubs discovery adapter", () => {
 
       const options = await adapter.getFilterOptions();
 
+      expect(fetcher).toHaveBeenCalledWith("/api/clubs/options");
       expect(options.categories).toEqual(["Academic", "Technology"]);
       expect(options.departments).toEqual(["Engineering", "Humanities"]);
-      expect(options.campuses).toEqual(["Main", "North"]);
+      expect(options.campuses).toEqual(["Main"]);
     });
   });
 

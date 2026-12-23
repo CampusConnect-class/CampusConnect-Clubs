@@ -57,6 +57,8 @@ import { DELETE, POST } from "./route";
 
 const VALID_CLUB_ID = "507f1f77bcf86cd799439011";
 const EMPTY_REQUEST = {} as unknown as Request;
+const jsonRequest = (value: unknown) =>
+  ({ body: {}, json: async () => value }) as unknown as Request;
 
 describe("POST /api/clubs/[id]/membership", () => {
   beforeEach(() => {
@@ -156,19 +158,21 @@ describe("POST /api/clubs/[id]/membership", () => {
       _id: "m-1",
       clubId: VALID_CLUB_ID,
       status: "withdrawn",
+      reason: "Original reason",
       requestedAt: initialRequestedAt,
       respondedAt: new Date("2026-01-02T00:00:00.000Z"),
       save,
     };
     mockMembershipFindOne.mockResolvedValue(existing);
 
-    const response = await POST(EMPTY_REQUEST, {
+    const response = await POST(jsonRequest({ reason: "Updated reason" }), {
       params: Promise.resolve({ id: VALID_CLUB_ID }),
     });
     const data = await response.json();
 
     expect(save).toHaveBeenCalled();
     expect(existing.status).toBe("pending");
+    expect(existing.reason).toBe("Updated reason");
     expect(existing.respondedAt).toBeNull();
     expect(existing.requestedAt.getTime()).toBeGreaterThan(
       initialRequestedAt.getTime(),
@@ -194,21 +198,26 @@ describe("POST /api/clubs/[id]/membership", () => {
       _id: "m-2",
       clubId: VALID_CLUB_ID,
       status: "pending",
+      reason: "I like robotics.",
       requestedAt: new Date("2026-01-01T10:00:00.000Z"),
       respondedAt: null,
     });
 
-    const response = await POST(EMPTY_REQUEST, {
+    const response = await POST(jsonRequest({ reason: "I like robotics." }), {
       params: Promise.resolve({ id: VALID_CLUB_ID }),
     });
     const data = await response.json();
 
     expect(response.status).toBe(201);
+    expect(mockMembershipCreate).toHaveBeenCalledWith(
+      expect.objectContaining({ reason: "I like robotics." }),
+    );
     expect(data.membership).toEqual({
       id: "m-2",
       clubId: VALID_CLUB_ID,
       clubName: "Robotics Club",
       status: "pending",
+      reason: "I like robotics.",
       requestedAt: "2026-01-01T10:00:00.000Z",
       respondedAt: null,
     });

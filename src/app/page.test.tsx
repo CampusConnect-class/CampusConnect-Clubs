@@ -4,19 +4,22 @@ import Home from "./page";
 
 jest.mock("../lib/clubs-adapter", () => ({
   clubsDiscoveryAdapter: {
-    listPublishedClubs: jest.fn().mockResolvedValue([
-      {
-        id: "robotics-1",
-        name: "Robotics Club",
-        description: "A club for robotics enthusiasts.",
-        category: "Technology",
-        department: "Computer Science",
-        campus: "Main Campus",
-        status: "published",
-        createdAt: "2026-01-01T00:00:00.000Z",
-        updatedAt: "2026-01-01T00:00:00.000Z",
-      },
-    ]),
+    listPublishedClubs: jest.fn().mockResolvedValue({
+      clubs: [
+        {
+          id: "robotics-1",
+          name: "Robotics Club",
+          description: "A club for robotics enthusiasts.",
+          category: "Technology",
+          department: "Computer Science",
+          campus: "Main Campus",
+          status: "published",
+          createdAt: "2026-01-01T00:00:00.000Z",
+          updatedAt: "2026-01-01T00:00:00.000Z",
+        },
+      ],
+      pagination: { page: 1, pageSize: 6, total: 1, totalPages: 1 },
+    }),
     getFilterOptions: jest.fn().mockResolvedValue({
       categories: ["Technology"],
       departments: ["Computer Science"],

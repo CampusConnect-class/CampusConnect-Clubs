@@ -17,8 +17,41 @@ export interface MembershipDocumentLike {
     | { _id: { toString(): string }; name?: string }
     | string;
   status: MembershipStatus;
+  reason?: string;
   requestedAt: Date | string;
   respondedAt?: Date | string | null;
+}
+
+export interface MembershipRequestInput {
+  reason?: string;
+}
+
+export function validateMembershipRequest(
+  raw: unknown,
+):
+  | { ok: true; data: MembershipRequestInput }
+  | { ok: false; message: string } {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { ok: false, message: "Request body must be a JSON object." };
+  }
+
+  const reason = (raw as Record<string, unknown>).reason;
+  if (reason === undefined || reason === null) {
+    return { ok: true, data: {} };
+  }
+  if (typeof reason !== "string") {
+    return { ok: false, message: "Reason must be a string." };
+  }
+
+  const trimmedReason = reason.trim();
+  if (trimmedReason.length > 500) {
+    return { ok: false, message: "Reason must be 500 characters or fewer." };
+  }
+
+  return {
+    ok: true,
+    data: trimmedReason ? { reason: trimmedReason } : {},
+  };
 }
 
 /** Returns true if a student can submit (or resubmit) a membership request. */
@@ -87,7 +120,7 @@ export function serializeMembership(
         ? doc.clubId._id.toString()
         : doc.clubId.toString();
 
-  return {
+  const membership: Membership = {
     id: typeof doc._id === "string" ? doc._id : doc._id.toString(),
     clubId,
     clubName,
@@ -102,4 +135,10 @@ export function serializeMembership(
         : new Date(doc.respondedAt).toISOString()
       : null,
   };
+
+  if (doc.reason) {
+    membership.reason = doc.reason;
+  }
+
+  return membership;
 }

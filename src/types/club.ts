@@ -28,8 +28,21 @@ export interface ClubDiscoveryFilters {
   campus?: string;
 }
 
+export interface ClubPagination {
+  page: number;
+  pageSize: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface ClubListing {
+  clubs: Club[];
+  pagination: ClubPagination;
+}
+
 export interface ClubsResponse {
   clubs: Club[];
+  pagination: ClubPagination;
 }
 
 export interface ClubFilterOptions {

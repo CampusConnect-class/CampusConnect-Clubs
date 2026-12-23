@@ -28,16 +28,20 @@ jest.mock("../../../lib/database", () => ({
 }));
 
 const mockLean = jest.fn();
-const mockSort = jest.fn(() => ({ lean: mockLean }));
+const mockLimit = jest.fn(() => ({ lean: mockLean }));
+const mockSkip = jest.fn(() => ({ limit: mockLimit }));
+const mockSort = jest.fn(() => ({ skip: mockSkip }));
 const mockFind = jest.fn<{ sort: typeof mockSort }, unknown[]>(() => ({
   sort: mockSort,
 }));
+const mockCountDocuments = jest.fn();
 const mockCreate = jest.fn<Promise<unknown>, unknown[]>();
 
 jest.mock("../../../lib/models/club", () => ({
   __esModule: true,
   default: {
     find: (...args: unknown[]) => mockFind(...args),
+    countDocuments: (...args: unknown[]) => mockCountDocuments(...args),
     create: (...args: unknown[]) => mockCreate(...args),
   },
 }));
@@ -66,7 +70,10 @@ describe("/api/clubs route", () => {
     mockConnectToDatabase.mockReset().mockResolvedValue({});
     mockFind.mockClear();
     mockSort.mockClear();
+    mockSkip.mockClear();
+    mockLimit.mockClear();
     mockLean.mockReset();
+    mockCountDocuments.mockReset().mockResolvedValue(11);
     mockCreate.mockReset();
   });
 
@@ -89,7 +96,7 @@ describe("/api/clubs route", () => {
 
       const response = await GET(
         createGetRequest(
-          "?q=robot&category=Technology&department=Engineering&campus=Main",
+          "?q=robot&category=Technology&department=Engineering&campus=Main&page=2&pageSize=5",
         ),
       );
       const data = await response.json();
@@ -100,10 +107,23 @@ describe("/api/clubs route", () => {
         status: "published",
         category: "Technology",
         department: "Engineering",
-        campus: "Main",
-        $or: [{ name: /robot/i }, { description: /robot/i }],
+        $and: [
+          { $or: [{ name: /robot/i }, { description: /robot/i }] },
+          { $or: [{ campus: "Main" }, { campus: "North" }] },
+        ],
       });
-      expect(mockSort).toHaveBeenCalledWith({ createdAt: -1 });
+      expect(mockSort).toHaveBeenCalledWith({ createdAt: -1, _id: -1 });
+      expect(mockSkip).toHaveBeenCalledWith(5);
+      expect(mockLimit).toHaveBeenCalledWith(5);
+      expect(mockCountDocuments).toHaveBeenCalledWith({
+        status: "published",
+        category: "Technology",
+        department: "Engineering",
+        $and: [
+          { $or: [{ name: /robot/i }, { description: /robot/i }] },
+          { $or: [{ campus: "Main" }, { campus: "North" }] },
+        ],
+      });
       expect(data).toEqual({
         clubs: [
           {
@@ -118,8 +138,23 @@ describe("/api/clubs route", () => {
             updatedAt: "2026-01-02T10:00:00.000Z",
           },
         ],
+        pagination: { page: 2, pageSize: 5, total: 11, totalPages: 3 },
       });
       expect("ownerId" in data.clubs[0]).toBe(false);
+    });
+
+    it("rejects invalid pagination parameters", async () => {
+      for (const query of [
+        "?pageSize=101",
+        "?page=9007199254740991&pageSize=100",
+      ]) {
+        const response = await GET(createGetRequest(query));
+        const data = await response.json();
+
+        expect(response.status).toBe(400);
+        expect(data.error.code).toBe("INVALID_PAGINATION");
+      }
+      expect(mockConnectToDatabase).not.toHaveBeenCalled();
     });
 
     it("returns 500 with ApiError envelope when database fails", async () => {

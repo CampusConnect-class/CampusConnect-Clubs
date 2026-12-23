@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { CLUB_CAMPUSES, CLUB_CATEGORIES } from "@/lib/club-constants";
 import type { Club } from "@/types/club";
 
 interface FormState {
@@ -23,16 +24,6 @@ const INITIAL_FORM: FormState = {
   contactDetails: "",
   membershipInfo: "",
 };
-
-const CATEGORIES = [
-  "Academic",
-  "Arts & Culture",
-  "Community Service",
-  "Recreation",
-  "Sports",
-  "Technology",
-  "Other",
-] as const;
 
 export function CreateClubForm() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
@@ -253,7 +244,7 @@ export function CreateClubForm() {
             className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-2 focus:outline-indigo-600 disabled:bg-slate-100"
           >
             <option value="">Select a category</option>
-            {CATEGORIES.map((category) => (
+            {CLUB_CATEGORIES.map((category) => (
               <option key={category} value={category}>
                 {category}
               </option>
@@ -295,16 +286,21 @@ export function CreateClubForm() {
           >
             Campus
           </label>
-          <input
+          <select
             id="club-campus"
             name="campus"
-            type="text"
             value={form.campus}
             onChange={(e) => updateField("campus", e.target.value)}
-            placeholder="e.g., Main"
             disabled={isSubmitting}
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-2 focus:outline-indigo-600 disabled:bg-slate-100"
-          />
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-2 focus:outline-indigo-600 disabled:bg-slate-100"
+          >
+            <option value="">Select a campus</option>
+            {CLUB_CAMPUSES.map((campus) => (
+              <option key={campus} value={campus}>
+                {campus}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
@@ -348,7 +344,7 @@ export function CreateClubForm() {
 
       <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-5">
         <Link
-          href="/"
+          href="/clubs"
           className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
         >
           Cancel

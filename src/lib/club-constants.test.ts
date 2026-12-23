@@ -1,4 +1,6 @@
 import {
+  CLUB_CAMPUSES,
+  CLUB_CATEGORIES,
   CLUB_STATUSES,
   MEMBERSHIP_STATUSES,
   type ClubStatus,
@@ -24,5 +26,12 @@ describe("shared club and membership constants", () => {
 
     const status: MembershipStatus = "pending";
     expect(MEMBERSHIP_STATUSES).toContain(status);
+  });
+
+  it("defines unique canonical categories without duplicate Sports entry", () => {
+    expect(new Set(CLUB_CATEGORIES).size).toBe(CLUB_CATEGORIES.length);
+    expect(CLUB_CATEGORIES).toContain("Sports & Fitness");
+    expect(CLUB_CATEGORIES).not.toContain("Sports");
+    expect(CLUB_CAMPUSES).toEqual(["Main", "Health Sciences"]);
   });
 });

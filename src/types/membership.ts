@@ -17,6 +17,7 @@ export interface Membership {
   status: MembershipStatus;
   requestedAt: string;
   respondedAt: string | null;
+  reason?: string;
 }
 
 export interface ClubMember {

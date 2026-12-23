@@ -10,6 +10,7 @@ export interface PendingMembershipRequest {
   id: string;
   studentName: string;
   requestedAt: string;
+  reason?: string;
 }
 
 interface OfficerMembershipManagerProps {
@@ -186,6 +187,14 @@ export function OfficerMembershipManager({
                 <p className="mt-1 text-sm text-slate-600">
                   Requested {formatDate(request.requestedAt)}
                 </p>
+                <div className="mt-3 rounded-lg bg-slate-50 p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                    Reason for joining
+                  </p>
+                  <p className="mt-1 whitespace-pre-line break-words text-sm text-slate-800">
+                    {request.reason || "No reason provided."}
+                  </p>
+                </div>
                 {feedback?.requestId === request.id ? (
                   <p
                     className="mt-3 text-sm text-rose-800"

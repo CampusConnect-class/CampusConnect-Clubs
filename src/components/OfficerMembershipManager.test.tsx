@@ -7,6 +7,7 @@ const request = {
   id: "membership-1",
   studentName: "Ada Student",
   requestedAt: "2026-01-01T10:00:00.000Z",
+  reason: "I would like to build robots.",
 };
 
 function setFetchMock(fetchMock: jest.Mock) {
@@ -58,6 +59,9 @@ describe("OfficerMembershipManager", () => {
     render(
       <OfficerMembershipManager clubId="club-1" requests={[request]} />,
     );
+    expect(
+      screen.getByText("I would like to build robots."),
+    ).toBeInTheDocument();
     fireEvent.click(
       screen.getByRole("button", { name: "Approve Ada Student" }),
     );

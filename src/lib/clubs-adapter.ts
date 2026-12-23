@@ -4,11 +4,16 @@ import type {
   Club,
   ClubDiscoveryFilters,
   ClubFilterOptions,
+  ClubListing,
   ClubsResponse,
 } from "@/types/club";
 
 export interface ClubsDiscoveryAdapter {
-  listPublishedClubs(filters?: ClubDiscoveryFilters): Promise<Club[]>;
+  listPublishedClubs(
+    filters?: ClubDiscoveryFilters,
+    page?: number,
+    pageSize?: number,
+  ): Promise<ClubListing>;
   getFilterOptions(): Promise<ClubFilterOptions>;
 }
 
@@ -48,7 +53,13 @@ export function filterPublishedClubs(
 
     if (category && club.category !== category) return false;
     if (department && club.department !== department) return false;
-    if (campus && club.campus !== campus) return false;
+    if (
+      campus &&
+      club.campus !== campus &&
+      !(campus === "Main" && club.campus === "North")
+    ) {
+      return false;
+    }
 
     return true;
   });
@@ -58,11 +69,27 @@ export function extractClubFilterOptions(
   clubs: readonly Club[],
 ): ClubFilterOptions {
   const published = filterPublishedClubs(clubs);
+  const campuses = collectUniqueSorted(published, (club) =>
+    club.campus === "North" ? "Main" : club.campus,
+  );
 
   return {
     categories: collectUniqueSorted(published, (club) => club.category),
     departments: collectUniqueSorted(published, (club) => club.department),
-    campuses: collectUniqueSorted(published, (club) => club.campus),
+    campuses: campuses.filter((campus) => campus !== "North"),
+  };
+}
+
+function getPagination(
+  total: number,
+  page: number,
+  pageSize: number,
+): ClubListing["pagination"] {
+  return {
+    page,
+    pageSize,
+    total,
+    totalPages: Math.ceil(total / pageSize),
   };
 }
 
@@ -70,8 +97,13 @@ export function createMockClubsAdapter(
   clubs: readonly Club[] = MOCK_CLUBS,
 ): ClubsDiscoveryAdapter {
   return {
-    async listPublishedClubs(filters?: ClubDiscoveryFilters) {
-      return filterPublishedClubs(clubs, filters);
+    async listPublishedClubs(filters = {}, page = 1, pageSize = 12) {
+      const filtered = filterPublishedClubs(clubs, filters);
+      const start = (page - 1) * pageSize;
+      return {
+        clubs: filtered.slice(start, start + pageSize),
+        pagination: getPagination(filtered.length, page, pageSize),
+      };
     },
 
     async getFilterOptions() {
@@ -80,7 +112,11 @@ export function createMockClubsAdapter(
   };
 }
 
-function buildQueryString(filters: ClubDiscoveryFilters = {}): string {
+function buildQueryString(
+  filters: ClubDiscoveryFilters = {},
+  page = 1,
+  pageSize = 12,
+): string {
   const params = new URLSearchParams();
 
   for (const key of ["q", "category", "department", "campus"] as const) {
@@ -88,8 +124,9 @@ function buildQueryString(filters: ClubDiscoveryFilters = {}): string {
     if (value) params.set(key, value);
   }
 
-  const query = params.toString();
-  return query ? `?${query}` : "";
+  params.set("page", String(page));
+  params.set("pageSize", String(pageSize));
+  return `?${params.toString()}`;
 }
 
 export function createApiClubsAdapter(
@@ -97,7 +134,9 @@ export function createApiClubsAdapter(
 ): ClubsDiscoveryAdapter {
   async function getClubs(
     filters: ClubDiscoveryFilters = {},
-  ): Promise<Club[]> {
+    page = 1,
+    pageSize = 12,
+  ): Promise<ClubListing> {
     const request = fetcher ?? globalThis.fetch;
 
     if (!request) {
@@ -105,7 +144,7 @@ export function createApiClubsAdapter(
     }
 
     const response = await request(
-      `/api/clubs${buildQueryString(filters)}`,
+      `/api/clubs${buildQueryString(filters, page, pageSize)}`,
     );
 
     if (!response.ok) {
@@ -114,19 +153,52 @@ export function createApiClubsAdapter(
 
     const data = (await response.json()) as ClubsResponse;
 
-    if (!data || !Array.isArray(data.clubs)) {
+    if (
+      !data ||
+      !Array.isArray(data.clubs) ||
+      !data.pagination ||
+      !Number.isInteger(data.pagination.page) ||
+      !Number.isInteger(data.pagination.pageSize) ||
+      !Number.isInteger(data.pagination.total) ||
+      !Number.isInteger(data.pagination.totalPages)
+    ) {
       throw new Error("Invalid clubs API response.");
     }
 
-    return filterPublishedClubs(data.clubs, filters);
+    return {
+      clubs: filterPublishedClubs(data.clubs, filters),
+      pagination: data.pagination,
+    };
   }
 
   return {
     listPublishedClubs: getClubs,
 
     async getFilterOptions(): Promise<ClubFilterOptions> {
-      const clubs = await getClubs();
-      return extractClubFilterOptions(clubs);
+      const request = fetcher ?? globalThis.fetch;
+
+      if (!request) {
+        throw new Error("Fetch is not available.");
+      }
+
+      const response = await request("/api/clubs/options");
+      if (!response.ok) {
+        throw new Error("Unable to load club filter options.");
+      }
+
+      const data = (await response.json()) as {
+        options?: ClubFilterOptions;
+      };
+      if (
+        !data?.options ||
+        !Array.isArray(data.options.categories) ||
+        !Array.isArray(data.options.departments) ||
+        !Array.isArray(data.options.campuses)
+      ) {
+        throw new Error("Invalid club filter options API response.");
+      }
+
+      return data.options;
     },
   };
 }

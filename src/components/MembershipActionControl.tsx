@@ -37,6 +37,7 @@ export function MembershipActionControl({
   onStatusChange,
 }: MembershipActionControlProps) {
   const [status, setStatus] = useState<MembershipStatus | null>(initialStatus);
+  const [reason, setReason] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
@@ -64,6 +65,12 @@ export function MembershipActionControl({
     try {
       const response = await fetch(`/api/clubs/${clubId}/membership`, {
         method,
+        ...(method === "POST"
+          ? {
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ reason: reason.trim() }),
+            }
+          : {}),
       });
 
       const payload = (await response.json().catch(() => null)) as {
@@ -83,6 +90,7 @@ export function MembershipActionControl({
 
       const updated = payload.membership;
       setStatus(updated.status);
+      setReason("");
       onStatusChange?.(updated);
 
       if (updated.status === "pending") {
@@ -121,6 +129,28 @@ export function MembershipActionControl({
 
   return (
     <div className="space-y-3">
+      {canRequest && isAuthenticated ? (
+        <div>
+          <label
+            htmlFor={`membership-reason-${clubId}`}
+            className="mb-1.5 block text-sm font-medium text-slate-800"
+          >
+            Why would you like to join? <span className="font-normal">(optional)</span>
+          </label>
+          <textarea
+            id={`membership-reason-${clubId}`}
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            maxLength={500}
+            rows={3}
+            disabled={isSubmitting}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none disabled:bg-slate-50"
+          />
+          <p className="mt-1 text-right text-xs text-slate-500">
+            {reason.length}/500
+          </p>
+        </div>
+      ) : null}
       <div className="flex flex-wrap items-center gap-3">
         {status ? (
           <span
