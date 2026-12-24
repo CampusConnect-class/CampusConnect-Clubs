@@ -13,7 +13,7 @@ export default function Home() {
           Campus life, connected
         </p>
         <h1 className="text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-          Find your people. Find your placeeeeee.
+          Find your people. Find your place.
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
           Discover student clubs, explore what they do, and request to join a
@@ -33,7 +33,7 @@ export default function Home() {
       <ClubDiscovery isPreview pageSize={6} />
 
       <footer className="mt-auto border-t border-slate-200 py-5 text-sm text-slate-500">
-        Built for campus communities.
+        Built for campus communities. aaaaaa
       </footer>
     </main>
   );

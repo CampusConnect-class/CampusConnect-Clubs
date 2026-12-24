@@ -34,7 +34,7 @@ describe("CampusConnect home page", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "Find your people. Find your placeeeeee.",
+        name: "Find your people. Find your place.",
       }),
     ).toBeInTheDocument();
 
