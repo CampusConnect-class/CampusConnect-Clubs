@@ -33,7 +33,7 @@ export default function Home() {
       <ClubDiscovery isPreview pageSize={6} />
 
       <footer className="mt-auto border-t border-slate-200 py-5 text-sm text-slate-500">
-        Built for campus communities.
+        Built for campus communities. aaaaaaaaaaa
       </footer>
     </main>
   );
