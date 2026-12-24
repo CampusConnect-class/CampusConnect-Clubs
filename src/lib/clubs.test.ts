@@ -1,12 +1,3 @@
-jest.mock("next/server", () => ({
-  NextResponse: {
-    json: jest.fn((body: unknown, init?: { status?: number }) => ({
-      body,
-      status: init?.status ?? 200,
-    })),
-  },
-}));
-
 import {
   buildPublicClubsFilter,
   escapeRegex,

@@ -1,8 +1,6 @@
-import nextEnv from "@next/env";
+import "./load-env.mjs";
 import mongoose from "mongoose";
 import { SEED_CLUBS } from "./seed-clubs-data.mjs";
-
-nextEnv.loadEnvConfig(process.cwd());
 
 const uri = process.env.MONGODB_URI;
 const officerEmailEnv = process.env.SEED_CLUB_OFFICER_EMAIL?.trim().toLowerCase();

@@ -1,24 +1,28 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { vi, type Mock } from "vitest";
 import { MembershipActionControl } from "./MembershipActionControl";
 
 describe("MembershipActionControl", () => {
-  const originalFetch = global.fetch;
+  const originalFetch = globalThis.fetch;
 
   beforeEach(() => {
-    global.fetch = jest.fn();
+    globalThis.fetch = vi.fn();
   });
 
   afterAll(() => {
-    global.fetch = originalFetch;
+    globalThis.fetch = originalFetch;
   });
 
   it("prompts anonymous visitors to sign in instead of submitting", () => {
     render(
-      <MembershipActionControl
-        clubId="club-1"
-        clubName="Robotics Club"
-        isAuthenticated={false}
-      />,
+      <MemoryRouter>
+        <MembershipActionControl
+          clubId="club-1"
+          clubName="Robotics Club"
+          isAuthenticated={false}
+        />
+      </MemoryRouter>,
     );
 
     expect(
@@ -30,8 +34,8 @@ describe("MembershipActionControl", () => {
   });
 
   it("submits a membership request, updates state to pending, and shows success feedback", async () => {
-    const onStatusChange = jest.fn();
-    (global.fetch as jest.Mock).mockResolvedValue({
+    const onStatusChange = vi.fn();
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({
         membership: {
@@ -59,7 +63,7 @@ describe("MembershipActionControl", () => {
     fireEvent.click(screen.getByRole("button", { name: "Request to Join" }));
 
     await waitFor(() => {
-      expect(global.fetch).toHaveBeenCalledWith("/api/clubs/club-1/membership", {
+      expect(globalThis.fetch).toHaveBeenCalledWith("/api/clubs/club-1/membership", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reason: "I enjoy building robots." }),
@@ -80,7 +84,7 @@ describe("MembershipActionControl", () => {
 
   it("prevents repeated submissions while a request is in flight", async () => {
     let resolveFetch: ((value: unknown) => void) | undefined;
-    (global.fetch as jest.Mock).mockImplementation(
+    (globalThis.fetch as Mock).mockImplementation(
       () =>
         new Promise((resolve) => {
           resolveFetch = resolve;
@@ -96,7 +100,7 @@ describe("MembershipActionControl", () => {
     expect(pendingButton).toBeDisabled();
     fireEvent.click(pendingButton);
 
-    expect(global.fetch).toHaveBeenCalledTimes(1);
+    expect(globalThis.fetch).toHaveBeenCalledTimes(1);
 
     resolveFetch?.({
       ok: true,
@@ -116,7 +120,7 @@ describe("MembershipActionControl", () => {
   });
 
   it("withdraws a pending request and updates feedback", async () => {
-    (global.fetch as jest.Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({
         membership: {
@@ -141,7 +145,7 @@ describe("MembershipActionControl", () => {
     fireEvent.click(screen.getByRole("button", { name: "Withdraw Request" }));
 
     await waitFor(() => {
-      expect(global.fetch).toHaveBeenCalledWith("/api/clubs/club-1/membership", {
+      expect(globalThis.fetch).toHaveBeenCalledWith("/api/clubs/club-1/membership", {
         method: "DELETE",
       });
     });
@@ -156,7 +160,7 @@ describe("MembershipActionControl", () => {
   });
 
   it("allows leaving an approved membership and shows error feedback on failure", async () => {
-    (global.fetch as jest.Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: false,
       json: async () => ({
         error: {

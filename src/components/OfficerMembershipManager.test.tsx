@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { vi, type Mock } from "vitest";
 import { OfficerMembershipManager } from "./OfficerMembershipManager";
 
 const originalFetch = globalThis.fetch;
@@ -10,7 +11,7 @@ const request = {
   reason: "I would like to build robots.",
 };
 
-function setFetchMock(fetchMock: jest.Mock) {
+function setFetchMock(fetchMock: Mock) {
   Object.defineProperty(globalThis, "fetch", {
     configurable: true,
     value: fetchMock,
@@ -32,7 +33,7 @@ describe("OfficerMembershipManager", () => {
   });
 
   it("reviews a request and refreshes the approved member roster", async () => {
-    const fetchMock = jest
+    const fetchMock = vi
       .fn()
       .mockResolvedValueOnce({
         ok: true,
@@ -84,7 +85,7 @@ describe("OfficerMembershipManager", () => {
   });
 
   it("keeps the request visible and displays API errors", async () => {
-    const fetchMock = jest
+    const fetchMock = vi
       .fn()
       .mockResolvedValueOnce({
         ok: true,
@@ -110,7 +111,7 @@ describe("OfficerMembershipManager", () => {
   });
 
   it("shows loading and empty roster states", async () => {
-    const fetchMock = jest.fn().mockResolvedValue({
+    const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ members: [] }),
     } as Response);

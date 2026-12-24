@@ -1,7 +1,5 @@
-"use client";
-
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import type { Membership, MembershipStatus } from "@/types/membership";
 
 const STATUS_LABELS: Record<MembershipStatus, string> = {
@@ -123,7 +121,7 @@ export function MyClubsList() {
           Explore published campus clubs and submit a request to join.
         </p>
         <Link
-          href="/#clubs"
+          to="/#clubs"
           className="mt-5 inline-flex rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
         >
           Browse Clubs
