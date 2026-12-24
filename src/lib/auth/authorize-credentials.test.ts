@@ -1,25 +1,26 @@
+import { vi } from "vitest";
 import { connectToDatabase } from "../database";
 import { findUserForAuthentication } from "../models/user";
 import { verifyPassword } from "../password";
 import { authorizeCredentials } from "./authorize-credentials";
 
-jest.mock("../database", () => ({
-  connectToDatabase: jest.fn(),
+vi.mock("../database", () => ({
+  connectToDatabase: vi.fn(),
 }));
-jest.mock("../models/user", () => ({
-  findUserForAuthentication: jest.fn(),
+vi.mock("../models/user", () => ({
+  findUserForAuthentication: vi.fn(),
 }));
-jest.mock("../password", () => ({
-  verifyPassword: jest.fn(),
+vi.mock("../password", () => ({
+  verifyPassword: vi.fn(),
 }));
 
-const mockConnect = jest.mocked(connectToDatabase);
-const mockFindUser = jest.mocked(findUserForAuthentication);
-const mockVerifyPassword = jest.mocked(verifyPassword);
+const mockConnect = vi.mocked(connectToDatabase);
+const mockFindUser = vi.mocked(findUserForAuthentication);
+const mockVerifyPassword = vi.mocked(verifyPassword);
 
 describe("authorizeCredentials", () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it("rejects malformed credentials without connecting to the database", async () => {

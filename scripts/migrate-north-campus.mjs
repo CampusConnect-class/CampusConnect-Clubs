@@ -1,7 +1,6 @@
-import nextEnv from "@next/env";
+import "./load-env.mjs";
 import mongoose from "mongoose";
 
-nextEnv.loadEnvConfig(process.cwd());
 
 const uri = process.env.MONGODB_URI;
 

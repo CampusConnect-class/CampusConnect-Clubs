@@ -1,14 +1,14 @@
+import { vi } from "vitest";
 import mongoose from "mongoose";
 import { connectToDatabase } from "./database";
 
-jest.mock("mongoose", () => ({
-  __esModule: true,
+vi.mock("mongoose", () => ({
   default: {
-    connect: jest.fn(),
+    connect: vi.fn(),
   },
 }));
 
-const mockConnect = jest.mocked(mongoose.connect);
+const mockConnect = vi.mocked(mongoose.connect);
 const originalMongoUri = process.env.MONGODB_URI;
 
 describe("connectToDatabase", () => {
@@ -19,7 +19,7 @@ describe("connectToDatabase", () => {
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
 
     if (originalMongoUri === undefined) {
       delete process.env.MONGODB_URI;

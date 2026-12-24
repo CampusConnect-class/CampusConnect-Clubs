@@ -1,19 +1,21 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { vi, type Mock } from "vitest";
 import { MyClubsList } from "./MyClubsList";
 
 describe("MyClubsList", () => {
-  const originalFetch = global.fetch;
+  const originalFetch = globalThis.fetch;
 
   beforeEach(() => {
-    global.fetch = jest.fn();
+    globalThis.fetch = vi.fn();
   });
 
   afterAll(() => {
-    global.fetch = originalFetch;
+    globalThis.fetch = originalFetch;
   });
 
   it("shows loading state and renders memberships from /api/my-clubs", async () => {
-    (global.fetch as jest.Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({
         memberships: [
@@ -47,16 +49,20 @@ describe("MyClubsList", () => {
     expect(screen.getByText("Pending")).toBeInTheDocument();
     expect(screen.getByText("Debate Society")).toBeInTheDocument();
     expect(screen.getByText("Approved")).toBeInTheDocument();
-    expect(global.fetch).toHaveBeenCalledWith("/api/my-clubs");
+    expect(globalThis.fetch).toHaveBeenCalledWith("/api/my-clubs");
   });
 
   it("renders empty state when student has no memberships", async () => {
-    (global.fetch as jest.Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({ memberships: [] }),
     });
 
-    render(<MyClubsList />);
+    render(
+      <MemoryRouter>
+        <MyClubsList />
+      </MemoryRouter>,
+    );
 
     expect(
       await screen.findByRole("heading", { name: "No club memberships yet" }),
@@ -67,7 +73,7 @@ describe("MyClubsList", () => {
   });
 
   it("renders error state and retries when Try Again is clicked", async () => {
-    (global.fetch as jest.Mock)
+    (globalThis.fetch as Mock)
       .mockResolvedValueOnce({
         ok: false,
         json: async () => ({
@@ -79,7 +85,11 @@ describe("MyClubsList", () => {
         json: async () => ({ memberships: [] }),
       });
 
-    render(<MyClubsList />);
+    render(
+      <MemoryRouter>
+        <MyClubsList />
+      </MemoryRouter>,
+    );
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Service unavailable.",
@@ -88,7 +98,7 @@ describe("MyClubsList", () => {
     fireEvent.click(screen.getByRole("button", { name: "Try Again" }));
 
     await waitFor(() => {
-      expect(global.fetch).toHaveBeenCalledTimes(2);
+      expect(globalThis.fetch).toHaveBeenCalledTimes(2);
     });
     expect(
       await screen.findByRole("heading", { name: "No club memberships yet" }),

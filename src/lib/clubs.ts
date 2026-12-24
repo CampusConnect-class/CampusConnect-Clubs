@@ -1,4 +1,3 @@
-import { NextResponse } from "next/server";
 import type { Club } from "@/types/club";
 import {
   CLUB_CAMPUSES,
@@ -51,8 +50,8 @@ const OPTIONAL_FIELDS = [
 ] as const;
 const ALLOWED_CAMPUSES = new Set<string>(CLUB_CAMPUSES);
 
-export function apiError(status: number, code: string, message: string) {
-  return NextResponse.json({ error: { code, message } }, { status });
+export function createApiErrorBody(code: string, message: string) {
+  return { error: { code, message } };
 }
 
 export function escapeRegex(value: string): string {

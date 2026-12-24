@@ -1,4 +1,6 @@
-jest.mock("mongoose", () => {
+import { vi } from "vitest";
+
+vi.mock("mongoose", () => {
   class Schema {
     obj: Record<string, unknown>;
     options: Record<string, unknown>;
@@ -13,10 +15,9 @@ jest.mock("mongoose", () => {
   }
 
   return {
-    __esModule: true,
     default: {},
     Schema,
-    model: jest.fn(() => ({})),
+    model: vi.fn(() => ({})),
     models: {},
   };
 });
