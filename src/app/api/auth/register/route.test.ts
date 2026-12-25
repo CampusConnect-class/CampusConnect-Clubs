@@ -30,7 +30,7 @@ jest.mock("../../../../lib/password", () => ({
 }));
 
 const mockLean = jest.fn();
-const mockFindOne = jest.fn((..._args: unknown[]) => ({ lean: mockLean }));
+const mockFindOne = jest.fn(() => ({ lean: mockLean }));
 const mockCreate = jest.fn<Promise<unknown>, unknown[]>();
 jest.mock("../../../../lib/models/user", () => ({
   __esModule: true,

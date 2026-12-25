@@ -3,15 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { useAuth } from "@/context/AuthContext";
 import type { Club } from "@/types/club";
-import type { MembershipStatus } from "@/types/membership";
 import { NotFoundPage } from "./NotFoundPage";
 
 interface ClubProfilePayload {
   club?: Club;
-  viewer?: {
-    isOwner?: boolean;
-    membershipStatus?: MembershipStatus | null;
-  };
   error?: { message?: string };
 }
 
@@ -20,8 +15,7 @@ export function ClubProfilePage() {
   const { user, status: authStatus } = useAuth();
   const [club, setClub] = useState<Club | null>(null);
   const [isOwner, setIsOwner] = useState(false);
-  const [membershipStatus, setMembershipStatus] =
-    useState<MembershipStatus | null>(null);
+
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -64,7 +58,6 @@ export function ClubProfilePage() {
         if (!cancelled) {
           setClub(payload.club);
           setIsOwner(Boolean(payload.viewer?.isOwner));
-          setMembershipStatus(payload.viewer?.membershipStatus ?? null);
         }
       } catch {
         if (!cancelled) {
@@ -87,7 +80,6 @@ export function ClubProfilePage() {
     return <NotFoundPage />;
   }
 
-  const isStudent = authStatus === "authenticated" && user?.role === "student";
   const isOfficer =
     authStatus === "authenticated" && user?.role === "club_officer";
 
