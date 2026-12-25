@@ -7,6 +7,9 @@ import { NotFoundPage } from "./NotFoundPage";
 
 interface ClubProfilePayload {
   club?: Club;
+  viewer?: {
+    isOwner?: boolean;
+  };
   error?: { message?: string };
 }
 
