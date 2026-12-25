@@ -1,7 +1,5 @@
-"use client";
-
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ClubCard } from "@/components/ClubCard";
 import {
   clubsDiscoveryAdapter,
@@ -109,7 +107,7 @@ export function ClubDiscovery({
       }
     }
 
-    loadClubs();
+    void loadClubs();
     return () => {
       cancelled = true;
     };
@@ -149,16 +147,13 @@ export function ClubDiscovery({
 
         {isPreview ? (
           <Link
-            href="/clubs"
+            to="/clubs"
             className="text-sm font-semibold text-indigo-700 hover:text-indigo-900 hover:underline"
           >
             Explore all clubs
           </Link>
         ) : !isLoading && !error ? (
-          <p
-            aria-live="polite"
-            className="text-sm font-medium text-slate-600"
-          >
+          <p aria-live="polite" className="text-sm font-medium text-slate-600">
             {total === 1 ? "1 published club" : `${total} published clubs`}
           </p>
         ) : null}
@@ -171,94 +166,102 @@ export function ClubDiscovery({
       ) : null}
 
       {!isPreview ? (
-        <div className="mt-6 grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <label
-            htmlFor="club-search"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700"
-          >
-            Search
-          </label>
-          <input
-            id="club-search"
-            name="q"
-            type="search"
-            value={filters.q}
-            onChange={(event) => updateFilter("q", event.target.value)}
-            placeholder="Search name or description"
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none"
-          />
-        </div>
+        <search
+          aria-label="Filter clubs"
+          className="mt-6 grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <div>
+            <label
+              htmlFor="club-search"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700"
+            >
+              Search
+            </label>
+            <input
+              id="club-search"
+              name="q"
+              type="search"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              value={filters.q}
+              onChange={(event) => updateFilter("q", event.target.value)}
+              placeholder="Search name or description"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            />
+          </div>
 
-        <div>
-          <label
-            htmlFor="club-category"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700"
-          >
-            Category
-          </label>
-          <select
-            id="club-category"
-            name="category"
-            value={filters.category}
-            onChange={(event) => updateFilter("category", event.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
-          >
-            <option value="">All categories</option>
-            {options.categories.map((category) => (
-              <option key={category} value={category}>
-                {category}
-              </option>
-            ))}
-          </select>
-        </div>
+          <div>
+            <label
+              htmlFor="club-category"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700"
+            >
+              Category
+            </label>
+            <select
+              id="club-category"
+              name="category"
+              value={filters.category}
+              onChange={(event) => updateFilter("category", event.target.value)}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            >
+              <option value="">All categories</option>
+              {options.categories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div>
-          <label
-            htmlFor="club-department"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700"
-          >
-            Department
-          </label>
-          <select
-            id="club-department"
-            name="department"
-            value={filters.department}
-            onChange={(event) => updateFilter("department", event.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
-          >
-            <option value="">All departments</option>
-            {options.departments.map((department) => (
-              <option key={department} value={department}>
-                {department}
-              </option>
-            ))}
-          </select>
-        </div>
+          <div>
+            <label
+              htmlFor="club-department"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700"
+            >
+              Department
+            </label>
+            <select
+              id="club-department"
+              name="department"
+              value={filters.department}
+              onChange={(event) =>
+                updateFilter("department", event.target.value)
+              }
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            >
+              <option value="">All departments</option>
+              {options.departments.map((department) => (
+                <option key={department} value={department}>
+                  {department}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div>
-          <label
-            htmlFor="club-campus"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700"
-          >
-            Campus
-          </label>
-          <select
-            id="club-campus"
-            name="campus"
-            value={filters.campus}
-            onChange={(event) => updateFilter("campus", event.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
-          >
-            <option value="">All campuses</option>
-            {options.campuses.map((campus) => (
-              <option key={campus} value={campus}>
-                {campus}
-              </option>
-            ))}
-          </select>
-        </div>
-        </div>
+          <div>
+            <label
+              htmlFor="club-campus"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700"
+            >
+              Campus
+            </label>
+            <select
+              id="club-campus"
+              name="campus"
+              value={filters.campus}
+              onChange={(event) => updateFilter("campus", event.target.value)}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            >
+              <option value="">All campuses</option>
+              {options.campuses.map((campus) => (
+                <option key={campus} value={campus}>
+                  {campus}
+                </option>
+              ))}
+            </select>
+          </div>
+        </search>
       ) : null}
 
       {!isPreview && hasActiveFilters ? (

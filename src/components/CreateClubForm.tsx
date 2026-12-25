@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { FormEvent, useState } from "react";
 import { CLUB_CAMPUSES, CLUB_CATEGORIES } from "@/lib/club-constants";
 import type { Club } from "@/types/club";
@@ -141,7 +139,7 @@ export function CreateClubForm() {
             Create another club
           </button>
           <Link
-            href="/"
+            to="/"
             className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
           >
             Back to directory
@@ -344,7 +342,7 @@ export function CreateClubForm() {
 
       <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-5">
         <Link
-          href="/clubs"
+          to="/clubs"
           className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
         >
           Cancel

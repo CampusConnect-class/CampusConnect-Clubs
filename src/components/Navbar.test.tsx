@@ -1,33 +1,31 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { SessionContext, signOut } from "next-auth/react";
+import { MemoryRouter } from "react-router-dom";
+import { vi } from "vitest";
+import { AuthContext, type AuthContextValue } from "@/context/AuthContext";
 import { Navbar } from "./Navbar";
 
-jest.mock("next-auth/react", () => {
-  const actual = jest.requireActual("next-auth/react");
+function createAuthValue(
+  overrides: Partial<AuthContextValue> = {},
+): AuthContextValue {
   return {
-    ...actual,
-    signOut: jest.fn(),
+    user: null,
+    status: "unauthenticated",
+    refreshSession: vi.fn(),
+    login: vi.fn(),
+    register: vi.fn(),
+    logout: vi.fn().mockResolvedValue(undefined),
+    ...overrides,
   };
-});
-
-const mockSignOut = signOut as jest.MockedFunction<typeof signOut>;
+}
 
 describe("Navbar", () => {
-  beforeEach(() => {
-    mockSignOut.mockReset();
-  });
-
   it("shows Sign In link when unauthenticated", () => {
     render(
-      <SessionContext.Provider
-        value={{
-          data: null,
-          status: "unauthenticated",
-          update: jest.fn(),
-        }}
-      >
-        <Navbar />
-      </SessionContext.Provider>,
+      <MemoryRouter>
+        <AuthContext.Provider value={createAuthValue()}>
+          <Navbar />
+        </AuthContext.Provider>
+      </MemoryRouter>,
     );
 
     expect(screen.getByRole("link", { name: "Sign In" })).toHaveAttribute(
@@ -40,26 +38,25 @@ describe("Navbar", () => {
   });
 
   it("shows user label and Sign Out button for an authenticated student", async () => {
-    mockSignOut.mockResolvedValue({ url: "/" });
+    const logout = vi.fn().mockResolvedValue(undefined);
 
     render(
-      <SessionContext.Provider
-        value={{
-          data: {
-            expires: "2099-01-01T00:00:00.000Z",
+      <MemoryRouter>
+        <AuthContext.Provider
+          value={createAuthValue({
+            status: "authenticated",
             user: {
               id: "student-1",
               name: "Ada Student",
               email: "ada@campus.edu",
               role: "student",
             },
-          },
-          status: "authenticated",
-          update: jest.fn(),
-        }}
-      >
-        <Navbar />
-      </SessionContext.Provider>,
+            logout,
+          })}
+        >
+          <Navbar />
+        </AuthContext.Provider>
+      </MemoryRouter>,
     );
 
     expect(screen.getByText("Ada Student")).toBeInTheDocument();
@@ -74,29 +71,27 @@ describe("Navbar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sign Out" }));
 
     await waitFor(() => {
-      expect(mockSignOut).toHaveBeenCalledWith({ redirectTo: "/" });
+      expect(logout).toHaveBeenCalledTimes(1);
     });
   });
 
   it("shows Create Club link for an authenticated club officer", () => {
     render(
-      <SessionContext.Provider
-        value={{
-          data: {
-            expires: "2099-01-01T00:00:00.000Z",
+      <MemoryRouter>
+        <AuthContext.Provider
+          value={createAuthValue({
+            status: "authenticated",
             user: {
               id: "officer-1",
               name: "Officer User",
               email: "officer@campus.edu",
               role: "club_officer",
             },
-          },
-          status: "authenticated",
-          update: jest.fn(),
-        }}
-      >
-        <Navbar />
-      </SessionContext.Provider>,
+          })}
+        >
+          <Navbar />
+        </AuthContext.Provider>
+      </MemoryRouter>,
     );
 
     expect(screen.getByRole("link", { name: "Create Club" })).toHaveAttribute(

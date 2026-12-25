@@ -1,15 +1,31 @@
 import { render, screen } from "@testing-library/react";
-import { SessionContext } from "next-auth/react";
+import { MemoryRouter } from "react-router-dom";
+import { vi } from "vitest";
+import { AuthContext, type AuthContextValue } from "@/context/AuthContext";
 import { HomeActions } from "./HomeActions";
+
+function createAuthValue(
+  overrides: Partial<AuthContextValue> = {},
+): AuthContextValue {
+  return {
+    user: null,
+    status: "unauthenticated",
+    refreshSession: vi.fn(),
+    login: vi.fn(),
+    register: vi.fn(),
+    logout: vi.fn(),
+    ...overrides,
+  };
+}
 
 describe("HomeActions", () => {
   it("shows sign in to anonymous visitors", () => {
     render(
-      <SessionContext.Provider
-        value={{ data: null, status: "unauthenticated", update: jest.fn() }}
-      >
-        <HomeActions />
-      </SessionContext.Provider>,
+      <MemoryRouter>
+        <AuthContext.Provider value={createAuthValue()}>
+          <HomeActions />
+        </AuthContext.Provider>
+      </MemoryRouter>,
     );
 
     expect(
@@ -19,18 +35,21 @@ describe("HomeActions", () => {
 
   it("replaces sign in with My Clubs for students", () => {
     render(
-      <SessionContext.Provider
-        value={{
-          data: {
-            expires: "2099-01-01T00:00:00.000Z",
-            user: { id: "student-1", role: "student" },
-          },
-          status: "authenticated",
-          update: jest.fn(),
-        }}
-      >
-        <HomeActions />
-      </SessionContext.Provider>,
+      <MemoryRouter>
+        <AuthContext.Provider
+          value={createAuthValue({
+            status: "authenticated",
+            user: {
+              id: "student-1",
+              name: "Student",
+              email: "student@campus.edu",
+              role: "student",
+            },
+          })}
+        >
+          <HomeActions />
+        </AuthContext.Provider>
+      </MemoryRouter>,
     );
 
     expect(screen.getByRole("link", { name: "My clubs" })).toHaveAttribute(
@@ -44,18 +63,21 @@ describe("HomeActions", () => {
 
   it("links club officers to their dashboard", () => {
     render(
-      <SessionContext.Provider
-        value={{
-          data: {
-            expires: "2099-01-01T00:00:00.000Z",
-            user: { id: "officer-1", role: "club_officer" },
-          },
-          status: "authenticated",
-          update: jest.fn(),
-        }}
-      >
-        <HomeActions />
-      </SessionContext.Provider>,
+      <MemoryRouter>
+        <AuthContext.Provider
+          value={createAuthValue({
+            status: "authenticated",
+            user: {
+              id: "officer-1",
+              name: "Officer",
+              email: "officer@campus.edu",
+              role: "club_officer",
+            },
+          })}
+        >
+          <HomeActions />
+        </AuthContext.Provider>
+      </MemoryRouter>,
     );
 
     expect(

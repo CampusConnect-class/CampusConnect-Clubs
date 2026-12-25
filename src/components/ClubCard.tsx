@@ -1,5 +1,4 @@
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import type { Club } from "@/types/club";
 
 export interface ClubCardProps {
@@ -56,7 +55,7 @@ export function ClubCard({ club }: ClubCardProps) {
       ) : null}
 
       <Link
-        href={`/clubs/${club.id}`}
+        to={`/clubs/${club.id}`}
         className="mt-5 inline-flex items-center text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
       >
         View Club Profile

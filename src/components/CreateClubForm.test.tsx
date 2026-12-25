@@ -1,30 +1,40 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { vi, type Mock } from "vitest";
 import { CreateClubForm } from "./CreateClubForm";
 
-const originalFetch = global.fetch;
+const originalFetch = globalThis.fetch;
+
+function renderForm() {
+  return render(
+    <MemoryRouter>
+      <CreateClubForm />
+    </MemoryRouter>,
+  );
+}
 
 describe("CreateClubForm", () => {
   beforeEach(() => {
-    global.fetch = jest.fn();
+    globalThis.fetch = vi.fn();
   });
 
   afterAll(() => {
-    global.fetch = originalFetch;
+    globalThis.fetch = originalFetch;
   });
 
   it("shows validation errors when required fields are empty", async () => {
-    render(<CreateClubForm />);
+    renderForm();
 
     fireEvent.click(screen.getByRole("button", { name: "Create Draft Club" }));
 
     expect(await screen.findByText("Club name is required.")).toBeInTheDocument();
     expect(screen.getByText("Description is required.")).toBeInTheDocument();
     expect(screen.getByText("Category is required.")).toBeInTheDocument();
-    expect(global.fetch).not.toHaveBeenCalled();
+    expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 
   it("submits valid club data and renders the draft success state", async () => {
-    (global.fetch as jest.Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: true,
       json: async () => ({
         club: {
@@ -41,7 +51,7 @@ describe("CreateClubForm", () => {
       }),
     });
 
-    render(<CreateClubForm />);
+    renderForm();
 
     fireEvent.change(screen.getByLabelText(/Club name/i), {
       target: { value: "Robotics Club" },
@@ -62,7 +72,7 @@ describe("CreateClubForm", () => {
     fireEvent.click(screen.getByRole("button", { name: "Create Draft Club" }));
 
     await waitFor(() => {
-      expect(global.fetch).toHaveBeenCalledWith(
+      expect(globalThis.fetch).toHaveBeenCalledWith(
         "/api/clubs",
         expect.objectContaining({
           method: "POST",
@@ -77,7 +87,7 @@ describe("CreateClubForm", () => {
   });
 
   it("shows API error feedback when submission fails", async () => {
-    (global.fetch as jest.Mock).mockResolvedValue({
+    (globalThis.fetch as Mock).mockResolvedValue({
       ok: false,
       json: async () => ({
         error: {
@@ -87,7 +97,7 @@ describe("CreateClubForm", () => {
       }),
     });
 
-    render(<CreateClubForm />);
+    renderForm();
 
     fireEvent.change(screen.getByLabelText(/Club name/i), {
       target: { value: "Robotics Club" },

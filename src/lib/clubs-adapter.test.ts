@@ -1,3 +1,4 @@
+import { vi } from "vitest";
 import {
   createApiClubsAdapter,
   createMockClubsAdapter,
@@ -117,7 +118,7 @@ describe("clubs discovery adapter", () => {
 });
   describe("API adapter", () => {
     it("loads published clubs from the API", async () => {
-      const fetcher = jest.fn().mockResolvedValue({
+      const fetcher = vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
           clubs: SAMPLE_CLUBS,
@@ -135,7 +136,7 @@ describe("clubs discovery adapter", () => {
     });
 
     it("sends search and filter parameters to the API", async () => {
-      const fetcher = jest.fn().mockResolvedValue({
+      const fetcher = vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
           clubs: SAMPLE_CLUBS,
@@ -162,7 +163,7 @@ describe("clubs discovery adapter", () => {
     });
 
     it("throws an error when the API request fails", async () => {
-      const fetcher = jest.fn().mockResolvedValue({
+      const fetcher = vi.fn().mockResolvedValue({
         ok: false,
         json: async () => ({}),
       });
@@ -175,7 +176,7 @@ describe("clubs discovery adapter", () => {
     });
 
     it("throws an error when the API response is invalid", async () => {
-      const fetcher = jest.fn().mockResolvedValue({
+      const fetcher = vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({ invalid: [] }),
       });
@@ -188,7 +189,7 @@ describe("clubs discovery adapter", () => {
     });
 
     it("extracts filter options using the API", async () => {
-      const fetcher = jest.fn().mockResolvedValue({
+      const fetcher = vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
           options: {

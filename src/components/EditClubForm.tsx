@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { FormEvent, useState } from "react";
 import { CLUB_CAMPUSES, CLUB_CATEGORIES } from "@/lib/club-constants";
 import type { Club } from "@/types/club";
@@ -190,7 +188,7 @@ export function EditClubForm({ club }: EditClubFormProps) {
       ))}
 
       <div className="flex justify-end gap-3">
-        <Link href="/clubs" className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700">
+        <Link to="/clubs" className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700">
           Cancel
         </Link>
         <button type="submit" disabled={isSubmitting} className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60">
