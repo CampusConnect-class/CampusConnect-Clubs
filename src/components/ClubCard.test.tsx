@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { ClubCard } from "./ClubCard";
 import type { Club } from "@/types/club";
 
@@ -18,7 +19,11 @@ describe("ClubCard", () => {
       updatedAt: "2026-12-01T10:00:00.000Z",
     };
 
-    render(<ClubCard club={club} />);
+    render(
+      <MemoryRouter>
+        <ClubCard club={club} />
+      </MemoryRouter>,
+    );
 
     expect(
       screen.getByRole("heading", { name: "Robotics Club" }),
@@ -46,7 +51,11 @@ describe("ClubCard", () => {
       updatedAt: "2026-12-01T10:00:00.000Z",
     };
 
-    render(<ClubCard club={minimalClub} />);
+    render(
+      <MemoryRouter>
+        <ClubCard club={minimalClub} />
+      </MemoryRouter>,
+    );
 
     expect(
       screen.getByRole("heading", { name: "Minimal Club" }),
@@ -67,7 +76,11 @@ describe("ClubCard", () => {
       updatedAt: "2026-12-01T10:00:00.000Z",
     };
 
-    render(<ClubCard club={club} />);
+    render(
+      <MemoryRouter>
+        <ClubCard club={club} />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByText("North Campus")).toBeInTheDocument();
   });
@@ -84,7 +97,11 @@ describe("ClubCard", () => {
       updatedAt: "2026-12-01T10:00:00.000Z",
     };
 
-    render(<ClubCard club={club} />);
+    render(
+      <MemoryRouter>
+        <ClubCard club={club} />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByText("Computer Science")).toBeInTheDocument();
   });
@@ -101,7 +118,11 @@ describe("ClubCard", () => {
       updatedAt: "2026-12-01T10:00:00.000Z",
     };
 
-    render(<ClubCard club={club} />);
+    render(
+      <MemoryRouter>
+        <ClubCard club={club} />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByText("Membership")).toBeInTheDocument();
     expect(screen.getByText("Registration is open.")).toBeInTheDocument();
@@ -119,7 +140,11 @@ describe("ClubCard", () => {
       updatedAt: "2026-12-01T10:00:00.000Z",
     };
 
-    render(<ClubCard club={club} />);
+    render(
+      <MemoryRouter>
+        <ClubCard club={club} />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByText("Contact")).toBeInTheDocument();
     expect(screen.getByText("music@campus.edu")).toBeInTheDocument();

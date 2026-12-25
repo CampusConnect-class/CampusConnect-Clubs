@@ -1,22 +1,22 @@
-"use client";
-
-import { useContext, useState } from "react";
-import Link from "next/link";
-import { SessionContext, signOut } from "next-auth/react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useOptionalAuth } from "@/context/AuthContext";
 
 export function Navbar() {
-  const sessionContext = useContext(SessionContext);
+  const auth = useOptionalAuth();
+  const navigate = useNavigate();
   const [isSigningOut, setIsSigningOut] = useState(false);
 
-  const session = sessionContext?.data;
-  const isAuthenticated =
-    sessionContext?.status === "authenticated" && Boolean(session?.user);
-  const userLabel = session?.user?.name || session?.user?.email;
+  const user = auth?.user ?? null;
+  const isAuthenticated = auth?.status === "authenticated" && Boolean(user);
+  const userLabel = user?.name || user?.email;
 
   async function handleSignOut() {
+    if (!auth) return;
     setIsSigningOut(true);
     try {
-      await signOut({ redirectTo: "/" });
+      await auth.logout();
+      navigate("/");
     } finally {
       setIsSigningOut(false);
     }
@@ -25,7 +25,7 @@ export function Navbar() {
   return (
     <header className="flex flex-col items-start gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
       <Link
-        href="/"
+        to="/"
         className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
       >
         <span
@@ -44,7 +44,7 @@ export function Navbar() {
         className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-5"
       >
         <Link
-          href="/clubs"
+          to="/clubs"
           className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
         >
           Discover Clubs
@@ -52,25 +52,25 @@ export function Navbar() {
 
         {isAuthenticated ? (
           <>
-            {session?.user?.role === "club_officer" ? (
+            {user?.role === "club_officer" ? (
               <>
                 <Link
-                  href="/dashboard"
+                  to="/dashboard"
                   className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
                   Club Dashboard
                 </Link>
                 <Link
-                  href="/clubs/new"
+                  to="/clubs/new"
                   className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
                   Create Club
                 </Link>
               </>
             ) : null}
-            {session?.user?.role === "student" ? (
+            {user?.role === "student" ? (
               <Link
-                href="/my-clubs"
+                to="/my-clubs"
                 className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
               >
                 My Clubs
@@ -93,7 +93,7 @@ export function Navbar() {
           </>
         ) : (
           <Link
-            href="/login"
+            to="/login"
             className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
           >
             Sign In

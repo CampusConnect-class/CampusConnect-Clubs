@@ -1,34 +1,59 @@
+
 {
   "compilerOptions": {
-    "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
     "jsx": "react-jsx",
-    "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "types": ["vite/client", "vitest/globals"],
     "paths": {
       "@/*": ["./src/*"]
     }
   },
   "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "src/App.tsx",
+    "src/main.tsx",
+    "src/index.css",
+    "src/components/ClubCard.tsx",
+"src/components/ClubDiscovery.tsx",
+"src/components/CreateClubForm.tsx",
+"src/components/EditClubForm.tsx",
+"src/components/ErrorBoundary.tsx",
+"src/components/HomeActions.tsx",
+"src/components/LoadingSkeleton.tsx",
+"src/components/Navbar.tsx",
+"src/components/OfficerClubDashboard.tsx",
+   "src/pages/ClubProfilePage.tsx",
+"src/pages/ClubsPage.tsx",
+"src/pages/DashboardPage.tsx",
+"src/pages/EditClubPage.tsx",
+"src/pages/HomePage.tsx",
+"src/pages/NewClubPage.tsx",
+"src/pages/NotFoundPage.tsx",
+"src/lib/clubs-adapter.ts",
+"src/lib/mock-clubs.ts",
+    "src/types/**/*.ts",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "vitest.setup.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "dist-server",
+    "server",
+    "src/app",
+    "src/context",
+    "**/*.test.ts",
+    "**/*.test.tsx"
+  ]
 }

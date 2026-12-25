@@ -1,7 +1,7 @@
 import { ClubDiscovery } from "@/components/ClubDiscovery";
 import { Navbar } from "@/components/Navbar";
 
-export default function ClubsPage() {
+export function ClubsPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
@@ -23,3 +23,4 @@ export default function ClubsPage() {
     </main>
   );
 }
+export default ClubsPage;

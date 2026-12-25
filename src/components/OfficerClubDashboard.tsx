@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import type { ClubStatus } from "@/lib/club-constants";
 
@@ -97,7 +95,7 @@ export function OfficerClubDashboard({
             Create a club profile to begin managing your organization.
           </p>
           <Link
-            href="/clubs/new"
+            to="/clubs/new"
             className="mt-5 inline-flex rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
           >
             Create a Club
@@ -148,13 +146,13 @@ export function OfficerClubDashboard({
 
                 <div className="mt-5 flex flex-wrap gap-3 border-t border-slate-100 pt-4">
                   <Link
-                    href={`/clubs/${club.id}/edit`}
+                    to={`/clubs/${club.id}/edit`}
                     className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                   >
                     Edit Profile
                   </Link>
                   <Link
-                    href={`/clubs/${club.id}/members`}
+                    to={`/clubs/${club.id}/members`}
                     className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                   >
                     Manage Members

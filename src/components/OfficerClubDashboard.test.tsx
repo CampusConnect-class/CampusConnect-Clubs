@@ -1,4 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { vi } from "vitest";
 import { OfficerClubDashboard } from "./OfficerClubDashboard";
 
 const originalFetch = globalThis.fetch;
@@ -34,7 +36,11 @@ describe("OfficerClubDashboard", () => {
   });
 
   it("shows each owned club, status, pending count, and edit link", () => {
-    render(<OfficerClubDashboard clubs={clubs} />);
+    render(
+      <MemoryRouter>
+        <OfficerClubDashboard clubs={clubs} />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByText("Robotics Club")).toBeInTheDocument();
     expect(screen.getByText("Draft")).toBeInTheDocument();
@@ -52,7 +58,7 @@ describe("OfficerClubDashboard", () => {
   });
 
   it("updates the displayed status after publishing succeeds", async () => {
-    const fetchMock = jest.fn().mockResolvedValue({
+    const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ club: { status: "published" } }),
     } as Response);
@@ -61,7 +67,11 @@ describe("OfficerClubDashboard", () => {
       value: fetchMock,
       writable: true,
     });
-    render(<OfficerClubDashboard clubs={clubs} />);
+    render(
+      <MemoryRouter>
+        <OfficerClubDashboard clubs={clubs} />
+      </MemoryRouter>,
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Publish Club" }));
 
@@ -86,13 +96,17 @@ describe("OfficerClubDashboard", () => {
   it("shows an API error and preserves the existing status", async () => {
     Object.defineProperty(globalThis, "fetch", {
       configurable: true,
-      value: jest.fn().mockResolvedValue({
+      value: vi.fn().mockResolvedValue({
       ok: false,
       json: async () => ({ error: { message: "Only the owner can publish." } }),
       } as Response),
       writable: true,
     });
-    render(<OfficerClubDashboard clubs={clubs} />);
+    render(
+      <MemoryRouter>
+        <OfficerClubDashboard clubs={clubs} />
+      </MemoryRouter>,
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Publish Club" }));
 
@@ -103,7 +117,11 @@ describe("OfficerClubDashboard", () => {
   });
 
   it("provides an empty state and create link", () => {
-    render(<OfficerClubDashboard clubs={[]} />);
+    render(
+      <MemoryRouter>
+        <OfficerClubDashboard clubs={[]} />
+      </MemoryRouter>,
+    );
 
     expect(
       screen.getByRole("heading", { name: "You have not created any clubs yet" }),
